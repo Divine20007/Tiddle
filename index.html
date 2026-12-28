@@ -3,11 +3,34 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050505" />
+  <meta name="color-scheme" content="dark" />
   <meta
     name="description"
-    content="The Universe of Tiddle — a living digital biography by Divine Godson."
+    content="The Universe of Tiddle — Divine Godson's living digital biography: projects, music, ideas, principles and the person he is becoming."
   />
-  <title>The Universe of Tiddle</title>
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="The Universe of Tiddle — Divine Godson" />
+  <meta
+    property="og:description"
+    content="Projects, music, ideas, principles and the person I am becoming. A living record by Divine Godson (Tiddle)."
+  />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:site" content="@liltiddle" />
+  <meta name="twitter:title" content="The Universe of Tiddle — Divine Godson" />
+  <meta
+    name="twitter:description"
+    content="Projects, music, ideas, principles and the person I am becoming. A living record by Divine Godson (Tiddle)."
+  />
+
+  <title>The Universe of Tiddle — Divine Godson</title>
+
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050505'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23c25e2e' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23f3c94d'/%3E%3C/svg%3E"
+  />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -60,125 +83,165 @@
     </button>
   </header>
 
-  <nav class="mobile-menu" id="mobileMenu" aria-label="Site navigation" hidden>
-    <a href="#home" data-route="home">Home</a>
-    <a href="#vibe" data-route="vibe">Vibe</a>
-    <a href="#projects" data-route="projects">Projects</a>
-    <a href="#skills" data-route="skills">Skills</a>
-    <a href="#about" data-route="about">About</a>
-    <a href="#contact" data-route="contact">Contact</a>
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Site navigation" hidden>
+    <div class="mobile-menu-group">
+      <p class="mobile-menu-kicker">Surface</p>
+      <div class="mobile-menu-grid">
+        <a href="#home" data-route="home">Home</a>
+        <a href="#vibe" data-route="vibe">Vibe</a>
+        <a href="#projects" data-route="projects">Projects</a>
+        <a href="#skills" data-route="skills">Skills</a>
+        <a href="#about" data-route="about">About</a>
+        <a href="#contact" data-route="contact">Contact</a>
+      </div>
+    </div>
+
+    <div class="mobile-menu-group">
+      <p class="mobile-menu-kicker">About / deeper layers</p>
+      <div class="mobile-menu-grid">
+        <a href="#origin" data-route="origin">Origin</a>
+        <a href="#now" data-route="now">Now</a>
+        <a href="#project-stories" data-route="project-stories">Stories</a>
+        <a href="#principles" data-route="principles">Principles</a>
+        <a href="#catalogue" data-route="catalogue">Catalogue</a>
+        <a href="#garden" data-route="garden">Garden</a>
+        <a href="#goals" data-route="goals">Goals</a>
+      </div>
+    </div>
+
+    <div class="mobile-menu-socials">
+      <a href="https://github.com/Divine20007" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://x.com/liltiddle" target="_blank" rel="noopener noreferrer">X · @liltiddle</a>
+      <a href="mailto:divinegodson14@gmail.com">Email</a>
+    </div>
   </nav>
 
   <main id="app">
     <!-- HOME: locked to one screen -->
-    <section class="view view--hub is-active" id="home" data-view="home" aria-labelledby="home-title">
-      <div class="hub-content">
-        <div class="eyebrow reveal-on-enter">
-          <span class="eyebrow-line"></span>
-          Divine Godson / Tiddle
-        </div>
+<section class="view view--hub is-active" id="home" data-view="home" aria-labelledby="home-title">
+  <div class="hub-stage" aria-hidden="true">
+    <span class="stage-ring stage-ring--one"></span>
+    <span class="stage-ring stage-ring--two"></span>
+    <span class="stage-glow"></span>
+  </div>
 
-        <h1 class="home-title reveal-on-enter" id="home-title">
-          A mind full of<br />
-          <span>questions, sound,</span><br />
-          and unfinished ideas.
-        </h1>
+  <div class="hub-content">
+    <div class="eyebrow reveal-on-enter">
+      <span class="eyebrow-line"></span>
+      Divine Godson / Tiddle
+    </div>
 
-        <p class="hub-description reveal-on-enter">
-          Welcome to my corner of the internet. A living record of what I care
-          about, what I am learning, what I am building, and the person I am becoming.
-        </p>
+    <h1 class="home-title reveal-on-enter" id="home-title">
+      A mind full of<br />
+      <span>questions, sound,</span><br />
+      and unfinished ideas.
+    </h1>
 
-        <p class="wheel-instruction reveal-on-enter">
-          <span class="instruction-dot"></span>
-          Drag, swipe, or scroll then open the glowing node 
-        </p>
+    <p class="hub-description reveal-on-enter">
+      Welcome to my corner of the internet. A living record of what I care
+      about, what I am learning, what I am building, and the person I am becoming.
+    </p>
 
-        <div
-          class="menu-wheel menu-wheel--primary reveal-on-enter"
-          data-wheel="primary"
-          aria-label="Main navigation wheel"
+    <p class="wheel-instruction reveal-on-enter">
+      <span class="instruction-dot"></span>
+      Drag, swipe, scroll — or tap a node to lock &amp; open
+    </p>
+
+    <div
+      class="menu-wheel menu-wheel--primary reveal-on-enter"
+      data-wheel="primary"
+      aria-label="Main navigation wheel"
+    >
+      <div class="wheel-aura" aria-hidden="true"></div>
+      <div class="wheel-track" aria-hidden="true"></div>
+
+      <div class="wheel-rotor">
+        <a
+          class="wheel-node"
+          href="#vibe"
+          data-route="vibe"
+          data-angle="0"
+          aria-label="Open Vibe"
         >
-          <div class="wheel-aura" aria-hidden="true"></div>
-          <div class="wheel-track" aria-hidden="true"></div>
+          <span class="node-number">01</span>
+          <span class="node-label">Vibe</span>
+        </a>
 
-          <div class="wheel-rotor">
-            <a
-              class="wheel-node"
-              href="#vibe"
-              data-route="vibe"
-              data-angle="0"
-              aria-label="Open Vibe"
-            >
-              <span class="node-number">01</span>
-              <span class="node-label">Vibe</span>
-            </a>
+        <a
+          class="wheel-node"
+          href="#projects"
+          data-route="projects"
+          data-angle="90"
+          aria-label="Open Projects"
+        >
+          <span class="node-number">02</span>
+          <span class="node-label">Projects</span>
+        </a>
 
-            <a
-              class="wheel-node"
-              href="#projects"
-              data-route="projects"
-              data-angle="90"
-              aria-label="Open Projects"
-            >
-              <span class="node-number">02</span>
-              <span class="node-label">Projects</span>
-            </a>
+        <a
+          class="wheel-node"
+          href="#skills"
+          data-route="skills"
+          data-angle="180"
+          aria-label="Open Skills"
+        >
+          <span class="node-number">03</span>
+          <span class="node-label">Skills</span>
+        </a>
 
-            <a
-              class="wheel-node"
-              href="#skills"
-              data-route="skills"
-              data-angle="180"
-              aria-label="Open Skills"
-            >
-              <span class="node-number">03</span>
-              <span class="node-label">Skills</span>
-            </a>
-
-            <a
-              class="wheel-node"
-              href="#about"
-              data-route="about"
-              data-angle="270"
-              aria-label="Open About"
-            >
-              <span class="node-number">04</span>
-              <span class="node-label">About</span>
-            </a>
-          </div>
-
-                    <div class="wheel-core">
-  <button
-    class="wheel-open"
-    type="button"
-    aria-label="Open selected menu"
-    disabled
-  >
-    OPEN
-  </button>
-</div>
-
-<div class="wheel-burst"></div>
-
-<div class="wheel-selector-arrow" aria-hidden="true"></div>
-
-<div class="wheel-sparks" aria-hidden="true">
-  <i></i><i></i><i></i><i></i><i></i><i></i>
-</div>
-        </div>
-
-        <nav class="hub-fallback-nav" aria-label="Main menu">
-          <a href="#vibe" data-route="vibe">Vibe</a>
-          <a href="#projects" data-route="projects">Projects</a>
-          <a href="#skills" data-route="skills">Skills</a>
-          <a href="#about" data-route="about">About</a>
-        </nav>
+        <a
+          class="wheel-node"
+          href="#about"
+          data-route="about"
+          data-angle="270"
+          aria-label="Open About"
+        >
+          <span class="node-number">04</span>
+          <span class="node-label">About</span>
+        </a>
       </div>
-    </section>
 
-    <!-- ABOUT HUB: locked to one screen -->
+      <div class="wheel-core">
+        <button
+          class="wheel-open"
+          type="button"
+          aria-label="Open selected menu"
+          disabled
+        >
+          OPEN
+        </button>
+      </div>
+
+      <div class="wheel-burst"></div>
+      <div class="wheel-selector-arrow" aria-hidden="true"></div>
+
+      <div class="wheel-sparks" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+    </div>
+
+    <div class="wheel-hud reveal-on-enter" aria-live="polite">
+      <span class="hud-kicker">Locked target</span>
+      <strong class="wheel-hud-label">Drag the orbit</strong>
+    </div>
+
+    <nav class="hub-quick-dock" aria-label="Quick navigation">
+      <a href="#vibe" data-route="vibe">Vibe</a>
+      <a href="#projects" data-route="projects">Projects</a>
+      <a href="#skills" data-route="skills">Skills</a>
+      <a href="#about" data-route="about">About</a>
+    </nav>
+  </div>
+</section>
+
+        <!-- ABOUT HUB -->
     <section class="view view--hub" id="about" data-view="about" aria-labelledby="about-title" hidden>
+      <div class="hub-stage" aria-hidden="true">
+        <span class="stage-ring stage-ring--one"></span>
+        <span class="stage-ring stage-ring--two"></span>
+        <span class="stage-glow"></span>
+      </div>
+
       <div class="hub-content about-hub-content">
         <a class="back-link reveal-on-enter" href="#home" data-route="home">
           <span aria-hidden="true">←</span>
@@ -202,7 +265,7 @@
 
         <p class="wheel-instruction reveal-on-enter">
           <span class="instruction-dot"></span>
-          Drag then open the glowing chapter
+          Drag, swipe, scroll — or tap a chapter to lock &amp; open
         </p>
 
         <div
@@ -255,30 +318,42 @@
             </a>
           </div>
 
-                    <div class="wheel-core">
-  <button
-    class="wheel-open"
-    type="button"
-    aria-label="Open selected menu"
-    disabled
-  >
-    OPEN
-  </button>
-</div>
+          <div class="wheel-core">
+            <button
+              class="wheel-open"
+              type="button"
+              aria-label="Open selected chapter"
+              disabled
+            >
+              OPEN
+            </button>
+          </div>
 
-<div class="wheel-burst"></div>
+          <div class="wheel-burst"></div>
+          <div class="wheel-selector-arrow" aria-hidden="true"></div>
 
-<div class="wheel-selector-arrow" aria-hidden="true"></div>
-
-<div class="wheel-sparks" aria-hidden="true">
-  <i></i><i></i><i></i><i></i><i></i><i></i>
-</div>
+          <div class="wheel-sparks" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
         </div>
+
+        <div class="wheel-hud reveal-on-enter" aria-live="polite">
+          <span class="hud-kicker">Locked chapter</span>
+         <strong class="wheel-hud-label">Drag the orbit</strong>
+        </div>
+
+        <nav class="hub-quick-dock" aria-label="Quick chapter navigation">
+          <a href="#origin" data-route="origin">Origin</a>
+          <a href="#now" data-route="now">Now</a>
+          <a href="#principles" data-route="principles">Principles</a>
+          <a href="#goals" data-route="goals">Goals</a>
+          <a href="#contact" data-route="contact">Contact</a>
+        </nav>
       </div>
     </section>
 
-    <!-- VIBE PLACEHOLDER -->
-    <section class="view view--page vibe-page" id="vibe" data-view="vibe" hidden>
+   <!-- VIBE -->
+<section class="view view--page vibe-page" id="vibe" data-view="vibe" hidden>
   <div class="page-shell">
     <a class="back-link" href="#home" data-route="home">
       <span aria-hidden="true">←</span>
@@ -299,7 +374,7 @@
       <p class="page-lead">
         Not a professional profile. Just the things that stay around:
         the music I replay, food I will always choose, the colour that
-        catches my eye, and the sport I enjoy watching.
+        catches my eye, and the sport I keep coming back to.
       </p>
     </div>
 
@@ -310,7 +385,6 @@
           <p class="section-number">01 / SOUND</p>
           <h3>Music is always on.</h3>
         </div>
-
         <span class="section-symbol" aria-hidden="true">♫</span>
       </div>
 
@@ -323,11 +397,16 @@
           <p>
             Music changes the atmosphere of everything for me. It can make
             research feel less heavy, make late-night work feel cinematic,
-            or make a normal moment feel like it belongs in a scene.
+            or make a normal moment feel like it belongs in a scene. There are
+            hundreds of songs I keep close — melodic, lovable, honest — and the
+            right one can shift a whole mood in seconds.
           </p>
 
-          <p class="edit-note">
-            Edit this note later with exactly how music fits into your life.
+          <p>
+            I do not keep a neat top ten. The list keeps shifting because I keep
+            finding something that hits harder than the last thing I was obsessed
+            with. What stays constant is the feeling: a good song should make
+            the room feel different from the one I was in a minute ago.
           </p>
         </div>
 
@@ -339,15 +418,11 @@
           <div class="album-line"></div>
 
           <p>
-            I keep coming back to this album because of the emotion, the
-            voice, and the way every song feels like it has something to say.
-            It has that rare replay value where the songs still hit after
-            hearing them many times.
-          </p>
-
-          <p class="edit-note">
-            Edit this with your favourite songs and the real reason the album
-            stays at the top.
+            Every song on this album resonates with me in a different way. The
+            vocals, the emotion, the way each track carries its own weight — it
+            still feels new every time I press play. <strong>Confetti</strong>
+            and <strong>One Million Bullets</strong> are the two I keep coming
+            back to the most.
           </p>
         </div>
       </div>
@@ -356,8 +431,8 @@
         <div class="artist-area-heading">
           <h4>Artists in rotation</h4>
           <p>
-            Different moods need different sounds. These are some artists I
-            come back to often.
+            Different moods need different sounds. These are the artists I keep
+            returning to.
           </p>
         </div>
 
@@ -375,11 +450,6 @@
           <span>Jhené Aiko</span>
           <span>2Pac</span>
         </div>
-
-        <p class="edit-note artist-note">
-          Add or remove artists anytime. You can also add a “currently
-          listening” list here later.
-        </p>
       </div>
 
       <div class="song-notes">
@@ -388,9 +458,9 @@
           <div>
             <h4>Song that never gets old</h4>
             <p>
-              Add a song title here and write why it still hits every time.
-              Maybe it reminds you of a certain time, a place, or just has
-              a feeling no other song gives.
+              <strong>Confetti — Sia.</strong> I have played it more times than
+              I can count and it still hits the same way. Something about the
+              melody and the way it builds gets me every time.
             </p>
           </div>
         </div>
@@ -400,8 +470,10 @@
           <div>
             <h4>Song for late nights</h4>
             <p>
-              Add the kind of song you play when you are thinking, researching,
-              creating, or just awake when the rest of the world is quiet.
+              <strong>Midnight Decisions — Sia</strong>, or <strong>Stay —
+              Rihanna</strong>, or <strong>No Love for a Thug — Kodak
+              Black</strong>. Depends on the kind of night. One keeps me calm
+              while I think, the other keeps the room moving.
             </p>
           </div>
         </div>
@@ -411,8 +483,10 @@
           <div>
             <h4>Song with a real memory</h4>
             <p>
-              Add a song connected to a moment you do not want to forget.
-              Keep the memory private or write as much as you want.
+              <strong>Perfect Duet — Ed Sheeran &amp; Beyoncé</strong>, or
+              <strong>Opportunist — Lil Durk</strong>. Both of them take me back
+              to a specific moment, and I do not think I will ever get tired of
+              either one.
             </p>
           </div>
         </div>
@@ -426,7 +500,6 @@
           <p class="section-number">02 / COMFORT</p>
           <h3>Good food fixes the mood.</h3>
         </div>
-
         <span class="section-symbol" aria-hidden="true">✦</span>
       </div>
 
@@ -435,12 +508,14 @@
           <span class="food-number">01</span>
           <h4>Fried Rice</h4>
           <p>
-            Fried rice is one of those foods that always makes sense. It is
-            simple, filling, and somehow works for almost any mood.
+            Fried rice is one of those foods that always makes sense. Simple,
+            filling, packed with whatever is in the kitchen, and it somehow works
+            for almost any mood. A proper plate of fried rice never feels like a
+            compromise.
           </p>
-          <p class="edit-note">
-            Add your exact fried-rice order, the ingredients you like, or the
-            place that makes it best.
+          <p>
+            Cold rice, hot pan, a good amount of oil, and just enough seasoning
+            to make it taste like something. That is the whole formula.
           </p>
         </div>
 
@@ -448,12 +523,9 @@
           <span class="food-number">02</span>
           <h4>Chicken</h4>
           <p>
-            Chicken is reliable. It can be made in too many ways to get boring,
-            and it always earns its place on a serious plate.
-          </p>
-          <p class="edit-note">
-            Add your favourite style: grilled, fried, spicy, barbecue, wings,
-            or anything else.
+            Chicken is reliable. Spicy fried or grilled, on the bone or off — it
+            always earns its place on a serious plate. The kind of food that
+            tastes good whether you are eating it alone or around people you love.
           </p>
         </div>
 
@@ -462,11 +534,8 @@
           <h4>Sausages</h4>
           <p>
             This one is not complicated. A good sausage is just a good sausage.
-            No long explanation needed.
-          </p>
-          <p class="edit-note">
-            Add your own note here. Make it funny, serious, or extremely
-            specific.
+            No long explanation needed. It does not have to be fancy — it just
+            has to be good.
           </p>
         </div>
       </div>
@@ -487,16 +556,14 @@
         <h3>Yellow feels like energy.</h3>
         <p>
           Yellow stands out without asking for permission. It feels warm,
-          bright, awake, and a little impossible to ignore.
+          bright, awake, and a little impossible to ignore. It has been my
+          favourite colour for as long as I can remember — and it carries the
+          same kind of energy now that it did when I was a kid.
         </p>
         <p>
-          It can be loud or soft depending on the shade, but it always brings
-          life into a space. That is probably why it stays one of my favourite
-          colours.
-        </p>
-        <p class="edit-note">
-          Edit this with what yellow means to you: sunlight, confidence,
-          happiness, style, memory, or something else completely.
+          There is something about the colour that feels like style, sunlight,
+          and confidence all at once. A little bit of yellow in a room changes
+          the whole feel of it. It is not trying to be quiet.
         </p>
       </div>
 
@@ -515,27 +582,27 @@
           <p class="section-number">04 / MOTION</p>
           <h3>Basketball is better when it gets serious.</h3>
         </div>
-
         <span class="section-symbol" aria-hidden="true">◌</span>
       </div>
 
       <div class="basketball-grid">
         <div class="basketball-copy">
           <p>
-            Basketball has its own kind of energy. The pace changes quickly,
-            small decisions matter, and one moment can completely change the
-            game.
+            I started playing because my mum asked me to. That is the whole
+            origin. What began as something I was nudged into turned into
+            something I actually enjoy doing — the feeling of being productive
+            while your body is moving, the small wins, the rhythm of it.
           </p>
 
           <p>
-            It is not only about scoring. It is about timing, confidence,
-            teamwork, pressure, and the little details people miss when they
-            only look at the final score.
+            I still practice, though not as often as I used to. The game is not
+            about scoring every time. It is about timing, confidence, teamwork,
+            pressure, and the little details people miss when they only look at
+            the final score.
           </p>
 
-          <p class="edit-note">
-            Add your favourite team, player, basketball memory, position, or
-            why you personally enjoy the sport.
+          <p>
+            It makes me feel good. That is reason enough to keep it around.
           </p>
         </div>
 
@@ -562,8 +629,8 @@
   </div>
 </section>
 
-    <!-- PROJECTS PLACEHOLDER -->
-    <section class="view view--page projects-page" id="projects" data-view="projects" hidden>
+    <!-- PROJECTS -->
+<section class="view view--page projects-page" id="projects" data-view="projects" hidden>
   <div class="page-shell">
     <a class="back-link" href="#home" data-route="home">
       <span aria-hidden="true">←</span>
@@ -596,7 +663,7 @@
 
           <a
             class="project-live-link"
-            href="https://webechoplex.netlify.app"
+            href="https://echoplex-sand.vercel.app"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -696,7 +763,7 @@
 
           <a
             class="project-live-link"
-            href="https://msloth.xyz"
+            href="https://moonsloth.netlify.app"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -723,6 +790,7 @@
             <span>Tailwind CSS</span>
             <span>JavaScript</span>
             <span>UI Design</span>
+            <span>Netlify</span>
           </div>
 
           <a
@@ -737,24 +805,188 @@
         </div>
       </article>
 
-      <!-- FUTURE PROJECT -->
-      <article class="project-card project-card--future">
-        <div class="future-symbol" aria-hidden="true">+</div>
+      <!-- VIBE PROTOCOL -->
+      <article class="project-card project-card--vibeprotocol">
+        <div class="project-card-top">
+          <p class="project-index">04 / WEB EXPERIENCE</p>
 
-        <div>
-          <p class="project-index">04 / UNNAMED FOR NOW</p>
-          <h3>The next idea is still loading.</h3>
-          <p>
-            More experiments, pages, games, and strange ideas will show up here
-            when they are ready to become real.
+          <a
+            class="project-live-link"
+            href="https://vibeprotocol.netlify.app"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Visit live site
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <div class="project-card-main">
+          <div class="project-title-area">
+            <h3>Vibe Protocol</h3>
+            <p class="project-type">A mood-first landing experiment</p>
+          </div>
+
+          <p class="project-description">
+            A web page built around mood rather than message. The point was to
+            see how far visual rhythm, pacing, and atmosphere could carry a
+            page before the copy had to do any heavy lifting.
           </p>
         </div>
 
-        <span class="future-status">
-          <span></span>
-          Building in progress
-        </span>
+        <div class="project-card-bottom">
+          <div class="project-tags">
+            <span>HTML</span>
+            <span>CSS</span>
+            <span>JavaScript</span>
+            <span>Netlify</span>
+          </div>
+
+          <span class="project-story-badge">Case study soon</span>
+        </div>
       </article>
+
+      <!-- ULTIMATEKONCEPT -->
+      <article class="project-card project-card--ultimate">
+        <div class="project-card-top">
+          <p class="project-index">05 / LIVE CLIENT BUILD</p>
+
+          <a
+            class="project-live-link"
+            href="https://ultimatekoncept.com"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Visit live site
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <div class="project-card-main">
+          <div class="project-title-area">
+            <h3>UltimateKoncept</h3>
+            <p class="project-type">An African market storefront</p>
+          </div>
+
+          <p class="project-description">
+            A live storefront for an African grocery brand — dark editorial
+            layout, a working product gallery, live open/closed status,
+            WhatsApp ordering, and a long-form contact flow built for a real
+            neighbourhood business.
+          </p>
+        </div>
+
+        <div class="project-card-bottom">
+          <div class="project-tags">
+            <span>HTML</span>
+            <span>CSS</span>
+            <span>JavaScript</span>
+            <span>WebP pipeline</span>
+            <span>Live</span>
+          </div>
+
+          <span class="project-story-badge">Shipped</span>
+        </div>
+      </article>
+    </div>
+
+    <!-- CASE CONCEPTS -->
+    <div class="case-section" id="case-concepts">
+      <div class="case-section-head">
+        <div>
+          <p class="section-number">06 / STUDIO CONCEPTS</p>
+          <h3 class="case-title">Pitch-ready builds across four different industries.</h3>
+        </div>
+        <p class="case-lead">
+          Concept sites built to show range — commerce, editorial service,
+          hospitality, and real estate. Each one is a fully interactive
+          demo ready to be walked through in a pitch. Live links land
+          here once they are hosted.
+        </p>
+      </div>
+
+      <div class="case-grid">
+        <!-- MERIDIAN -->
+        <article class="case-card" data-live-url="">
+          <div class="case-card-top">
+            <span class="case-index">CASE 01</span>
+            <span class="case-type">Commerce · App</span>
+          </div>
+          <h4>Meridian Market</h4>
+          <p class="case-sub">Grocery storefront with live cart, meal kits, and smart basket builder.</p>
+          <ul class="case-features">
+            <li>Working cart drawer + local persistence</li>
+            <li>Instant search, filters &amp; quick view</li>
+            <li>One-click meal kits &amp; budget auto-fill</li>
+            <li>Express checkout with promo codes</li>
+          </ul>
+          <div class="case-card-foot">
+            <span class="case-status">Ready to host</span>
+            <!-- Paste live URL below when deployed -->
+            <a class="case-link" href="#" target="_blank" rel="noopener noreferrer">Live link soon →</a>
+          </div>
+        </article>
+
+        <!-- AURELIA -->
+        <article class="case-card" data-live-url="">
+          <div class="case-card-top">
+            <span class="case-index">CASE 02</span>
+            <span class="case-type">Luxury · Service</span>
+          </div>
+          <h4>Aurelia Studio</h4>
+          <p class="case-sub">Interior architecture landing with before/after slider and estimate planner.</p>
+          <ul class="case-features">
+            <li>Interactive before / after drag slider</li>
+            <li>Live project estimate calculator</li>
+            <li>Filterable portfolio + lightbox</li>
+            <li>Private consultation booking flow</li>
+          </ul>
+          <div class="case-card-foot">
+            <span class="case-status">Ready to host</span>
+            <a class="case-link" href="#" target="_blank" rel="noopener noreferrer">Live link soon →</a>
+          </div>
+        </article>
+
+        <!-- EMBER & VINE -->
+        <article class="case-card" data-live-url="">
+          <div class="case-card-top">
+            <span class="case-index">CASE 03</span>
+            <span class="case-type">Hospitality · Bistro</span>
+          </div>
+          <h4>Ember &amp; Vine</h4>
+          <p class="case-sub">Wood-fire bistro &amp; bar landing with live menu and table reservations.</p>
+          <ul class="case-features">
+            <li>Filterable menu with dietary tags</li>
+            <li>Live open / closed status</li>
+            <li>Party size + time slot reservation flow</li>
+            <li>Receipt-style confirmation</li>
+          </ul>
+          <div class="case-card-foot">
+            <span class="case-status">Ready to host</span>
+            <a class="case-link" href="#" target="_blank" rel="noopener noreferrer">Live link soon →</a>
+          </div>
+        </article>
+
+        <!-- NORTHCREST -->
+        <article class="case-card" data-live-url="">
+          <div class="case-card-top">
+            <span class="case-index">CASE 04</span>
+            <span class="case-type">Real Estate</span>
+          </div>
+          <h4>Northcrest Realty</h4>
+          <p class="case-sub">Luxury real estate with saved shortlist, mortgage calculator, and tour booking.</p>
+          <ul class="case-features">
+            <li>Saved homes drawer with persistence</li>
+            <li>Live mortgage calculator with breakdown</li>
+            <li>Property modal with gallery &amp; specs</li>
+            <li>Private viewing booking with reference code</li>
+          </ul>
+          <div class="case-card-foot">
+            <span class="case-status">Ready to host</span>
+            <a class="case-link" href="#" target="_blank" rel="noopener noreferrer">Live link soon →</a>
+          </div>
+        </article>
+      </div>
     </div>
 
     <div class="projects-ending">
@@ -766,456 +998,474 @@
   </div>
 </section>
 
-    <!-- SKILLS PLACEHOLDER -->
+        <!-- SKILLS -->
     <section class="view view--page skills-page" id="skills" data-view="skills" hidden>
-  <div class="page-shell">
-    <a class="back-link" href="#home" data-route="home">
-      <span aria-hidden="true">←</span>
-      Back home
-    </a>
+      <div class="page-shell">
+        <a class="back-link" href="#home" data-route="home">
+          <span aria-hidden="true">←</span>
+          Back home
+        </a>
 
-    <div class="skills-hero">
-      <p class="eyebrow">
-        <span class="eyebrow-line"></span>
-        03 / Skills
-      </p>
+        <div class="skills-hero">
+          <p class="eyebrow">
+            <span class="eyebrow-line"></span>
+            03 / Skills
+          </p>
 
-      <h2 class="page-title">
-        Learning the craft,<br />
-        <span>one layer at a time.</span>
-      </h2>
+          <h2 class="page-title">
+            Learning the craft,<br />
+            <span>one layer at a time.</span>
+          </h2>
 
-      <p class="page-lead">
-        This is not a list of things I claim to have mastered. It is a live
-        record of what I am learning, practicing, using, and trying to understand
-        properly as I build.
-      </p>
+          <p class="page-lead">
+            This is not a list of things I claim to have mastered. It is a live
+            record of what I am learning, practicing, using, and trying to
+            understand properly as I build. The numbers below are honest, not
+            marketing.
+          </p>
 
-      <div class="skills-legend">
-        <span class="legend-mark legend-mark--start"></span>
-        <span>Starting point</span>
-        <span class="legend-line"></span>
-        <span class="legend-mark legend-mark--growing"></span>
-        <span>Growing through practice</span>
-        <span class="legend-line"></span>
-        <span class="legend-mark legend-mark--strong"></span>
-        <span>Strong foundation</span>
-      </div>
-    </div>
-
-    <!-- FRONTEND -->
-    <section class="skills-group">
-      <div class="skills-group-intro">
-        <div>
-          <p class="section-number">01 / BUILDING FOR THE WEB</p>
-          <h3>Frontend and web.</h3>
+          <div class="skills-legend">
+            <span class="legend-mark legend-mark--start"></span>
+            <span>Starting point</span>
+            <span class="legend-line"></span>
+            <span class="legend-mark legend-mark--growing"></span>
+            <span>Growing through practice</span>
+            <span class="legend-line"></span>
+            <span class="legend-mark legend-mark--strong"></span>
+            <span>Strong foundation</span>
+          </div>
         </div>
 
-        <p>
-          The foundations. This is where I am learning how pages are built,
-          styled, made responsive, and given real behaviour.
-        </p>
-      </div>
-
-      <div class="skill-cards-grid">
-        <article class="skill-card">
-          <div class="skill-card-top">
+        <!-- FRONTEND -->
+        <section class="skills-group">
+          <div class="skills-group-intro">
             <div>
-              <p class="skill-number">01</p>
-              <h4>HTML</h4>
+              <p class="section-number">01 / BUILDING FOR THE WEB</p>
+              <h3>Frontend and web.</h3>
             </div>
 
-            <span class="skill-level">35 / 100</span>
+            <p>
+              The foundations. This is where I am learning how pages are built,
+              styled, made responsive, and given real behaviour.
+            </p>
           </div>
 
-          <div class="skill-meter" aria-label="HTML progress: 35 out of 100">
-            <span style="width: 35%"></span>
+          <div class="skill-cards-grid">
+            <article class="skill-card">
+              <div class="skill-card-top">
+                <div>
+                  <p class="skill-number">01</p>
+                  <h4>HTML</h4>
+                </div>
+                <span class="skill-level">70 / 100</span>
+              </div>
+
+              <div class="skill-meter" aria-label="HTML progress: 70 out of 100">
+                <span style="width: 70%"></span>
+              </div>
+
+              <p class="skill-description">
+                Building full sites end to end: structure, semantic sections,
+                navigation, forms, landmarks, metadata, and the meaning behind
+                the markup. HTML is where I spend most of my time because
+                everything else sits on top of it.
+              </p>
+
+              <p class="skill-focus">
+                <span>Current focus</span>
+                Multi-page structure, accessibility basics, JSON-LD, Open Graph.
+              </p>
+            </article>
+
+            <article class="skill-card">
+              <div class="skill-card-top">
+                <div>
+                  <p class="skill-number">02</p>
+                  <h4>CSS</h4>
+                </div>
+                <span class="skill-level">75 / 100</span>
+              </div>
+
+              <div class="skill-meter" aria-label="CSS progress: 75 out of 100">
+                <span style="width: 75%"></span>
+              </div>
+
+              <p class="skill-description">
+                Advanced modern CSS: custom properties, Grid and Flexbox, view
+                transitions, backdrop-filter, responsive design, animation
+                timing, and visual hierarchy. Most of my CSS budget goes into
+                spacing, rhythm, and how a page feels.
+              </p>
+
+              <p class="skill-focus">
+                <span>Current focus</span>
+                View Transitions API, backdrop-filter, layered gradients, animation curves.
+              </p>
+            </article>
+
+            <article class="skill-card">
+              <div class="skill-card-top">
+                <div>
+                  <p class="skill-number">03</p>
+                  <h4>JavaScript</h4>
+                </div>
+                <span class="skill-level">55 / 100</span>
+              </div>
+
+              <div class="skill-meter" aria-label="JavaScript progress: 55 out of 100">
+                <span style="width: 55%"></span>
+              </div>
+
+              <p class="skill-description">
+                Events, state, localStorage, async, DOM manipulation, and
+                integrations like Formspree, Supabase and PeerJS. Reading code
+                well enough to debug it matters more than memorising syntax.
+              </p>
+
+              <p class="skill-focus">
+                <span>Current focus</span>
+                Realtime sync, state management, keeping large files clean.
+              </p>
+            </article>
+
+            <article class="skill-card">
+              <div class="skill-card-top">
+                <div>
+                  <p class="skill-number">04</p>
+                  <h4>Tailwind CSS</h4>
+                </div>
+                <span class="skill-level">35 / 100</span>
+              </div>
+
+              <div class="skill-meter" aria-label="Tailwind CSS progress: 35 out of 100">
+                <span style="width: 35%"></span>
+              </div>
+
+              <p class="skill-description">
+                Used in MoonSloth. Learning utility-first styling and responsive
+                prefixes while still understanding the CSS underneath it.
+              </p>
+
+              <p class="skill-focus">
+                <span>Current focus</span>
+                Responsive prefixes, cleaner component styles.
+              </p>
+            </article>
           </div>
+        </section>
 
-          <p class="skill-description">
-            Learning how the structure of a webpage works: headings, sections,
-            links, buttons, forms, images, and the meaning behind clean HTML.
-          </p>
-
-          <p class="skill-focus">
-            <span>Current focus</span>
-            Semantic elements, better structure, and accessibility basics.
-          </p>
-        </article>
-
-        <article class="skill-card">
-          <div class="skill-card-top">
+        <!-- DESIGN -->
+        <section class="skills-group">
+          <div class="skills-group-intro">
             <div>
-              <p class="skill-number">02</p>
-              <h4>CSS</h4>
+              <p class="section-number">02 / VISUAL LANGUAGE</p>
+              <h3>Design and creative work.</h3>
             </div>
 
-            <span class="skill-level">30 / 100</span>
+            <p>
+              I care about how something feels before a person even reads every
+              word. These are the skills behind the atmosphere, structure, and
+              personality of a page.
+            </p>
           </div>
 
-          <div class="skill-meter" aria-label="CSS progress: 30 out of 100">
-            <span style="width: 30%"></span>
+          <div class="skill-cards-grid skill-cards-grid--three">
+            <article class="skill-card skill-card--creative">
+              <div class="skill-card-top">
+                <div>
+                  <p class="skill-number">05</p>
+                  <h4>Graphic Design</h4>
+                </div>
+                <span class="skill-level">50 / 100</span>
+              </div>
+
+              <div class="skill-meter" aria-label="Graphic Design progress: 50 out of 100">
+                <span style="width: 50%"></span>
+              </div>
+
+              <p class="skill-description">
+                Composition, balance, typography, colour, and how visual choices
+                make a design feel cleaner, louder, calmer, or more memorable.
+              </p>
+
+              <p class="skill-focus">
+                <span>Current focus</span>
+                Stronger composition, making visuals feel intentional.
+              </p>
+            </article>
+
+            <article class="skill-card skill-card--creative">
+              <div class="skill-card-top">
+                <div>
+                  <p class="skill-number">06</p>
+                  <h4>UI / UX Thinking</h4>
+                </div>
+                <span class="skill-level">55 / 100</span>
+              </div>
+
+              <div class="skill-meter" aria-label="UI and UX progress: 55 out of 100">
+                <span style="width: 55%"></span>
+              </div>
+
+              <p class="skill-description">
+                I now build full flows: carts, drawers, modals, empty states,
+                checkout, booking, saved state. UI is where design becomes a
+                contract with the person using it.
+              </p>
+
+              <p class="skill-focus">
+                <span>Current focus</span>
+                Clear navigation, better spacing, reducing clutter.
+              </p>
+            </article>
+
+            <article class="skill-card skill-card--creative">
+              <div class="skill-card-top">
+                <div>
+                  <p class="skill-number">07</p>
+                  <h4>Canva &amp; Figma</h4>
+                </div>
+                <span class="skill-level">40 / 100</span>
+              </div>
+
+              <div class="skill-meter" aria-label="Canva and Figma progress: 40 out of 100">
+                <span style="width: 40%"></span>
+              </div>
+
+              <p class="skill-description">
+                Using visual tools to explore layouts, build graphics, plan
+                interfaces, and turn a rough concept into something easier to
+                see and improve.
+              </p>
+
+              <p class="skill-focus">
+                <span>Current focus</span>
+                Better mockups, cleaner assets, visual consistency.
+              </p>
+            </article>
           </div>
+        </section>
 
-          <p class="skill-description">
-            Learning how to make a page feel intentional through layout, spacing,
-            colours, type, responsive design, transitions, and visual hierarchy.
-          </p>
-
-          <p class="skill-focus">
-            <span>Current focus</span>
-            Flexbox, Grid, breakpoints, glass effects, and smoother layouts.
-          </p>
-        </article>
-
-        <article class="skill-card">
-          <div class="skill-card-top">
+        <!-- AI + RESEARCH -->
+        <section class="skills-group">
+          <div class="skills-group-intro">
             <div>
-              <p class="skill-number">03</p>
-              <h4>JavaScript</h4>
+              <p class="section-number">03 / CURIOSITY AT WORK</p>
+              <h3>AI, research, and ideas.</h3>
             </div>
 
-            <span class="skill-level">20 / 100</span>
+            <p>
+              AI is part of my process, but not the whole story. I use it to ask
+              better questions, explore ideas, learn faster, and turn rough
+              thoughts into projects I can test.
+            </p>
           </div>
 
-          <div class="skill-meter" aria-label="JavaScript progress: 20 out of 100">
-            <span style="width: 20%"></span>
+          <div class="skill-cards-grid skill-cards-grid--three">
+            <article class="skill-card skill-card--ai">
+              <div class="skill-card-top">
+                <div>
+                  <p class="skill-number">08</p>
+                  <h4>AI Prompting</h4>
+                </div>
+                <span class="skill-level">80 / 100</span>
+              </div>
+
+              <div class="skill-meter" aria-label="AI prompting progress: 80 out of 100">
+                <span style="width: 80%"></span>
+              </div>
+
+              <p class="skill-description">
+                I use AI as a working partner, not a magic button. I keep
+                context, check answers, and treat it as a thinking tool that
+                speeds up learning instead of replacing it.
+              </p>
+
+              <p class="skill-focus">
+                <span>Current focus</span>
+                Better prompts, honest checking, learning from the output.
+              </p>
+            </article>
+
+            <article class="skill-card skill-card--ai">
+              <div class="skill-card-top">
+                <div>
+                  <p class="skill-number">09</p>
+                  <h4>Deep Research</h4>
+                </div>
+                <span class="skill-level">65 / 100</span>
+              </div>
+
+              <div class="skill-meter" aria-label="Deep Research progress: 65 out of 100">
+                <span style="width: 65%"></span>
+              </div>
+
+              <p class="skill-description">
+                I dig past the first answer. Compare sources, look for context,
+                ask why something works, and reject confident-sounding answers
+                that do not hold up.
+              </p>
+
+              <p class="skill-focus">
+                <span>Current focus</span>
+                Finding better sources, questioning claims, connecting ideas.
+              </p>
+            </article>
+
+            <article class="skill-card skill-card--ai">
+              <div class="skill-card-top">
+                <div>
+                  <p class="skill-number">10</p>
+                  <h4>Rapid Prototyping</h4>
+                </div>
+                <span class="skill-level">75 / 100</span>
+              </div>
+
+              <div class="skill-meter" aria-label="Rapid Prototyping progress: 75 out of 100">
+                <span style="width: 75%"></span>
+              </div>
+
+              <p class="skill-description">
+                Built a live client storefront, a word game with realtime
+                multiplayer, four studio concept demos for different industries,
+                and several personal sites. Turning an idea into something
+                clickable is where I am strongest.
+              </p>
+
+              <p class="skill-focus">
+                <span>Current focus</span>
+                Building smaller, testing faster, avoiding endless planning.
+              </p>
+            </article>
           </div>
+        </section>
 
-          <p class="skill-description">
-            Learning the logic behind the screen: variables, functions, events,
-            conditions, arrays, browser storage, and interactive behaviour.
-          </p>
-
-          <p class="skill-focus">
-            <span>Current focus</span>
-            Understanding existing code, debugging slowly, and making small edits.
-          </p>
-        </article>
-
-        <article class="skill-card">
-          <div class="skill-card-top">
+        <!-- TOOLS -->
+        <section class="skills-group">
+          <div class="skills-group-intro">
             <div>
-              <p class="skill-number">04</p>
-              <h4>Tailwind CSS</h4>
+              <p class="section-number">04 / THE WORKBENCH</p>
+              <h3>Tools and workflow.</h3>
             </div>
 
-            <span class="skill-level">25 / 100</span>
+            <p>
+              The tools are not the skill by themselves. They are the workspace
+              I use to learn, build, keep projects safe, and put them online.
+            </p>
           </div>
 
-          <div class="skill-meter" aria-label="Tailwind CSS progress: 25 out of 100">
-            <span style="width: 25%"></span>
+          <div class="tool-list">
+            <article class="tool-row">
+              <div class="tool-row-title">
+                <span class="tool-row-number">01</span>
+                <h4>VS Code</h4>
+              </div>
+              <p>Where I write, read, test, and slowly understand the code behind my projects.</p>
+              <span class="tool-row-status">Daily workspace</span>
+            </article>
+
+            <article class="tool-row">
+              <div class="tool-row-title">
+                <span class="tool-row-number">02</span>
+                <h4>GitHub</h4>
+              </div>
+              <p>Where projects live, changes are tracked, and working versions can be kept safe.</p>
+              <span class="tool-row-status">Learning workflow</span>
+            </article>
+
+            <article class="tool-row">
+              <div class="tool-row-title">
+                <span class="tool-row-number">03</span>
+                <h4>Vercel</h4>
+              </div>
+              <p>Where the live sites ship from. UltimateKoncept and Wordseek are deployed here.</p>
+              <span class="tool-row-status">Shipping live</span>
+            </article>
+
+            <article class="tool-row">
+              <div class="tool-row-title">
+                <span class="tool-row-number">04</span>
+                <h4>Netlify</h4>
+              </div>
+              <p>Where the concept demos and earlier builds live. EchoPlex old versions and MoonSloth are here too.</p>
+              <span class="tool-row-status">Shipping demos</span>
+            </article>
+
+            <article class="tool-row">
+              <div class="tool-row-title">
+                <span class="tool-row-number">05</span>
+                <h4>Supabase</h4>
+              </div>
+              <p>Used for realtime multiplayer in Wordseek. Learning auth, saved data, and database patterns.</p>
+              <span class="tool-row-status">In projects</span>
+            </article>
+
+            <article class="tool-row">
+              <div class="tool-row-title">
+                <span class="tool-row-number">06</span>
+                <h4>Sentry</h4>
+              </div>
+              <p>For noticing errors and understanding what breaks after a project is deployed.</p>
+              <span class="tool-row-status">Learning</span>
+            </article>
+
+            <article class="tool-row">
+              <div class="tool-row-title">
+                <span class="tool-row-number">07</span>
+                <h4>Browser DevTools</h4>
+              </div>
+              <p>Where I inspect pages, read errors, test styles, and figure out why something is not behaving.</p>
+              <span class="tool-row-status">Using daily</span>
+            </article>
+
+            <article class="tool-row">
+              <div class="tool-row-title">
+                <span class="tool-row-number">08</span>
+                <h4>ImageMagick · WebP pipeline</h4>
+              </div>
+              <p>Batch-converting photos to WebP for UltimateKoncept so the gallery loads fast on phones.</p>
+              <span class="tool-row-status">In production</span>
+            </article>
+          </div>
+        </section>
+
+        <!-- FUTURE -->
+        <section class="future-learning">
+          <div class="future-learning-copy">
+            <p class="section-number">05 / HORIZONS</p>
+            <h3>There is still a lot I want to understand.</h3>
+            <p>
+              I do not want to stay in one small box forever. These are directions
+              I want to explore deeply when my foundation is stronger.
+            </p>
           </div>
 
-          <p class="skill-description">
-            Using Tailwind to understand utility-first styling and build layouts
-            faster while still learning what the CSS underneath is doing.
-          </p>
+          <div class="future-skill-cloud">
+            <span>Computer Networking</span>
+            <span>Cybersecurity</span>
+            <span>Cloud Computing</span>
+            <span>Data Analysis</span>
+            <span>Machine Learning</span>
+            <span>Artificial Intelligence</span>
+            <span>Smart Contracts</span>
+            <span>Web3</span>
+            <span>Full-Stack Development</span>
+          </div>
 
-          <p class="skill-focus">
-            <span>Current focus</span>
-            Reading utility classes, responsive prefixes, and cleaner component styles.
+          <p class="future-note">
+            <span>Note to future me:</span>
+            Learn deeply, not just widely.
           </p>
-        </article>
-      </div>
-    </section>
+        </section>
 
-    <!-- DESIGN -->
-    <section class="skills-group">
-      <div class="skills-group-intro">
-        <div>
-          <p class="section-number">02 / VISUAL LANGUAGE</p>
-          <h3>Design and creative work.</h3>
+        <div class="skills-ending">
+          <span>✦</span>
+          <p>
+            The numbers will change. The point is to keep moving.
+          </p>
         </div>
-
-        <p>
-          I care about how something feels before a person even reads every word.
-          These are the skills behind the atmosphere, structure, and personality
-          of a page.
-        </p>
-      </div>
-
-      <div class="skill-cards-grid skill-cards-grid--three">
-        <article class="skill-card skill-card--creative">
-          <div class="skill-card-top">
-            <div>
-              <p class="skill-number">05</p>
-              <h4>Graphic Design</h4>
-            </div>
-
-            <span class="skill-level">45 / 100</span>
-          </div>
-
-          <div class="skill-meter" aria-label="Graphic Design progress: 45 out of 100">
-            <span style="width: 45%"></span>
-          </div>
-
-          <p class="skill-description">
-            Exploring composition, balance, typography, colour, and how visual
-            choices can make a design feel cleaner, louder, calmer, or more memorable.
-          </p>
-
-          <p class="skill-focus">
-            <span>Current focus</span>
-            Stronger composition and making visuals feel less random.
-          </p>
-        </article>
-
-        <article class="skill-card skill-card--creative">
-          <div class="skill-card-top">
-            <div>
-              <p class="skill-number">06</p>
-              <h4>UI / UX Thinking</h4>
-            </div>
-
-            <span class="skill-level">30 / 100</span>
-          </div>
-
-          <div class="skill-meter" aria-label="UI and UX progress: 30 out of 100">
-            <span style="width: 30%"></span>
-          </div>
-
-          <p class="skill-description">
-            Learning to think about what a person sees first, where they click,
-            what feels confusing, and how design can make an experience easier.
-          </p>
-
-          <p class="skill-focus">
-            <span>Current focus</span>
-            Clear navigation, better spacing, and reducing unnecessary clutter.
-          </p>
-        </article>
-
-        <article class="skill-card skill-card--creative">
-          <div class="skill-card-top">
-            <div>
-              <p class="skill-number">07</p>
-              <h4>Canva & Figma</h4>
-            </div>
-
-            <span class="skill-level">35 / 100</span>
-          </div>
-
-          <div class="skill-meter" aria-label="Canva and Figma progress: 35 out of 100">
-            <span style="width: 35%"></span>
-          </div>
-
-          <p class="skill-description">
-            Using visual tools to explore layouts, build graphics, plan interfaces,
-            and turn a rough concept into something easier to see and improve.
-          </p>
-
-          <p class="skill-focus">
-            <span>Current focus</span>
-            Better mockups, cleaner assets, and visual consistency.
-          </p>
-        </article>
       </div>
     </section>
-
-    <!-- AI + RESEARCH -->
-    <section class="skills-group">
-      <div class="skills-group-intro">
-        <div>
-          <p class="section-number">03 / CURIOSITY AT WORK</p>
-          <h3>AI, research, and ideas.</h3>
-        </div>
-
-        <p>
-          AI is part of my process, but not the whole story. I use it to ask
-          better questions, explore ideas, learn faster, and turn rough thoughts
-          into projects I can test.
-        </p>
-      </div>
-
-      <div class="skill-cards-grid skill-cards-grid--three">
-        <article class="skill-card skill-card--ai">
-          <div class="skill-card-top">
-            <div>
-              <p class="skill-number">08</p>
-              <h4>AI Prompting</h4>
-            </div>
-
-            <span class="skill-level">55 / 100</span>
-          </div>
-
-          <div class="skill-meter" aria-label="AI prompting progress: 55 out of 100">
-            <span style="width: 55%"></span>
-          </div>
-
-          <p class="skill-description">
-            Learning how to communicate clearly with AI tools: giving context,
-            asking better questions, checking answers, and turning ideas into
-            useful starting points.
-          </p>
-
-          <p class="skill-focus">
-            <span>Current focus</span>
-            Better prompts, honest checking, and learning from the output.
-          </p>
-        </article>
-
-        <article class="skill-card skill-card--ai">
-          <div class="skill-card-top">
-            <div>
-              <p class="skill-number">09</p>
-              <h4>Deep Research</h4>
-            </div>
-
-            <span class="skill-level">50 / 100</span>
-          </div>
-
-          <div class="skill-meter" aria-label="Deep Research progress: 50 out of 100">
-            <span style="width: 50%"></span>
-          </div>
-
-          <p class="skill-description">
-            I like digging past the first answer. Research means comparing
-            information, looking for context, asking why something works, and
-            not accepting every confident answer immediately.
-          </p>
-
-          <p class="skill-focus">
-            <span>Current focus</span>
-            Finding better sources, questioning claims, and connecting ideas.
-          </p>
-        </article>
-
-        <article class="skill-card skill-card--ai">
-          <div class="skill-card-top">
-            <div>
-              <p class="skill-number">10</p>
-              <h4>Rapid Prototyping</h4>
-            </div>
-
-            <span class="skill-level">40 / 100</span>
-          </div>
-
-          <div class="skill-meter" aria-label="Rapid Prototyping progress: 40 out of 100">
-            <span style="width: 40%"></span>
-          </div>
-
-          <p class="skill-description">
-            Turning an idea into a rough page, tool, game, or visual quickly,
-            then using what works and what fails to decide what the next version needs.
-          </p>
-
-          <p class="skill-focus">
-            <span>Current focus</span>
-            Building smaller, testing faster, and avoiding endless planning.
-          </p>
-        </article>
-      </div>
-    </section>
-
-    <!-- TOOLS -->
-    <section class="skills-group">
-      <div class="skills-group-intro">
-        <div>
-          <p class="section-number">04 / THE WORKBENCH</p>
-          <h3>Tools and workflow.</h3>
-        </div>
-
-        <p>
-          The tools are not the skill by themselves. They are the workspace I
-          use to learn, build, keep projects safe, and put them online.
-        </p>
-      </div>
-
-      <div class="tool-list">
-        <article class="tool-row">
-          <div class="tool-row-title">
-            <span class="tool-row-number">01</span>
-            <h4>VS Code</h4>
-          </div>
-          <p>Where I write, read, test, and slowly understand the code behind my projects.</p>
-          <span class="tool-row-status">Daily workspace</span>
-        </article>
-
-        <article class="tool-row">
-          <div class="tool-row-title">
-            <span class="tool-row-number">02</span>
-            <h4>GitHub</h4>
-          </div>
-          <p>Where projects live, changes are tracked, and working versions can be kept safe.</p>
-          <span class="tool-row-status">Learning workflow</span>
-        </article>
-
-        <article class="tool-row">
-          <div class="tool-row-title">
-            <span class="tool-row-number">03</span>
-            <h4>Vercel</h4>
-          </div>
-          <p>Where web projects can be deployed so they become real links instead of only local files.</p>
-          <span class="tool-row-status">Deploying projects</span>
-        </article>
-
-        <article class="tool-row">
-          <div class="tool-row-title">
-            <span class="tool-row-number">04</span>
-            <h4>Supabase</h4>
-          </div>
-          <p>A tool I am exploring for databases, authentication, saved data, and future interactive features.</p>
-          <span class="tool-row-status">Exploring</span>
-        </article>
-
-        <article class="tool-row">
-          <div class="tool-row-title">
-            <span class="tool-row-number">05</span>
-            <h4>Sentry</h4>
-          </div>
-          <p>A tool for noticing errors and understanding what breaks after a project is deployed.</p>
-          <span class="tool-row-status">Learning</span>
-        </article>
-
-        <article class="tool-row">
-          <div class="tool-row-title">
-            <span class="tool-row-number">06</span>
-            <h4>Browser DevTools</h4>
-          </div>
-          <p>Where I inspect pages, read errors, test styles, and figure out why something is not behaving.</p>
-          <span class="tool-row-status">Using more often</span>
-        </article>
-      </div>
-    </section>
-
-    <!-- FUTURE -->
-    <section class="future-learning">
-      <div class="future-learning-copy">
-        <p class="section-number">05 / HORIZONS</p>
-        <h3>There is still a lot I want to understand.</h3>
-        <p>
-          I do not want to stay in one small box forever. These are directions
-          I want to explore deeply when my foundation is stronger.
-        </p>
-      </div>
-
-      <div class="future-skill-cloud">
-        <span>Computer Networking</span>
-        <span>Cybersecurity</span>
-        <span>Cloud Computing</span>
-        <span>Data Analysis</span>
-        <span>Machine Learning</span>
-        <span>Artificial Intelligence</span>
-        <span>Smart Contracts</span>
-        <span>Web3</span>
-        <span>Full-Stack Development</span>
-      </div>
-
-      <p class="future-note">
-        <span>Note to future me:</span>
-        Learn deeply, not just widely.
-      </p>
-    </section>
-
-    <div class="skills-ending">
-      <span>✦</span>
-      <p>
-        The numbers will change. The point is to keep moving.
-      </p>
-    </div>
-  </div>
-</section>
 
     <!-- PROJECT STORIES PLACEHOLDER -->
     <section
@@ -1248,7 +1498,7 @@
       </p>
     </div>
 
-    <!-- ECHOPLEX STORY -->
+        <!-- ECHOPLEX STORY -->
     <article class="story-card" id="story-echoplex" data-story-card="echoplex">
       <div class="story-card-header">
         <p class="project-index">01 / ECHOPLEX</p>
@@ -1297,11 +1547,6 @@
           exist long enough for you to see what should become better.
         </p>
       </div>
-
-      <p class="edit-note">
-        Edit this later with the exact first idea, the hardest bug, the funniest
-        failure, and the version of EchoPlex you want to build next.
-      </p>
     </article>
 
     <!-- WORDSEEK STORY -->
@@ -1353,11 +1598,6 @@
           is proof that you can keep returning, testing, fixing, and learning.
         </p>
       </div>
-
-      <p class="edit-note">
-        Later, add the real moments here: the duplicate-letter bug, the
-        dictionary decisions, the Vercel deployment, and what Wordseek becomes next.
-      </p>
     </article>
 
     <!-- MOONSLOTH STORY -->
@@ -1407,11 +1647,6 @@
           instead of competing for attention.
         </p>
       </div>
-
-      <p class="edit-note">
-        Add the full MoonSloth story later: what it represents, what you tried,
-        what worked, and what you would redesign now.
-      </p>
     </article>
 
     <div class="stories-ending">
@@ -1588,201 +1823,206 @@
   </div>
 </section>
 
-<section class="view view--page now-page" id="now" data-view="now" hidden>
-  <div class="page-shell">
-    <a class="back-link" href="#about" data-route="about">
-      <span aria-hidden="true">←</span>
-      Back to About
-    </a>
+    <section class="view view--page now-page" id="now" data-view="now" hidden>
+      <div class="page-shell">
+        <a class="back-link" href="#about" data-route="about">
+          <span aria-hidden="true">←</span>
+          Back to About
+        </a>
 
-    <div class="now-hero">
-      <p class="eyebrow">
-        <span class="eyebrow-line"></span>
-        02 / Now
-      </p>
+        <div class="now-hero">
+          <p class="eyebrow">
+            <span class="eyebrow-line"></span>
+            02 / Now
+          </p>
 
-      <h2 class="page-title">
-        Learning and growing,<br />
-        <span>for real.</span>
-      </h2>
+          <h2 class="page-title">
+            Learning and growing,<br />
+            <span>for real.</span>
+          </h2>
 
-      <p class="page-lead">
-        Right now, I am building a proper foundation in technology instead of
-        just knowing a little bit about everything. I am still early in the
-        process, but I am serious about it.
-      </p>
-    </div>
+          <p class="page-lead">
+            Right now I am past the point of starting tutorials. The work is
+            shipping: live sites, real users, real feedback. I am still early in
+            the long game, but I am serious about it.
+          </p>
+        </div>
 
-    <section class="now-foundation">
-      <div class="now-section-heading">
-        <p class="section-number">01 / THE FOUNDATION</p>
-        <h3>Start with the things underneath the screen.</h3>
-      </div>
+        <section class="now-foundation">
+          <div class="now-section-heading">
+            <p class="section-number">01 / THE FOUNDATION</p>
+            <h3>Start with the things underneath the screen.</h3>
+          </div>
 
-      <div class="now-foundation-content">
-        <p>
-          I am learning web development from the ground up: HTML, CSS, and
-          JavaScript first. I want to understand how websites actually work,
-          not just use tools that generate them for me.
-        </p>
+          <div class="now-foundation-content">
+            <p>
+              I have shipped a live client storefront, built a word game with
+              realtime multiplayer, and turned four completely different
+              industries into working concept demos. The foundation now is depth:
+              understanding the systems underneath what I build so I am not stuck
+              the next time something breaks.
+            </p>
 
-        <p>
-          I am also interested in frameworks, smart contracts, and the other
-          things that come with building real digital products. But for now,
-          the goal is simple: learn the basics, build small things, break
-          things, fix them, and keep improving.
-        </p>
-      </div>
+            <p>
+              I am also interested in frameworks, smart contracts, and the other
+              things that come with building real digital products. But for now
+              the goal is simple: build more things, break things, fix them, and
+              keep improving.
+            </p>
+          </div>
 
-      <div class="now-core-skills">
-        <span>HTML</span>
-        <span>CSS</span>
-        <span>JavaScript</span>
-        <span>Design</span>
-        <span>GitHub</span>
-        <span>Deployment</span>
+          <div class="now-core-skills">
+            <span>HTML</span>
+            <span>CSS</span>
+            <span>JavaScript</span>
+            <span>Design</span>
+            <span>Supabase</span>
+            <span>GitHub</span>
+            <span>Deployment</span>
+            <span>WebP pipeline</span>
+          </div>
+        </section>
+
+        <section class="now-exploration">
+          <div class="now-section-heading">
+            <p class="section-number">02 / WHAT I WANT TO EXPLORE</p>
+            <h3>Technology is bigger than one lane.</h3>
+          </div>
+
+          <p class="now-exploration-intro">
+            I do not want to stop at web development. Over time, I want to explore
+            these areas properly, not overnight, and not only at surface level.
+          </p>
+
+          <div class="now-exploration-grid">
+            <article>
+              <span>01</span>
+              <h4>Computer networking</h4>
+              <p>Understanding how devices, systems, and the internet communicate.</p>
+            </article>
+
+            <article>
+              <span>02</span>
+              <h4>Cybersecurity</h4>
+              <p>Learning how systems are protected and how digital risk is managed.</p>
+            </article>
+
+            <article>
+              <span>03</span>
+              <h4>Cloud computing</h4>
+              <p>Exploring the infrastructure that lets products scale and stay online.</p>
+            </article>
+
+            <article>
+              <span>04</span>
+              <h4>Data analysis</h4>
+              <p>Using information carefully to understand patterns and make better decisions.</p>
+            </article>
+
+            <article>
+              <span>05</span>
+              <h4>Machine learning</h4>
+              <p>Understanding how models learn from data and where they are useful.</p>
+            </article>
+
+            <article>
+              <span>06</span>
+              <h4>Artificial intelligence</h4>
+              <p>Learning the systems, possibilities, and limits behind the tools I use.</p>
+            </article>
+
+            <article>
+              <span>07</span>
+              <h4>Web3 and smart contracts</h4>
+              <p>Exploring decentralized systems, digital ownership, and programmable value.</p>
+            </article>
+          </div>
+
+          <p class="now-statement">
+            I know I cannot master all of this overnight. I want to slowly become
+            someone who can understand more than one side of technology.
+          </p>
+        </section>
+
+        <section class="now-building">
+          <div class="now-building-copy">
+            <p class="section-number">03 / WHAT I AM BUILDING</p>
+            <h3>Projects, experiments, and rough ideas worth testing.</h3>
+
+            <p>
+              Right now I am shipping. A live storefront for an African grocery
+              brand. A word game with realtime multiplayer, chat, and themes. A
+              personal site with a drag-to-select navigation wheel. Four studio
+              concept demos for industries that need them: commerce, luxury
+              service, hospitality, and real estate.
+            </p>
+
+            <p>
+              Nothing here is supposed to be finished forever. Every one of them
+              is part of how I learn.
+            </p>
+          </div>
+
+          <div class="now-questions">
+            <p class="section-number">THE QUESTIONS I TEST</p>
+            <p>Can I make a navigation wheel feel magical without a tutorial for it?</p>
+            <p>Can I get a multi-page site to feel like a real app?</p>
+            <p>Can I build something a real business would actually pay for?</p>
+            <p>Can I turn a rough idea into a working pitch in a weekend?</p>
+          </div>
+
+          <p class="now-building-ending">
+            Smaller experiments matter because they teach me things that tutorials
+            do not always teach. They show me what I do not understand yet.
+          </p>
+        </section>
+
+        <section class="now-soundtrack">
+          <div class="now-soundtrack-copy">
+            <p class="section-number">04 / THE SOUNDTRACK</p>
+            <h3>Music is always around.</h3>
+
+            <p>
+              Music is there when I am thinking, researching, building, or just
+              existing. I listen based on the mood, lyrics, voice, energy, or
+              whether a song feels like it belongs in that exact moment.
+            </p>
+          </div>
+
+          <div class="artist-cloud" aria-label="Artists in my current rotation">
+            <span>Sia</span>
+            <span>Lil Durk</span>
+            <span>Eminem</span>
+            <span>Tatiana Manaois</span>
+            <span>Adele</span>
+            <span>Billie Eilish</span>
+            <span>Sabrina Carpenter</span>
+            <span>King Von</span>
+            <span>Juice WRLD</span>
+            <span>Roddy Ricch</span>
+            <span>Jhené Aiko</span>
+            <span>2Pac</span>
+          </div>
+
+          <div class="album-note">
+            <span class="album-note-mark" aria-hidden="true">♫</span>
+            <p>
+              <span>If I had to choose one album:</span>
+              <strong>This Is Acting. Sia.</strong> The vocals, emotion, and replay
+              value are different. It is one of those albums that does not get old.
+            </p>
+          </div>
+        </section>
+
+        <div class="now-ending">
+          <span>✦</span>
+          <p>
+            I want to reach the point where I can look at an idea and know how to
+            turn it into something real.
+          </p>
+        </div>
       </div>
     </section>
-
-    <section class="now-exploration">
-      <div class="now-section-heading">
-        <p class="section-number">02 / WHAT I WANT TO EXPLORE</p>
-        <h3>Technology is bigger than one lane.</h3>
-      </div>
-
-      <p class="now-exploration-intro">
-        I do not want to stop at web development. Over time, I want to explore
-        these areas properly—not overnight, and not only at surface level.
-      </p>
-
-      <div class="now-exploration-grid">
-        <article>
-          <span>01</span>
-          <h4>Computer networking</h4>
-          <p>Understanding how devices, systems, and the internet communicate.</p>
-        </article>
-
-        <article>
-          <span>02</span>
-          <h4>Cybersecurity</h4>
-          <p>Learning how systems are protected and how digital risk is managed.</p>
-        </article>
-
-        <article>
-          <span>03</span>
-          <h4>Cloud computing</h4>
-          <p>Exploring the infrastructure that lets products scale and stay online.</p>
-        </article>
-
-        <article>
-          <span>04</span>
-          <h4>Data analysis</h4>
-          <p>Using information carefully to understand patterns and make better decisions.</p>
-        </article>
-
-        <article>
-          <span>05</span>
-          <h4>Machine learning</h4>
-          <p>Understanding how models learn from data and where they are useful.</p>
-        </article>
-
-        <article>
-          <span>06</span>
-          <h4>Artificial intelligence</h4>
-          <p>Learning the systems, possibilities, and limits behind the tools I use.</p>
-        </article>
-
-        <article>
-          <span>07</span>
-          <h4>Web3 and smart contracts</h4>
-          <p>Exploring decentralized systems, digital ownership, and programmable value.</p>
-        </article>
-      </div>
-
-      <p class="now-statement">
-        I know I cannot master all of this overnight. I want to slowly become
-        someone who can understand more than one side of technology.
-      </p>
-    </section>
-
-    <section class="now-building">
-      <div class="now-building-copy">
-        <p class="section-number">03 / WHAT I AM BUILDING</p>
-        <h3>Projects, experiments, and rough ideas worth testing.</h3>
-
-        <p>
-          Most of what I build right now is a mix of actual projects and small
-          experiments. EchoPlex is one of the projects I keep returning to. As I
-          understand more about design, structure, and code, I go back and
-          improve it.
-        </p>
-
-        <p>
-          It is not supposed to be “finished forever.” It is part of how I
-          learn.
-        </p>
-      </div>
-
-      <div class="now-questions">
-        <p class="section-number">THE QUESTIONS I TEST</p>
-        <p>Can I make this layout feel better?</p>
-        <p>Can I make a button or animation feel smoother?</p>
-        <p>Can I build this idea without it breaking?</p>
-        <p>Can I turn a rough thought into a working page?</p>
-      </div>
-
-      <p class="now-building-ending">
-        Smaller experiments matter because they teach me things that tutorials
-        do not always teach. They show me what I do not understand yet.
-      </p>
-    </section>
-
-    <section class="now-soundtrack">
-      <div class="now-soundtrack-copy">
-        <p class="section-number">04 / THE SOUNDTRACK</p>
-        <h3>Music is always around.</h3>
-
-        <p>
-          Music is there when I am thinking, researching, building, or just
-          existing. I listen based on the mood, lyrics, voice, energy, or
-          whether a song feels like it belongs in that exact moment.
-        </p>
-      </div>
-
-      <div class="artist-cloud" aria-label="Artists in my current rotation">
-        <span>Sia</span>
-        <span>Lil Durk</span>
-        <span>Eminem</span>
-        <span>Tatiana Manaois</span>
-        <span>Adele</span>
-        <span>Billie Eilish</span>
-        <span>Sabrina Carpenter</span>
-        <span>King Von</span>
-        <span>Juice WRLD</span>
-        <span>Roddy Ricch</span>
-        <span>Jhené Aiko</span>
-        <span>2Pac</span>
-      </div>
-
-      <div class="album-note">
-        <span class="album-note-mark" aria-hidden="true">♫</span>
-        <p>
-          <span>If I had to choose one album:</span>
-          <strong>This Is Acting — Sia.</strong> The vocals, emotion, and replay
-          value are different. It is one of those albums that does not get old.
-        </p>
-      </div>
-    </section>
-
-    <div class="now-ending">
-      <span>✦</span>
-      <p>
-        I want to reach the point where I can look at an idea and know how to
-        turn it into something real.
-      </p>
-    </div>
-  </div>
-</section>
 
     <!-- PRINCIPLES PLACEHOLDER -->
     <section
@@ -1979,154 +2219,371 @@
   </div>
 </section>
 
-    <!-- CATALOGUE EMPTY PAGE -->
-    <section class="view view--page" id="catalogue" data-view="catalogue" hidden>
-      <div class="page-shell">
-        <a class="back-link" href="#about" data-route="about"><span aria-hidden="true">←</span> Back to About</a>
-        <p class="eyebrow"><span class="eyebrow-line"></span>05 / Catalogue</p>
-        <h2 class="page-title">A life still being<br /><span>filed into chapters.</span></h2>
-        <p class="page-lead">
-          A living catalogue of turning points, stories, eras, lessons, and
-          moments that shaped who I am becoming.
-        </p>
-        <div class="empty-state">
-          <span class="empty-orbit" aria-hidden="true"></span>
-          <p class="empty-label">No chapters filed yet</p>
-          <h3>The first entry is waiting.</h3>
-          <p>Some stories need time before they are ready to be written down.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- DIGITAL GARDEN EMPTY PAGE -->
-    <section class="view view--page" id="garden" data-view="garden" hidden>
-      <div class="page-shell">
-        <a class="back-link" href="#about" data-route="about"><span aria-hidden="true">←</span> Back to About</a>
-        <p class="eyebrow"><span class="eyebrow-line"></span>06 / Digital Garden</p>
-        <h2 class="page-title">Ideas are allowed<br /><span>to be unfinished.</span></h2>
-        <p class="page-lead">
-          A notebook for random thoughts, phrases, future projects, research
-          trails, songs, code notes, questions, and things that might grow later.
-        </p>
-        <div class="empty-state">
-          <span class="empty-orbit empty-orbit--garden" aria-hidden="true"></span>
-          <p class="empty-label">The garden is still being planted</p>
-          <h3>Nothing is finished here on purpose.</h3>
-          <p>The first notes will appear when they are ready, not when they are perfect.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONTACT PLACEHOLDER -->
-    <section class="view view--page contact-page" id="contact" data-view="contact" hidden>
+    <!-- CATALOGUE -->
+<section class="view view--page catalogue-page" id="catalogue" data-view="catalogue" hidden>
   <div class="page-shell">
-    <a class="back-link" href="#home" data-route="home">
+    <a class="back-link" href="#about" data-route="about">
       <span aria-hidden="true">←</span>
-      Back home
+      Back to About
     </a>
 
-    <div class="contact-hero">
+    <div class="catalogue-hero">
       <p class="eyebrow">
         <span class="eyebrow-line"></span>
-        05 / Contact
+        05 / Catalogue
       </p>
-
       <h2 class="page-title">
-        Say hello. Share<br />
-        <span>an idea.</span>
+        A life still being<br />
+        <span>filed into chapters.</span>
       </h2>
-
       <p class="page-lead">
-        If you want to talk about a project, design, code, games, tech,
-        learning, or an idea you cannot stop thinking about, I am open to a
-        good conversation.
+        A living catalogue of turning points, stories, eras, lessons, and
+        moments that shaped who I am becoming. Some entries are already written.
+        Others are still waiting for the right words.
       </p>
     </div>
 
-    <div class="contact-grid">
-      <section class="contact-main-card">
-        <p class="section-number">WAYS TO FIND ME</p>
-
-        <div class="contact-links">
-          <!-- Replace YOUR_GITHUB_USERNAME before publishing -->
-          <a
-            class="contact-link-card"
-            href="https://github.com/YOUR_GITHUB_USERNAME"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <span class="contact-link-icon" aria-hidden="true">GH</span>
-
-            <span class="contact-link-copy">
-              <span class="contact-link-label">GitHub</span>
-              <span class="contact-link-value">See what I am building</span>
-            </span>
-
-            <span class="contact-link-arrow" aria-hidden="true">↗</span>
-          </a>
-
-          <!-- Replace your-email@example.com before publishing -->
-          <a class="contact-link-card" href="mailto:your-email@example.com">
-            <span class="contact-link-icon" aria-hidden="true">@</span>
-
-            <span class="contact-link-copy">
-              <span class="contact-link-label">Email</span>
-              <span class="contact-link-value">Send a message directly</span>
-            </span>
-
-            <span class="contact-link-arrow" aria-hidden="true">↗</span>
-          </a>
+    <div class="catalogue-list">
+      <article class="catalogue-chapter">
+        <div class="catalogue-chapter-meta">
+          <span class="catalogue-number">01</span>
+          <p>Turning points</p>
         </div>
-
-        <p class="contact-small-note">
-          Replace the placeholder GitHub username and email address before
-          publishing this page.
-        </p>
-      </section>
-
-      <aside class="contact-side-card">
-        <span class="contact-orbit contact-orbit--one" aria-hidden="true"></span>
-        <span class="contact-orbit contact-orbit--two" aria-hidden="true"></span>
-
-        <div class="contact-side-content">
-          <p class="section-number">CURRENT SIGNAL</p>
-
-          <h3>
-            Usually learning, building, researching, or taking something apart
-            to see how it works.
-          </h3>
-
+        <div class="catalogue-chapter-content">
+          <h3>The moments that changed the direction.</h3>
           <p>
-            The best messages are specific. Tell me what you are making, what
-            you are curious about, or what made you think we should talk.
+            The clearest one is my mum asking me whether I wanted to learn
+            computing. It was a small question but it reframed everything after
+            it. Before that, I was drifting between paths that did not feel like
+            mine. After it, there was a direction.
           </p>
-
-          <div class="contact-status">
-            <span></span>
-            Open to conversations
-          </div>
+          <p>
+            Other turning points came slower — realising networking was not
+            the lane I wanted, discovering web development, getting curious
+            about Web3, and finding out that AI could help me learn faster
+            instead of replacing the learning.
+          </p>
+          <p class="catalogue-note">More turning points will be added as they happen.</p>
         </div>
+      </article>
 
-        <span class="contact-side-mark" aria-hidden="true">✦</span>
-      </aside>
+      <article class="catalogue-chapter">
+        <div class="catalogue-chapter-meta">
+          <span class="catalogue-number">02</span>
+          <p>Secondary school days</p>
+        </div>
+        <div class="catalogue-chapter-content">
+          <h3>Where a lot of who I am now was formed.</h3>
+          <p>
+            Secondary school was not just classes. It was the people, the noise,
+            the friendships that lasted, the ones that did not, and the small
+            moments that taught me more about myself than any textbook could.
+          </p>
+          <p>
+            Some of the way I think, the way I carry myself quietly, and the way
+            I care about not letting people suffer — all of that started to take
+            shape there. Not because anyone taught it. Because school is where
+            you find out what kind of person you are becoming when nobody is
+            watching.
+          </p>
+          <p class="catalogue-note">Full entry still being written.</p>
+        </div>
+      </article>
+
+      <article class="catalogue-chapter">
+        <div class="catalogue-chapter-meta">
+          <span class="catalogue-number">03</span>
+          <p>Lessons</p>
+        </div>
+        <div class="catalogue-chapter-content">
+          <h3>The things I keep having to learn again.</h3>
+          <p>
+            The first version never feels ready. Waiting to feel ready is a
+            trap. Building something small and ugly beats planning something
+            perfect and never starting.
+          </p>
+          <p>
+            The second lesson is about attention. Not every opinion deserves
+            space in your head. Not every person needs access to you. Protecting
+            the people who matter is worth more than proving something to the
+            people who do not.
+          </p>
+          <p>
+            The third one is still settling in: you do not become capable by
+            reading about capability. You become capable by doing the thing
+            badly until you stop doing it badly.
+          </p>
+        </div>
+      </article>
+
+      <article class="catalogue-chapter">
+        <div class="catalogue-chapter-meta">
+          <span class="catalogue-number">04</span>
+          <p>Realizations</p>
+        </div>
+        <div class="catalogue-chapter-content">
+          <h3>The quiet shifts that change everything.</h3>
+          <p>
+            Realising that being quiet is not the same as being cold. Realising
+            that respect has to go both ways. Realising that being kind does
+            not mean letting people walk over you.
+          </p>
+          <p>
+            And the biggest one: the work that actually moves you forward is
+            usually the work nobody claps for — late nights, small fixes,
+            returning to the same project for the seventh time.
+          </p>
+          <p class="catalogue-note">More entries to come.</p>
+        </div>
+      </article>
     </div>
 
-    <section class="contact-message-guide">
-      <p class="section-number">IF YOU ARE NOT SURE WHAT TO SAY</p>
-
-      <div class="message-guide-grid">
-        <p>“I saw your project and had an idea…”</p>
-        <p>“How did you build that part?”</p>
-        <p>“I am learning too. Want to compare notes?”</p>
-      </div>
-    </section>
-
-    <div class="contact-ending">
+    <div class="catalogue-ending">
       <span>∞</span>
-      <p>Every good project starts with curiosity. Sometimes so does a conversation.</p>
+      <p>Some stories need time before they are ready to be written down.</p>
     </div>
   </div>
 </section>
+
+    <!-- DIGITAL GARDEN -->
+    <section class="view view--page garden-page" id="garden" data-view="garden" hidden>
+      <div class="page-shell">
+        <a class="back-link" href="#about" data-route="about">
+          <span aria-hidden="true">←</span>
+          Back to About
+        </a>
+
+        <div class="garden-hero">
+          <p class="eyebrow">
+            <span class="eyebrow-line"></span>
+            06 / Digital Garden
+          </p>
+          <h2 class="page-title">
+            Ideas are allowed<br />
+            <span>to be unfinished.</span>
+          </h2>
+          <p class="page-lead">
+            A notebook for random thoughts, phrases, future projects, research
+            trails, songs, code notes, questions, and things that might grow later.
+            Nothing here is polished. That is the point.
+          </p>
+        </div>
+
+        <div class="garden-grid">
+          <article class="garden-note garden-note--idea">
+            <span class="garden-note-tag">IDEA</span>
+            <h4>Multiplayer storytelling</h4>
+            <p>
+              A small web app where two people reveal a story in turns. Each person
+              only sees their own half. The reveal is the hook.
+            </p>
+            <span class="garden-note-date">Unfinished · growing</span>
+          </article>
+
+          <article class="garden-note garden-note--question">
+            <span class="garden-note-tag">QUESTION</span>
+            <h4>Why do some interfaces feel alive while others feel dead?</h4>
+            <p>
+              I do not think it is animation alone. It is timing, response, and the
+              way small details confirm you were heard. Still working this one out.
+            </p>
+            <span class="garden-note-date">Open thought</span>
+          </article>
+
+          <article class="garden-note garden-note--trail">
+            <span class="garden-note-tag">RESEARCH TRAIL</span>
+            <h4>Web3 — the parts that are actually useful</h4>
+            <p>
+              Mostly ignoring the trading side for now. Looking into smart
+              contracts, digital ownership, and what programmable value actually
+              means beyond the hype.
+            </p>
+            <span class="garden-note-date">In progress</span>
+          </article>
+
+          <article class="garden-note garden-note--idea">
+            <span class="garden-note-tag">IDEA</span>
+            <h4>A personal “state of me” dashboard</h4>
+            <p>
+              One page that shows what I am currently learning, listening to,
+              building, reading, and thinking about. Updated weekly. Not
+              performative — just honest.
+            </p>
+            <span class="garden-note-date">Unfinished · growing</span>
+          </article>
+
+          <article class="garden-note garden-note--question">
+            <span class="garden-note-tag">QUESTION</span>
+            <h4>What makes a small project feel “finished”?</h4>
+            <p>
+              Is it the last bug fix, the last polish pass, or the moment you stop
+              caring about the extra features you were never going to build?
+            </p>
+            <span class="garden-note-date">Open thought</span>
+          </article>
+
+          <article class="garden-note garden-note--trail">
+            <span class="garden-note-tag">CODE NOTE</span>
+            <h4>The wheel selector as a design pattern</h4>
+            <p>
+              Built a drag-to-select navigation wheel for this site. Works with
+              pointer events, scroll, and keyboard. The trick was normalising the
+              rotation angle so the selector arrow locks to the closest node.
+            </p>
+            <span class="garden-note-date">Reference note</span>
+          </article>
+
+          <article class="garden-note garden-note--idea">
+            <span class="garden-note-tag">IDEA</span>
+            <h4>Small word game variations</h4>
+            <p>
+              Short-form Wordseek modes: daily puzzles, one-shot challenges, and a
+              version where the word changes every guess based on how close you got.
+            </p>
+            <span class="garden-note-date">Backlog</span>
+          </article>
+
+          <article class="garden-note garden-note--trail">
+            <span class="garden-note-tag">NOTE</span>
+            <h4>Building for real users changes the code</h4>
+            <p>
+              When the shop was live, one real customer message forced a redesign
+              of the contact form and the mobile menu. You do not really see the
+              weak parts of a design until someone tries to use it.
+            </p>
+            <span class="garden-note-date">Learned from UltimateKoncept</span>
+          </article>
+        </div>
+
+        <div class="garden-ending">
+          <span>✦</span>
+          <p>Nothing is finished here on purpose.</p>
+        </div>
+      </div>
+    </section>
+
+        <!-- CONTACT -->
+    <section class="view view--page contact-page" id="contact" data-view="contact" hidden>
+      <div class="page-shell">
+        <a class="back-link" href="#home" data-route="home">
+          <span aria-hidden="true">←</span>
+          Back home
+        </a>
+
+        <div class="contact-hero">
+          <p class="eyebrow">
+            <span class="eyebrow-line"></span>
+            05 / Contact
+          </p>
+
+          <h2 class="page-title">
+            Say hello. Share<br />
+            <span>an idea.</span>
+          </h2>
+
+          <p class="page-lead">
+            If you want to talk about a project, design, code, games, tech,
+            learning, or an idea you cannot stop thinking about, I am open to a
+            good conversation.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <section class="contact-main-card">
+            <p class="section-number">WAYS TO FIND ME</p>
+
+            <div class="contact-links">
+              <a
+                class="contact-link-card"
+                href="https://github.com/Divine20007"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span class="contact-link-icon" aria-hidden="true">GH</span>
+
+                <span class="contact-link-copy">
+                  <span class="contact-link-label">GitHub</span>
+                  <span class="contact-link-value">See what I am building</span>
+                </span>
+
+                <span class="contact-link-arrow" aria-hidden="true">↗</span>
+              </a>
+
+              <a
+                class="contact-link-card"
+                href="mailto:divinegodson14@gmail.com"
+              >
+                <span class="contact-link-icon" aria-hidden="true">@</span>
+
+                <span class="contact-link-copy">
+                  <span class="contact-link-label">Email</span>
+                  <span class="contact-link-value">divinegodson14@gmail.com</span>
+                </span>
+
+                <span class="contact-link-arrow" aria-hidden="true">↗</span>
+              </a>
+
+              <a
+                class="contact-link-card"
+                href="https://x.com/liltiddle"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span class="contact-link-icon contact-link-icon--x" aria-hidden="true">X</span>
+
+                <span class="contact-link-copy">
+                  <span class="contact-link-label">X · Twitter</span>
+                  <span class="contact-link-value">@liltiddle — thoughts, updates, experiments</span>
+                </span>
+
+                <span class="contact-link-arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </section>
+
+          <aside class="contact-side-card">
+            <span class="contact-orbit contact-orbit--one" aria-hidden="true"></span>
+            <span class="contact-orbit contact-orbit--two" aria-hidden="true"></span>
+
+            <div class="contact-side-content">
+              <p class="section-number">CURRENT SIGNAL</p>
+
+              <h3>
+                Usually learning, building, researching, or taking something apart
+                to see how it works.
+              </h3>
+
+              <p>
+                The best messages are specific. Tell me what you are making, what
+                you are curious about, or what made you think we should talk.
+              </p>
+
+              <div class="contact-status">
+                <span></span>
+                Open to conversations
+              </div>
+            </div>
+
+            <span class="contact-side-mark" aria-hidden="true">✦</span>
+          </aside>
+        </div>
+
+        <section class="contact-message-guide">
+          <p class="section-number">IF YOU ARE NOT SURE WHAT TO SAY</p>
+
+          <div class="message-guide-grid">
+            <p>“I saw your project and had an idea…”</p>
+            <p>“How did you build that part?”</p>
+            <p>“I am learning too. Want to compare notes?”</p>
+          </div>
+        </section>
+
+        <div class="contact-ending">
+          <span>∞</span>
+          <p>Every good project starts with curiosity. Sometimes so does a conversation.</p>
+        </div>
+      </div>
+    </section>
 
     <!-- GOALS PLACEHOLDER -->
     <section class="view view--page goals-page" id="goals" data-view="goals" hidden>
@@ -2338,8 +2795,13 @@
 </section>
   </main>
 
-  <footer class="site-footer">
+    <footer class="site-footer">
     <span>© <span id="year"></span> Divine Godson / Tiddle</span>
+    <span class="footer-links">
+      <a href="https://github.com/Divine20007" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://x.com/liltiddle" target="_blank" rel="noopener noreferrer">X</a>
+      <a href="mailto:divinegodson14@gmail.com">Email</a>
+    </span>
     <span>Still becoming.</span>
   </footer>
 

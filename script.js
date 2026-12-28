@@ -109,15 +109,16 @@ if (nextView.classList.contains("view--page")) {
     window.location.hash = nextRoute;
   }
 
-  routeLinks.forEach((link) => {
-    link.addEventListener("click", (event) => {
-      const route = link.dataset.route;
+    // Event delegation for [data-route] links — also handles dynamically added links
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest("[data-route]");
+    if (!link) return;
 
-      if (!route) return;
+    const route = link.dataset.route;
+    if (!route) return;
 
-      event.preventDefault();
-      navigateTo(route);
-    });
+    event.preventDefault();
+    navigateTo(route);
   });
 
   window.addEventListener("hashchange", () => {
@@ -244,13 +245,12 @@ if (nextView.classList.contains("view--page")) {
     const hasSelection =
       closestNode && closestDistance <= this.selectionThreshold;
 
-    this.nodes.forEach((node) => {
+        this.nodes.forEach((node) => {
       const isSelected = node === closestNode && hasSelection;
-
       node.classList.toggle("is-selected", isSelected);
       node.setAttribute("aria-current", isSelected ? "true" : "false");
-      node.setAttribute("aria-disabled", "true");
-      node.setAttribute("tabindex", "-1");
+      node.removeAttribute("aria-disabled");
+      node.setAttribute("tabindex", "0");
     });
 
         const previousSelected = this.selectedNode;
@@ -278,7 +278,17 @@ if (nextView.classList.contains("view--page")) {
     }
 
         this.element.classList.toggle("has-selection", Boolean(this.selectedNode));
+
+            const hud = this.element.closest(".view")?.querySelector(".wheel-hud-label");
+    if (hud) {
+      if (this.selectedNode) {
+        hud.textContent = `${this.selectedNode.querySelector(".node-number")?.textContent || ""} · ${this.selectedNode.querySelector(".node-label")?.textContent || "Open"}`;
+      } else {
+        hud.textContent = "Drag the orbit";
+      }
+    }
   }
+
 
   triggerBurst() {
     const burst = this.element.querySelector(".wheel-burst");
@@ -450,8 +460,6 @@ if (nextView.classList.contains("view--page")) {
     handleTilt(event) {
     if (this.dragging) return;
 
-    console.log("tilt firing", event.clientX, event.clientY);
-
     const rect = this.element.getBoundingClientRect();
     const relX = (event.clientX - rect.left) / rect.width - 0.5;
     const relY = (event.clientY - rect.top) / rect.height - 0.5;
@@ -558,13 +566,36 @@ if (nextView.classList.contains("view--page")) {
       { passive: false }
     );
 
-    this.nodes.forEach((node) => {
+        this.nodes.forEach((node) => {
       node.addEventListener("click", (event) => {
         event.preventDefault();
+        event.stopPropagation();
+
+        const route = node.dataset.route;
+        if (!route) return;
+
+        if (node.classList.contains("is-selected")) {
+          navigateTo(route);
+          return;
+        }
+
+        const baseAngle = Number(node.dataset.angle);
+        const targetRotation = this.selectorAngle - baseAngle;
+        const delta = this.normalizeAngle(targetRotation - this.rotation);
+
+        this.rotation += delta;
+        this.velocity = 0;
+        this.render();
+        this.triggerBurst();
+        this.triggerWake(node);
+        this.resetIdleTimer();
       });
 
       node.addEventListener("keydown", (event) => {
-        event.preventDefault();
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          node.click();
+        }
       });
     });
 
@@ -581,12 +612,78 @@ if (nextView.classList.contains("view--page")) {
       this.element.addEventListener("mouseleave", () => this.resetTilt());
     }
 
+        this.element.addEventListener("keydown", (event) => {
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      event.preventDefault();
+      const step = event.key === "ArrowRight" ? 15 : -15;
+      this.rotation += step;
+      this.velocity = 0;
+      this.render();
+      this.resetIdleTimer();
+    });
+
     window.addEventListener("resize", () => this.queueRender());
   }
 }
   const navigationWheels = Array.from(
   document.querySelectorAll("[data-wheel]")
 ).map((wheel) => new NavigationWheel(wheel));
+
+  // Auto-inject prev/next chapter nav on About sub-pages
+  (function injectChapterNav() {
+    const chapters = [
+      "origin",
+      "now",
+      "project-stories",
+      "principles",
+      "catalogue",
+      "garden",
+      "contact",
+      "goals"
+    ];
+    const labelFor = (route) =>
+      route
+        .replace(/-/g, " ")
+        .replace(/\b\w/g, (c) => c.toUpperCase());
+
+    chapters.forEach((route, idx) => {
+      const view = document.querySelector(`[data-view="${route}"]`);
+      if (!view) return;
+
+      const shell = view.querySelector(".page-shell");
+      if (!shell || shell.querySelector(".chapter-nav")) return;
+
+      const prev = idx > 0 ? chapters[idx - 1] : null;
+      const next = idx < chapters.length - 1 ? chapters[idx + 1] : null;
+
+      const nav = document.createElement("nav");
+      nav.className = "chapter-nav";
+      nav.setAttribute("aria-label", "About chapter navigation");
+
+      nav.innerHTML = `
+        ${
+          prev
+            ? `<a href="#${prev}" data-route="${prev}" class="chapter-nav-link">
+                 <span class="chapter-nav-kicker">← Previous chapter</span>
+                 <span class="chapter-nav-label">${labelFor(prev)}</span>
+               </a>`
+            : `<span class="chapter-nav-spacer"></span>`
+        }
+        ${
+          next
+            ? `<a href="#${next}" data-route="${next}" class="chapter-nav-link chapter-nav-link--next">
+                 <span class="chapter-nav-kicker">Next chapter →</span>
+                 <span class="chapter-nav-label">${labelFor(next)}</span>
+               </a>`
+            : `<span class="chapter-nav-spacer"></span>`
+        }
+      `;
+
+      const backLink = shell.querySelector(".back-link");
+      if (backLink) backLink.after(nav);
+      else shell.prepend(nav);
+    });
+  })();
 
   if (!window.location.hash || !validRoutes.includes(getRouteFromHash())) {
     window.location.hash = "home";
@@ -650,4 +747,39 @@ if (nextView.classList.contains("view--page")) {
   if (window.location.hash === "#project-stories") {
     highlightSelectedStory();
   }
+
+    // Close mobile menu when any link inside it is tapped (routes + socials)
+  mobileMenu.addEventListener("click", (event) => {
+    const link = event.target.closest("a");
+    if (!link) return;
+    closeMobileMenu();
+  });
+
+    // Background video: respect reduced-motion + save battery when hidden
+  (function handleBackgroundVideo() {
+    const video = document.querySelector(".background-video");
+    if (!video) return;
+
+    const applyMotionPref = () => {
+      if (reducedMotion.matches) {
+        video.pause();
+        video.removeAttribute("autoplay");
+        document.body.classList.add("video-paused");
+      } else {
+        document.body.classList.remove("video-paused");
+        video.play().catch(() => {});
+      }
+    };
+
+    applyMotionPref();
+    reducedMotion.addEventListener?.("change", applyMotionPref);
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        video.pause();
+      } else if (!reducedMotion.matches) {
+        video.play().catch(() => {});
+      }
+    });
+  })();
 });
