@@ -1997,6 +1997,7 @@ main {
   font-weight: 800;
   line-height: 0.86;
   letter-spacing: -0.085em;
+  overflow-wrap: anywhere;
 }
 
 .project-type {
@@ -4592,10 +4593,6 @@ main {
 .hud-kicker {
   color: var(--orange);
 }
-#wheelHudLabel {
-  color: var(--yellow);
-  font-weight: 500;
-}
 
 /* Mobile quick dock (only shown on small/short screens) */
 .hub-quick-dock {
@@ -5278,12 +5275,18 @@ main {
   }
 }
 
-/* Footer: make the social links clickable while keeping the bar slim */
+/* Footer: make the social links clickable while keeping the bar slim.
+   It is position:fixed, so on scrollable pages it sits on top of whatever
+   content scrolls underneath it — give it its own backing so it reads as
+   an intentional bar instead of colliding with page content. */
 .site-footer {
   pointer-events: none;
   gap: 12px;
   flex-wrap: wrap;
   align-items: center;
+  background: linear-gradient(0deg, rgba(5, 5, 5, 0.82) 0%, rgba(5, 5, 5, 0.6) 65%, transparent 100%);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
 }
 
 .site-footer .footer-links {
