@@ -5321,3 +5321,2414 @@ main {
 body.video-paused .background-video {
   display: none;
 }
+
+/* =====================================================
+   REDESIGN · PHASE 1 — FOUNDATION
+   New background (no video) · new type system · new color tokens
+   ===================================================== */
+
+:root {
+  /* Deep near-black with cool undertone */
+  --bg: #06070A;
+  --bg-2: #0A0C12;
+  --bg-3: #10131B;
+
+  /* Warm ink, refined hierarchy */
+  --ink: #F5F1E8;
+  --muted: rgba(245, 241, 232, 0.64);
+  --line: rgba(245, 241, 232, 0.13);
+  --line-2: rgba(245, 241, 232, 0.22);
+  --glass: rgba(10, 12, 18, 0.38);
+
+  /* Richer brand accents */
+  --orange: #FF5E1F;
+  --yellow: #FFD166;
+  --purple: #A08CFF;
+
+  /* Three type roles */
+  --display: "Inter Tight", "Inter", system-ui, sans-serif;
+  --serif: "Instrument Serif", "Times New Roman", Georgia, serif;
+  --mono: "DM Mono", ui-monospace, monospace;
+}
+
+/* ---------- Background: no video, pure CSS aurora mesh ---------- */
+
+.background-layer {
+  background: var(--bg);
+}
+
+.background-video,
+.background-shade {
+  display: none;
+}
+
+.background-layer::before {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  background:
+    radial-gradient(52vmin 52vmin at 15% 20%, rgba(255, 94, 31, 0.36), transparent 62%),
+    radial-gradient(60vmin 60vmin at 85% 15%, rgba(160, 140, 255, 0.30), transparent 60%),
+    radial-gradient(70vmin 70vmin at 50% 90%, rgba(255, 209, 102, 0.16), transparent 66%),
+    radial-gradient(46vmin 46vmin at 90% 82%, rgba(111, 227, 255, 0.13), transparent 60%);
+  animation: auroraDrift 42s ease-in-out infinite alternate;
+  will-change: transform;
+  pointer-events: none;
+}
+
+@keyframes auroraDrift {
+  0%   { transform: translate3d(-2%, -1%, 0) rotate(0deg) scale(1.02); }
+  50%  { transform: translate3d(2%, 2%, 0) rotate(1.5deg) scale(1.07); }
+  100% { transform: translate3d(-1%, 3%, 0) rotate(-1deg) scale(1.04); }
+}
+
+.background-grain {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(ellipse 95% 75% at 50% 45%, transparent 50%, rgba(3, 4, 8, 0.88) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  background-size: 100% 100%, 160px 160px;
+  opacity: 0.9;
+  mix-blend-mode: normal;
+  pointer-events: none;
+}
+
+/* ---------- Typography ---------- */
+
+body {
+  font-family: var(--display);
+  letter-spacing: -0.004em;
+  font-feature-settings: "ss01", "cv02", "cv11";
+}
+
+/* Every big display heading becomes editorial serif */
+.home-title,
+.about-title,
+.page-title,
+.project-title-area h3,
+.story-title-row h3,
+.vibe-section h3,
+.skills-group-intro h3,
+.future-learning h3,
+.now-section-heading h3,
+.now-building-copy h3,
+.now-soundtrack-copy h3,
+.origin-chapter-content h3,
+.case-card h4,
+.garden-note h4,
+.principle-card h3,
+.goal-card-content h3,
+.goals-mum h3,
+.catalogue-chapter-content h3,
+.contact-side-content h3,
+.project-card--future h3,
+.album-feature h4,
+.food-card h4,
+.court-card strong,
+.big-quote,
+.now-statement,
+.story-reflection p:last-child,
+.principles-promise blockquote,
+.goals-manifesto blockquote,
+.origin-chapter-content blockquote {
+  font-family: var(--serif);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 0.94;
+}
+
+/* Bigger display scale — the headline is the star */
+.home-title {
+  font-size: clamp(3.4rem, 9.5vw, 8.6rem);
+  letter-spacing: -0.03em;
+  line-height: 0.9;
+}
+
+.about-title {
+  font-size: clamp(2.8rem, 7vw, 6rem);
+}
+
+.page-title {
+  font-size: clamp(2.8rem, 7.4vw, 6.4rem);
+  line-height: 0.92;
+}
+
+.project-title-area h3,
+.story-title-row h3 {
+  font-size: clamp(2.6rem, 7vw, 6.6rem);
+  letter-spacing: -0.03em;
+}
+
+.vibe-section h3,
+.skills-group-intro h3,
+.future-learning h3,
+.now-section-heading h3,
+.now-building-copy h3,
+.now-soundtrack-copy h3 {
+  font-size: clamp(2rem, 4.4vw, 4rem);
+  line-height: 0.95;
+}
+
+.principle-card h3 {
+  font-size: clamp(1.6rem, 3vw, 2.7rem);
+}
+
+.goal-card-content h3 {
+  font-size: clamp(1.4rem, 2.8vw, 2.3rem);
+}
+
+.case-card h4 {
+  font-size: clamp(1.5rem, 2.7vw, 2.2rem);
+}
+
+.garden-note h4 {
+  font-size: clamp(1.15rem, 2vw, 1.45rem);
+  line-height: 1.05;
+}
+
+.big-quote {
+  font-size: clamp(1.7rem, 3.2vw, 2.9rem);
+  line-height: 1;
+}
+
+/* Italic gradient accents on the highlighted line */
+.home-title span,
+.about-title span,
+.page-title span {
+  font-style: italic;
+  background: linear-gradient(105deg, var(--ink) 0%, var(--yellow) 48%, var(--orange) 96%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* Mono labels stay — cleaner size */
+.eyebrow {
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+}
+
+.section-number {
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  color: var(--orange);
+}
+
+/* Header: transparent + soft hairline. No frosted panel. */
+.site-header {
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom: 1px solid rgba(245, 241, 232, 0.06);
+}
+
+.brand {
+  font-family: var(--serif);
+  font-size: 1.65rem;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  text-transform: none;
+}
+
+.header-status {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 0.95rem;
+  letter-spacing: 0.005em;
+  text-transform: none;
+  color: var(--muted);
+}
+
+/* ---------- Card surfaces: cleaner, deeper, warmer ---------- */
+
+.vibe-section,
+.project-card,
+.story-card,
+.skill-card,
+.principle-card,
+.goal-card,
+.catalogue-chapter,
+.garden-note,
+.case-card,
+.origin-chapter,
+.tool-list,
+.now-foundation,
+.now-soundtrack,
+.contact-main-card,
+.contact-side-card,
+.contact-message-guide,
+.contact-link-card,
+.contact-links a,
+.coming-card,
+.empty-state {
+  background: var(--glass);
+  border-color: var(--line);
+  backdrop-filter: blur(12px) saturate(1.15);
+  -webkit-backdrop-filter: blur(12px) saturate(1.15);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* Preserve the radial-accent card variants with the new palette */
+.vibe-section--music,
+.project-card--featured {
+  background:
+    radial-gradient(circle at 88% 6%, rgba(160, 140, 255, 0.22), transparent 32%),
+    radial-gradient(circle at 12% 92%, rgba(255, 94, 31, 0.14), transparent 30%),
+    var(--glass);
+}
+
+.vibe-section--food,
+.project-card--wordseek {
+  background:
+    radial-gradient(circle at 8% 8%, rgba(255, 209, 102, 0.15), transparent 28%),
+    radial-gradient(circle at 92% 92%, rgba(255, 94, 31, 0.18), transparent 30%),
+    var(--glass);
+}
+
+.vibe-section--colour {
+  background:
+    radial-gradient(circle at 76% 50%, rgba(255, 209, 102, 0.22), transparent 32%),
+    var(--glass);
+}
+
+.vibe-section--basketball,
+.project-card--moonsloth {
+  background:
+    radial-gradient(circle at 90% 12%, rgba(255, 94, 31, 0.20), transparent 30%),
+    radial-gradient(circle at 10% 90%, rgba(160, 140, 255, 0.16), transparent 28%),
+    var(--glass);
+}
+
+/* Reduced motion: kill the aurora drift */
+@media (prefers-reduced-motion: reduce) {
+  .background-layer::before {
+    animation: none;
+  }
+}
+
+/* =====================================================
+   REDESIGN · PHASE 2 — HOME + WHEEL (armillary)
+   ===================================================== */
+
+/* Home layout: allow scroll on tiny screens, use flex column */
+#home.view--hub {
+  height: auto;
+  min-height: 100svh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: calc(var(--header-height) + 32px);
+  padding-bottom: 100px;
+}
+
+/* Stage stays pinned to viewport so rings don't scroll away */
+#home .hub-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Third ring + vertical axis for the astrolabe feel */
+.stage-ring--three {
+  width: min(58vmin, 540px);
+  height: min(58vmin, 540px);
+  border-style: solid;
+  border-color: rgba(255, 209, 102, 0.14);
+  box-shadow: 0 0 0 30px rgba(255, 94, 31, 0.04);
+  animation: trackSpin 110s linear infinite;
+}
+
+.stage-axis {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1px;
+  height: min(96vmin, 900px);
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(255, 209, 102, 0.1) 30%,
+    rgba(255, 209, 102, 0.1) 70%,
+    transparent
+  );
+  transform: translate(-50%, -50%);
+}
+
+/* Main two-column grid */
+.hub-shell {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 76px);
+  width: min(100%, 1220px);
+  padding: 0 24px;
+}
+
+.hub-column {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.hub-column--copy {
+  align-items: flex-start;
+  text-align: left;
+  gap: 20px;
+}
+
+.hub-column--wheel {
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* Home-specific overrides of the centered defaults */
+#home .home-title {
+  text-align: left;
+  margin: 0;
+  letter-spacing: -0.025em;
+  line-height: 0.9;
+}
+
+#home .hub-description {
+  text-align: left;
+  margin: 0;
+  max-width: 100%;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+#home .eyebrow {
+  justify-content: flex-start;
+  margin: 0;
+}
+
+#home .wheel-instruction {
+  margin: 0;
+  justify-content: center;
+}
+
+/* Rail: kicker metadata beside the copy */
+.hub-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  margin-top: 4px;
+}
+
+.rail-item {
+  display: grid;
+  grid-template-columns: 88px 1fr;
+  gap: 14px;
+  align-items: baseline;
+}
+
+.rail-kicker {
+  color: var(--orange);
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.rail-value {
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+/* CTA pair */
+.hub-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.hub-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition:
+    transform 180ms ease,
+    background 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease;
+}
+
+.hub-cta--primary {
+  background: var(--orange);
+  color: #140803;
+  border: 1px solid var(--orange);
+  box-shadow: 0 12px 28px rgba(255, 94, 31, 0.32);
+}
+
+.hub-cta--primary:hover,
+.hub-cta--primary:focus-visible {
+  background: var(--yellow);
+  border-color: var(--yellow);
+  color: #140803;
+  transform: translateY(-2px);
+  outline: none;
+}
+
+.hub-cta--ghost {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid rgba(245, 241, 232, 0.28);
+}
+
+.hub-cta--ghost:hover,
+.hub-cta--ghost:focus-visible {
+  border-color: var(--yellow);
+  color: var(--yellow);
+  outline: none;
+}
+
+/* Wheel: bigger armillary with double orbit rings */
+#home .menu-wheel--primary {
+  --wheel-size: clamp(260px, 40vh, 380px);
+  --node-size: clamp(64px, 9vh, 82px);
+  --node-radius: clamp(104px, 14.6vh, 142px);
+}
+
+#home .menu-wheel .wheel-track {
+  border-color: rgba(255, 209, 102, 0.32);
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255, 94, 31, 0.18), transparent 60%),
+    radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.14), transparent 20%),
+    radial-gradient(circle at 70% 78%, rgba(160, 140, 255, 0.18), transparent 45%),
+    rgba(3, 4, 8, 0.55);
+  box-shadow:
+    0 0 0 1px rgba(255, 209, 102, 0.18),
+    0 0 62px rgba(255, 94, 31, 0.22),
+    inset 0 0 80px rgba(0, 0, 0, 0.55),
+    0 30px 90px rgba(0, 0, 0, 0.55);
+}
+
+#home .menu-wheel .wheel-track::before {
+  inset: 8px;
+  border: 1px dashed rgba(255, 209, 102, 0.38);
+  animation: trackSpin 40s linear infinite;
+}
+
+#home .menu-wheel .wheel-track::after {
+  inset: 34px;
+  border: 1px solid rgba(255, 94, 31, 0.22);
+  animation: trackSpin 26s linear infinite reverse;
+}
+
+/* Nodes: serif labels, deeper glass, pop on select */
+#home .menu-wheel .wheel-node {
+  border-radius: 50%;
+  border: 1px solid rgba(245, 241, 232, 0.28);
+  background: linear-gradient(150deg, rgba(40, 42, 52, 0.72), rgba(6, 7, 10, 0.82));
+  box-shadow:
+    0 18px 42px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  transition:
+    scale 260ms ease,
+    border-color 220ms ease,
+    background 220ms ease,
+    box-shadow 240ms ease,
+    opacity 220ms ease,
+    filter 220ms ease;
+}
+
+#home .menu-wheel .node-number {
+  color: rgba(255, 209, 102, 0.72);
+  font-family: var(--mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.1em;
+}
+
+#home .menu-wheel .node-label {
+  font-family: var(--serif);
+  font-size: 0.88rem;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+#home .menu-wheel .wheel-node.is-selected {
+  scale: 1.1;
+  border-color: var(--yellow);
+  background:
+    radial-gradient(circle at 38% 26%, rgba(255, 255, 255, 0.42), transparent 24%),
+    linear-gradient(150deg, #FFD166 0%, #FF5E1F 100%);
+  color: #140803;
+  box-shadow:
+    0 0 0 6px rgba(255, 209, 102, 0.16),
+    0 0 40px rgba(255, 209, 102, 0.68),
+    0 0 90px rgba(255, 94, 31, 0.5),
+    0 20px 44px rgba(0, 0, 0, 0.5);
+}
+
+#home .menu-wheel .wheel-node.is-selected .node-number,
+#home .menu-wheel .wheel-node.is-selected .node-label {
+  color: #140803;
+}
+
+/* Wake pop override so scale: 1.1 doesn't flicker */
+#home .menu-wheel .wheel-node.is-waking {
+  animation: nodeWakeHome 320ms ease-out;
+}
+
+@keyframes nodeWakeHome {
+  0%   { scale: 0.94; }
+  50%  { scale: 1.16; }
+  100% { scale: 1.1; }
+}
+
+/* Selector arrow: brighter astrolabe needle */
+.wheel-selector-arrow {
+  background: rgba(255, 209, 102, 0.42);
+  box-shadow: 0 0 12px rgba(255, 209, 102, 0.32);
+}
+
+[data-wheel].has-selection .wheel-selector-arrow {
+  background: var(--yellow);
+  box-shadow:
+    0 0 10px rgba(255, 209, 102, 0.9),
+    0 0 30px rgba(255, 209, 102, 0.55);
+}
+
+/* Core OPEN button: bigger, more presence */
+[data-wheel] .wheel-open {
+  background: rgba(6, 7, 10, 0.92);
+  border-color: rgba(255, 209, 102, 0.85);
+  color: var(--yellow);
+  letter-spacing: 0.16em;
+  font-size: 0.63rem;
+  min-width: 82px;
+  padding: 12px 14px;
+}
+
+/* HUD under wheel */
+.wheel-hud {
+  border-color: rgba(255, 209, 102, 0.28);
+  background: rgba(6, 7, 10, 0.55);
+  font-size: 0.58rem;
+}
+
+/* Quick dock mobile fallback */
+.hub-quick-dock a {
+  font-size: 0.6rem;
+  padding: 8px 13px;
+  border-color: rgba(255, 209, 102, 0.28);
+}
+
+.hub-quick-dock a:hover,
+.hub-quick-dock a:focus-visible {
+  border-color: var(--yellow);
+  background: rgba(255, 94, 31, 0.16);
+  color: var(--yellow);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 900px) {
+  .hub-shell {
+    grid-template-columns: 1fr;
+    gap: 36px;
+    padding: 0 18px;
+  }
+
+  .hub-column--copy {
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  #home .home-title {
+    font-size: clamp(2.6rem, 11.5vw, 4.6rem);
+    line-height: 0.92;
+  }
+
+  .hub-rail {
+    padding-top: 16px;
+    gap: 10px;
+  }
+
+  .rail-item {
+    grid-template-columns: 74px 1fr;
+    gap: 10px;
+  }
+
+  .rail-value {
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 560px) {
+  #home.view--hub {
+    padding-top: calc(var(--header-height) + 20px);
+    padding-bottom: 88px;
+  }
+
+  .hub-actions {
+    width: 100%;
+  }
+
+  .hub-cta {
+    flex: 1;
+    justify-content: center;
+    padding: 11px 12px;
+    font-size: 0.58rem;
+  }
+
+  .rail-item {
+    grid-template-columns: 1fr;
+    gap: 3px;
+  }
+
+  #home .menu-wheel--primary {
+    --wheel-size: clamp(240px, 44vh, 320px);
+    --node-size: clamp(56px, 9vh, 70px);
+    --node-radius: clamp(94px, 15.4vh, 118px);
+  }
+}
+
+/* Preserve centered look for About hub (unchanged from Wave 3) */
+#about .hub-content {
+  width: min(100%, 960px);
+  max-height: calc(100svh - var(--header-height) - 34px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* =====================================================
+   REDESIGN · PHASE 3 — BENTO FOR VIBE / PROJECTS / SKILLS
+   ===================================================== */
+
+/* ---------- Shared 12-column bento grid ---------- */
+
+.vibe-page .page-shell,
+.projects-page .page-shell,
+.skills-page .page-shell {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.vibe-page .back-link,
+.vibe-page .vibe-hero,
+.vibe-page .vibe-ending,
+.projects-page .back-link,
+.projects-page .projects-hero,
+.projects-page .projects-ending,
+.projects-page .case-section,
+.skills-page .back-link,
+.skills-page .skills-hero,
+.skills-page .future-learning,
+.skills-page .skills-ending {
+  grid-column: 1 / -1;
+}
+
+/* Remove old vertical rhythm inside bento */
+.vibe-page .vibe-section,
+.skills-page .skills-group {
+  margin-bottom: 0;
+  height: 100%;
+}
+
+/* ---------- VIBE BENTO ---------- */
+
+/* Music: wide */
+.vibe-section--music {
+  grid-column: span 7;
+  background:
+    radial-gradient(circle at 88% 6%, rgba(160, 140, 255, 0.20), transparent 32%),
+    radial-gradient(circle at 12% 94%, rgba(255, 94, 31, 0.14), transparent 30%),
+    var(--glass);
+}
+
+/* Food: narrow */
+.vibe-section--food {
+  grid-column: span 5;
+}
+
+.vibe-section--food .food-grid {
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.vibe-section--food .food-card {
+  min-height: 0;
+  padding: 20px;
+}
+
+/* Colour: narrow, next row */
+.vibe-section--colour {
+  grid-column: span 5;
+  grid-template-columns: 1fr;
+  min-height: 0;
+  gap: 20px;
+}
+
+.vibe-section--colour .yellow-orbit {
+  width: 180px;
+  margin-top: 8px;
+}
+
+/* Basketball: wide, next row */
+.vibe-section--basketball {
+  grid-column: span 7;
+}
+
+/* Music internals fit tighter in 7-col span */
+.vibe-section--music .music-feature-grid {
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.vibe-section--music .music-statement,
+.vibe-section--music .album-feature {
+  min-height: 0;
+  padding: 22px;
+}
+
+.vibe-section--music .big-quote {
+  font-size: clamp(1.45rem, 2.6vw, 2.2rem);
+}
+
+.vibe-section--music .song-notes {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.vibe-section--music .song-note {
+  min-height: 0;
+  padding: 16px;
+}
+
+.vibe-section--music .song-note-number {
+  margin-bottom: 14px;
+}
+
+/* ---------- PROJECTS BENTO ---------- */
+
+.projects-page .project-list {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 18px;
+}
+
+/* Featured EchoPlex 8, Wordseek 4 */
+.project-card--featured { grid-column: span 8; }
+.project-card--wordseek { grid-column: span 4; }
+
+/* Next row: three 4-span cards */
+.project-card--moonsloth { grid-column: span 4; }
+.project-card--vibeprotocol { grid-column: span 4; }
+.project-card--ultimate { grid-column: span 4; }
+
+.projects-page .project-card {
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+}
+
+.projects-page .project-card--featured {
+  min-height: 420px;
+}
+
+/* Non-featured cards stack their title/description */
+.projects-page .project-card:not(.project-card--featured) .project-card-main {
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin: 24px 0;
+}
+
+.projects-page .project-card:not(.project-card--featured) .project-title-area h3 {
+  font-size: clamp(2rem, 3.2vw, 2.8rem);
+}
+
+.projects-page .project-card:not(.project-card--featured) .project-description {
+  font-size: 0.82rem;
+  line-height: 1.65;
+}
+
+/* Case concepts: 2x2 bento */
+.case-section {
+  margin-top: 26px;
+}
+
+.case-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.case-card {
+  height: 100%;
+}
+
+/* ---------- SKILLS BENTO ---------- */
+
+/* Alternating 7 / 5 spans for the four skill groups */
+.skills-page .skills-group:nth-of-type(1) { grid-column: span 7; }
+.skills-page .skills-group:nth-of-type(2) { grid-column: span 5; }
+.skills-page .skills-group:nth-of-type(3) { grid-column: span 5; }
+.skills-page .skills-group:nth-of-type(4) { grid-column: span 7; }
+
+.skills-page .skills-group {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  background: var(--glass);
+  backdrop-filter: blur(12px) saturate(1.15);
+  -webkit-backdrop-filter: blur(12px) saturate(1.15);
+  box-shadow:
+    0 22px 58px rgba(0, 0, 0, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* Stack the intro in each group */
+.skills-page .skills-group-intro {
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-bottom: 18px;
+  align-items: start;
+}
+
+.skills-page .skills-group-intro h3 {
+  font-size: clamp(1.6rem, 2.7vw, 2.4rem);
+}
+
+/* Cards auto-fit inside spans */
+.skills-page .skill-cards-grid,
+.skills-page .skill-cards-grid--three {
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.skills-page .skill-card {
+  min-height: 0;
+  padding: 20px;
+}
+
+.skills-page .skill-card h4 {
+  font-size: clamp(1.2rem, 1.8vw, 1.55rem);
+}
+
+/* Tool list: two columns inside wide span */
+.skills-page .skills-group:nth-of-type(4) .tool-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.skills-page .tool-list {
+  border-radius: 20px;
+}
+
+.skills-page .tool-row {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* future learning full-width block stays as is but tighter */
+.skills-page .future-learning {
+  margin-top: 6px;
+  border-radius: 26px;
+}
+
+/* ---------- Responsive collapse ---------- */
+
+@media (max-width: 1024px) {
+  .vibe-section--music,
+  .vibe-section--food,
+  .vibe-section--colour,
+  .vibe-section--basketball,
+  .skills-page .skills-group:nth-of-type(1),
+  .skills-page .skills-group:nth-of-type(2),
+  .skills-page .skills-group:nth-of-type(3),
+  .skills-page .skills-group:nth-of-type(4) {
+    grid-column: 1 / -1;
+  }
+
+  .project-card--featured,
+  .project-card--wordseek,
+  .project-card--moonsloth,
+  .project-card--vibeprotocol,
+  .project-card--ultimate {
+    grid-column: span 6;
+  }
+
+  .skills-page .skills-group:nth-of-type(4) .tool-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .vibe-page .page-shell,
+  .projects-page .page-shell,
+  .skills-page .page-shell {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .vibe-section--music,
+  .vibe-section--food,
+  .vibe-section--colour,
+  .vibe-section--basketball,
+  .project-card--featured,
+  .project-card--wordseek,
+  .project-card--moonsloth,
+  .project-card--vibeprotocol,
+  .project-card--ultimate,
+  .skills-page .skills-group:nth-of-type(1),
+  .skills-page .skills-group:nth-of-type(2),
+  .skills-page .skills-group:nth-of-type(3),
+  .skills-page .skills-group:nth-of-type(4) {
+    grid-column: 1 / -1;
+  }
+
+  .case-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .vibe-section--music .song-notes {
+    grid-template-columns: 1fr;
+  }
+
+  .vibe-section--music .music-feature-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =====================================================
+   PHASE 3 FIXES — Tools overlap + Basketball clipping
+   ===================================================== */
+
+/* 1) Skills → Tools: revert the 2-column tool-list grid.
+   Inside the 7-col bento span it was forcing each .tool-row
+   into half-width, colliding with its own 3-column grid. */
+.skills-page .skills-group:nth-of-type(4) .tool-list {
+  display: block;
+  grid-template-columns: none;
+}
+
+.skills-page .tool-row {
+  grid-template-columns: minmax(150px, 0.75fr) minmax(0, 1.4fr) auto;
+  gap: 20px;
+  padding: 20px 22px;
+}
+
+.skills-page .tool-row p {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.skills-page .tool-row-status {
+  white-space: nowrap;
+}
+
+/* On narrower containers, stack the row cleanly instead of crushing */
+@media (max-width: 1100px) {
+  .skills-page .tool-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 18px 20px;
+  }
+
+  .skills-page .tool-row-status {
+    justify-self: start;
+  }
+}
+
+/* 2) Vibe → Basketball: court-card was clipping “BASKETBALL”
+   because the word is wider than the narrow right column. */
+.vibe-section--basketball .basketball-grid {
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 18px;
+}
+
+.vibe-section--basketball .court-card {
+  min-width: 0;
+  min-height: 260px;
+  padding: 24px;
+}
+
+.vibe-section--basketball .court-card strong {
+  font-size: clamp(1.45rem, 2.1vw, 2.1rem);
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+
+/* If the card still gets tight, stack the court block under the copy */
+@media (max-width: 1024px) {
+  .vibe-section--basketball .basketball-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .vibe-section--basketball .court-card strong {
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+  }
+}
+
+/* =====================================================
+   PHASE 3 FIXES — Projects bento spacing / overlap
+   ===================================================== */
+
+/* 1) Featured EchoPlex — title was huge enough to cross into
+   the description column. Shrink + lock columns so text can't collide. */
+.projects-page .project-card--featured .project-card-main {
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  gap: 24px;
+  margin: 26px 0;
+}
+
+.projects-page .project-card--featured .project-title-area h3 {
+  font-size: clamp(2.4rem, 4vw, 4.1rem);
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+}
+
+.projects-page .project-card--featured .project-description {
+  min-width: 0;
+  font-size: 0.88rem;
+  line-height: 1.65;
+}
+
+/* 2) All bento project cards — tighten padding so 4-col cards have room */
+.projects-page .project-card {
+  padding: clamp(22px, 2.5vw, 32px);
+}
+
+.projects-page .project-card--featured {
+  padding: clamp(26px, 3vw, 38px);
+}
+
+/* 3) Card top row: stop "Visit live site" from wrapping into 2 lines */
+.projects-page .project-card-top {
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.projects-page .project-live-link {
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-size: 0.58rem;
+}
+
+.projects-page .project-index {
+  min-width: 0;
+}
+
+/* 4) Card bottom: allow tags + story link to wrap as whole units
+   instead of squeezing the link into 2 lines */
+.projects-page .project-card-bottom {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.projects-page .project-tags {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.projects-page .project-story-link,
+.projects-page .project-story-badge {
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+/* Arrow circle inside story link was getting squeezed into an oval */
+.project-story-link span {
+  flex: 0 0 23px;
+  width: 23px;
+  height: 23px;
+  min-width: 23px;
+  min-height: 23px;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  line-height: 1;
+  border-radius: 50%;
+}
+
+/* 5) Non-featured 4-col cards: long names like UltimateKoncept */
+.projects-page .project-card:not(.project-card--featured) .project-title-area h3 {
+  font-size: clamp(1.65rem, 2.35vw, 2.35rem);
+  line-height: 0.95;
+  overflow-wrap: anywhere;
+}
+
+.projects-page .project-card:not(.project-card--featured) .project-card-main {
+  margin: 20px 0;
+  gap: 10px;
+}
+
+.projects-page .project-card:not(.project-card--featured) .project-description {
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+/* 6) Badge ("CASE STUDY SOON" / "SHIPPED") stays on one line */
+.project-story-badge {
+  white-space: nowrap;
+  text-align: center;
+}
+
+/* 7) Between 1024–1200 the 3-up bottom row still gets tight:
+   drop to 2-up so each card has full padding before going 1-up at 720 */
+@media (max-width: 1100px) {
+  .project-card--moonsloth,
+  .project-card--vibeprotocol,
+  .project-card--ultimate {
+    grid-column: span 6;
+  }
+
+  .projects-page .project-card--featured .project-card-main {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}
+
+/* =====================================================
+   REDESIGN · PHASE 4 — ABOUT PAGES BENTO / EDITORIAL
+   ===================================================== */
+
+/* Wider shells for all bento pages so 12-col has room */
+.page-shell {
+  width: min(100%, 1180px);
+}
+
+/* Turn every About page shell into a 12-col bento grid */
+.now-page .page-shell,
+.origin-page .page-shell,
+.stories-page .page-shell,
+.principles-page .page-shell,
+.catalogue-page .page-shell,
+.garden-page .page-shell,
+.contact-page .page-shell,
+.goals-page .page-shell {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 18px;
+  align-items: start;
+}
+
+/* Chrome + hero + endings span full width */
+.now-page .back-link,
+.now-page .chapter-nav,
+.now-page .now-hero,
+.now-page .now-ending,
+.origin-page .back-link,
+.origin-page .chapter-nav,
+.origin-page .origin-hero,
+.origin-page .origin-ending,
+.stories-page .back-link,
+.stories-page .chapter-nav,
+.stories-page .stories-hero,
+.stories-page .stories-ending,
+.principles-page .back-link,
+.principles-page .chapter-nav,
+.principles-page .principles-hero,
+.principles-page .principles-ending,
+.catalogue-page .back-link,
+.catalogue-page .chapter-nav,
+.catalogue-page .catalogue-hero,
+.catalogue-page .catalogue-ending,
+.garden-page .back-link,
+.garden-page .chapter-nav,
+.garden-page .garden-hero,
+.garden-page .garden-ending,
+.contact-page .back-link,
+.contact-page .chapter-nav,
+.contact-page .contact-hero,
+.contact-page .contact-ending,
+.goals-page .back-link,
+.goals-page .chapter-nav,
+.goals-page .goals-hero,
+.goals-page .goals-ending {
+  grid-column: 1 / -1;
+}
+
+/* Tighter hero spacing for bento density */
+.now-page .now-hero,
+.origin-page .origin-hero,
+.stories-page .stories-hero,
+.principles-page .principles-hero,
+.catalogue-page .catalogue-hero,
+.garden-page .garden-hero,
+.contact-page .contact-hero,
+.goals-page .goals-hero {
+  margin-bottom: 18px;
+}
+
+/* ---------- NOW PAGE bento ---------- */
+
+.now-page .now-foundation {
+  grid-column: span 5;
+  margin-bottom: 0;
+  padding: 28px;
+  border-radius: 26px;
+}
+
+.now-page .now-exploration {
+  grid-column: span 7;
+  margin-bottom: 0;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  background: var(--glass);
+  backdrop-filter: blur(12px) saturate(1.15);
+  -webkit-backdrop-filter: blur(12px) saturate(1.15);
+  box-shadow:
+    0 22px 58px rgba(0, 0, 0, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.now-page .now-building {
+  grid-column: span 7;
+  margin-bottom: 0;
+}
+
+.now-page .now-soundtrack {
+  grid-column: span 5;
+  margin-bottom: 0;
+  padding: 28px;
+  border-radius: 26px;
+}
+
+/* Adapt inner grids to the narrower spans */
+.now-page .now-foundation-content {
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin: 22px 0 18px;
+}
+
+.now-page .now-exploration-intro {
+  margin: 18px 0 18px;
+}
+
+.now-page .now-exploration-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.now-page .now-exploration-grid article {
+  min-height: 0;
+  padding: 18px;
+}
+
+.now-page .now-exploration-grid h4 {
+  margin: 16px 0 8px;
+  font-size: 0.95rem;
+}
+
+.now-page .now-statement {
+  margin: 20px 0 0;
+  font-size: 1.1rem;
+}
+
+.now-page .now-soundtrack-copy {
+  grid-template-columns: 1fr;
+  gap: 12px;
+  align-items: start;
+}
+
+.now-page .now-building-copy,
+.now-page .now-questions {
+  padding: 24px;
+  border-radius: 24px;
+}
+
+.now-page .now-building-ending {
+  padding: 18px 16px;
+}
+
+/* ---------- ORIGIN + CATALOGUE alternating editorial ---------- */
+
+.origin-page .origin-timeline,
+.catalogue-page .catalogue-list {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  margin: 0;
+}
+
+.origin-page .origin-chapter,
+.catalogue-page .catalogue-chapter {
+  border-radius: 26px;
+  padding: clamp(24px, 3vw, 42px);
+}
+
+/* Flip even chapters so meta sits on the right, content on the left */
+.origin-page .origin-chapter:nth-child(even) .origin-chapter-meta,
+.catalogue-page .catalogue-chapter:nth-child(even) .catalogue-chapter-meta {
+  order: 2;
+  align-items: flex-end;
+  text-align: right;
+}
+
+.origin-page .origin-chapter:nth-child(even) .origin-chapter-content,
+.catalogue-page .catalogue-chapter:nth-child(even) .catalogue-chapter-content {
+  order: 1;
+}
+
+.origin-page .origin-chapter:nth-child(even) .origin-chapter-meta p,
+.catalogue-page .catalogue-chapter:nth-child(even) .catalogue-chapter-meta p {
+  text-align: right;
+}
+
+/* ---------- PROJECT STORIES bento ---------- */
+
+.stories-page .story-card {
+  margin: 0;
+  border-radius: 26px;
+  padding: clamp(24px, 3vw, 42px);
+  height: 100%;
+}
+
+/* EchoPlex featured full width, Wordseek + MoonSloth 6/6 */
+.stories-page .story-card:nth-of-type(1) { grid-column: 1 / -1; }
+.stories-page .story-card:nth-of-type(2) { grid-column: span 6; }
+.stories-page .story-card:nth-of-type(3) { grid-column: span 6; }
+
+/* In the two 6-span cards, stack the 3 story columns vertically */
+.stories-page .story-card:nth-of-type(n+2) .story-columns {
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.stories-page .story-card:nth-of-type(n+2) .story-columns > div {
+  min-height: 0;
+  padding: 18px;
+}
+
+.stories-page .story-card:nth-of-type(n+2) .story-title-row h3 {
+  font-size: clamp(2.2rem, 4vw, 3.4rem);
+}
+
+.stories-page .story-card:nth-of-type(n+2) .story-title-row {
+  margin: 24px 0;
+}
+
+.stories-page .story-card:nth-of-type(n+2) .story-reflection {
+  margin-top: 16px;
+  padding: 18px 0 0 20px;
+}
+
+/* ---------- PRINCIPLES bento ---------- */
+
+.principles-page .principles-list.principles-list--personal {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+}
+
+.principles-page .principle-card {
+  grid-column: span 6;
+  min-height: 0;
+  padding: 28px;
+  border-radius: 24px;
+}
+
+.principles-page .principle-card--earth {
+  grid-column: 1 / -1;
+  min-height: 0;
+  padding: 32px;
+}
+
+.principles-page .principle-card h3 {
+  margin: 26px 0 14px;
+}
+
+.principles-page .principle-note {
+  padding-top: 16px;
+}
+
+.principles-page .principles-promise {
+  grid-column: 1 / -1;
+  max-width: none;
+  margin: 8px 0 0;
+  border-radius: 24px;
+  border-left: 0;
+  border: 1px solid rgba(255, 209, 102, 0.28);
+  background:
+    radial-gradient(circle at 88% 10%, rgba(255, 94, 31, 0.18), transparent 42%),
+    linear-gradient(120deg, rgba(255, 209, 102, 0.08), transparent 70%),
+    var(--glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* ---------- GOALS bento ---------- */
+
+.goals-page .goals-mum {
+  grid-column: 1 / -1;
+  margin-bottom: 0;
+  border-radius: 26px;
+}
+
+.goals-page .goals-path {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+}
+
+/* Hide the vertical timeline when cards go 2-up */
+.goals-page .goals-path-line {
+  display: none;
+}
+
+.goals-page .goal-card {
+  grid-template-columns: 60px minmax(0, 1fr);
+  gap: 16px;
+  padding: 26px;
+  border-radius: 24px;
+  height: 100%;
+}
+
+.goals-page .goal-marker {
+  width: 54px;
+  height: 54px;
+}
+
+.goals-page .goal-card-label {
+  grid-column: 2;
+}
+
+.goals-page .goal-card-content {
+  grid-column: 2;
+}
+
+.goals-page .goal-card-content h3 {
+  font-size: clamp(1.35rem, 2.2vw, 1.9rem);
+}
+
+.goals-page .goals-manifesto {
+  grid-column: 1 / -1;
+  max-width: none;
+  margin: 8px 0 0;
+  border-radius: 24px;
+  border-left: 0;
+  border: 1px solid rgba(255, 209, 102, 0.28);
+  background:
+    radial-gradient(circle at 12% 20%, rgba(160, 140, 255, 0.18), transparent 45%),
+    linear-gradient(90deg, rgba(255, 209, 102, 0.09), transparent 75%),
+    var(--glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* ---------- GARDEN masonry bento ---------- */
+
+.garden-page .garden-grid {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.garden-page .garden-note {
+  height: 100%;
+  border-radius: 22px;
+}
+
+.garden-page .garden-note:nth-child(1) { grid-column: span 7; }
+.garden-page .garden-note:nth-child(2) { grid-column: span 5; }
+.garden-page .garden-note:nth-child(3) { grid-column: span 5; }
+.garden-page .garden-note:nth-child(4) { grid-column: span 7; }
+.garden-page .garden-note:nth-child(5) { grid-column: span 4; }
+.garden-page .garden-note:nth-child(6) { grid-column: span 4; }
+.garden-page .garden-note:nth-child(7) { grid-column: span 4; }
+.garden-page .garden-note:nth-child(8) { grid-column: 1 / -1; }
+
+/* ---------- CONTACT bento ---------- */
+
+.contact-page .contact-grid {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+}
+
+.contact-page .contact-main-card {
+  grid-column: span 7;
+  min-height: 0;
+  padding: 30px;
+  border-radius: 26px;
+}
+
+.contact-page .contact-side-card {
+  grid-column: span 5;
+  min-height: 420px;
+  padding: 30px;
+  border-radius: 26px;
+}
+
+.contact-page .contact-message-guide {
+  grid-column: 1 / -1;
+  margin: 0;
+  border-radius: 24px;
+}
+
+.contact-page .message-guide-grid {
+  gap: 12px;
+}
+
+/* ---------- RESPONSIVE COLLAPSE ---------- */
+
+@media (max-width: 1024px) {
+  .now-page .now-foundation,
+  .now-page .now-exploration,
+  .now-page .now-building,
+  .now-page .now-soundtrack,
+  .stories-page .story-card:nth-of-type(2),
+  .stories-page .story-card:nth-of-type(3),
+  .contact-page .contact-main-card,
+  .contact-page .contact-side-card {
+    grid-column: 1 / -1;
+  }
+
+  .stories-page .story-card:nth-of-type(n+2) .story-columns {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .principles-page .principle-card {
+    grid-column: span 12;
+  }
+
+  .goals-page .goals-path {
+    grid-template-columns: 1fr;
+  }
+
+  .goals-page .goals-path-line {
+    display: block;
+    left: 29px;
+  }
+
+  .goals-page .goal-card {
+    grid-template-columns: 58px minmax(0, 1fr);
+  }
+
+  .garden-page .garden-note:nth-child(n) {
+    grid-column: span 6;
+  }
+
+  .garden-page .garden-note:nth-child(8) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 760px) {
+  .now-page .page-shell,
+  .origin-page .page-shell,
+  .stories-page .page-shell,
+  .principles-page .page-shell,
+  .catalogue-page .page-shell,
+  .garden-page .page-shell,
+  .contact-page .page-shell,
+  .goals-page .page-shell {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  /* Undo alternating order on mobile so chapters read top-down */
+  .origin-page .origin-chapter:nth-child(even) .origin-chapter-meta,
+  .catalogue-page .catalogue-chapter:nth-child(even) .catalogue-chapter-meta {
+    order: initial;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .origin-page .origin-chapter:nth-child(even) .origin-chapter-meta p,
+  .catalogue-page .catalogue-chapter:nth-child(even) .catalogue-chapter-meta p {
+    text-align: left;
+  }
+
+  .origin-page .origin-chapter:nth-child(even) .origin-chapter-content,
+  .catalogue-page .catalogue-chapter:nth-child(even) .catalogue-chapter-content {
+    order: initial;
+  }
+
+  .now-page .now-exploration-grid,
+  .stories-page .story-card:nth-of-type(n+2) .story-columns,
+  .contact-page .message-guide-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .garden-page .garden-note:nth-child(n) {
+    grid-column: 1 / -1;
+  }
+
+  .principles-page .principle-card,
+  .principles-page .principle-card--earth {
+    padding: 22px;
+  }
+
+  .contact-page .contact-main-card,
+  .contact-page .contact-side-card {
+    padding: 22px;
+  }
+
+  .contact-page .contact-side-card {
+    min-height: 340px;
+  }
+}
+
+/* =====================================================
+   QA PASS — final polish
+   ===================================================== */
+
+/* 1. Global focus-visible baseline (keyboard only) */
+:where(a, button, [tabindex]):focus-visible {
+  outline: 2px solid var(--yellow);
+  outline-offset: 3px;
+}
+
+/* 2. Wheel nodes: focused-but-not-selected should be bright enough
+   to see what you're about to pick (base rule only sets border/bg,
+   leaves opacity at the dim default) */
+[data-wheel] .wheel-node:focus-visible {
+  opacity: 0.9;
+  filter: grayscale(0);
+  border-color: var(--yellow);
+}
+
+/* 3. Mobile menu — defensive fix.
+   Base CSS has `.mobile-menu { display: none; }`. Removing the
+   `hidden` attribute in JS does NOT override that. This rule wins
+   by specificity whenever the menu is open. */
+@media (max-width: 720px) {
+  .mobile-menu:not([hidden]) {
+    display: block;
+  }
+}
+
+/* 4. Skip link — appears on first Tab press */
+.skip-link {
+  position: fixed;
+  top: -80px;
+  left: 16px;
+  z-index: 9999;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: var(--yellow);
+  color: #140803;
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: top 180ms ease;
+}
+.skip-link:focus {
+  top: 16px;
+}
+
+/* 5. Active nav link indicator (set via aria-current in JS) */
+[data-route][aria-current="page"] {
+  color: var(--yellow);
+}
+
+/* 6. Reduced-motion: also stop aurora + wheel idle + orbit rings */
+@media (prefers-reduced-motion: reduce) {
+  .background-layer::before,
+  .stage-ring,
+  .stage-ring--one,
+  .stage-ring--two,
+  .stage-ring--three,
+  .stage-glow,
+  .wheel-aura,
+  .wheel-sparks i,
+  .yellow-orbit::before,
+  .yellow-orbit::after {
+    animation: none !important;
+  }
+}
+
+/* 7. Prevent horizontal scroll from any bento card at any width */
+body {
+  overflow-x: clip;
+}
+
+/* 8. Bento grid items should shrink below content width safely */
+.vibe-page .page-shell > *,
+.projects-page .page-shell > *,
+.skills-page .page-shell > *,
+.now-page .page-shell > *,
+.origin-page .page-shell > *,
+.stories-page .page-shell > *,
+.principles-page .page-shell > *,
+.catalogue-page .page-shell > *,
+.garden-page .page-shell > *,
+.contact-page .page-shell > *,
+.goals-page .page-shell > * {
+  min-width: 0;
+}
+
+/* 9. Smooth anchor scrolling — respects reduced-motion via base rule */
+html {
+  scroll-behavior: smooth;
+}
+
+/* =====================================================
+   PHASE 4.1 — LAYOUT FIXES + READABILITY + NEW AURORA BG
+   ===================================================== */
+
+/* ---------- 1. NEW BACKGROUND: vivid aurora + tech grid, light grain ---------- */
+
+.background-layer {
+  background: #05060B;
+}
+
+.background-layer::before {
+  content: "";
+  position: absolute;
+  inset: -25%;
+  background:
+    radial-gradient(48vmin 48vmin at 14% 18%, rgba(255, 94, 31, 0.56), transparent 62%),
+    radial-gradient(56vmin 56vmin at 86% 16%, rgba(124, 92, 255, 0.52), transparent 60%),
+    radial-gradient(64vmin 64vmin at 50% 88%, rgba(255, 209, 102, 0.28), transparent 65%),
+    radial-gradient(42vmin 42vmin at 88% 82%, rgba(46, 230, 214, 0.28), transparent 60%),
+    radial-gradient(50vmin 50vmin at 20% 80%, rgba(255, 77, 109, 0.25), transparent 60%);
+  filter: blur(38px) saturate(1.3);
+  animation: auroraDrift 34s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+/* Subtle tech grid + rotating light shaft */
+.background-layer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    radial-gradient(circle at 50% 0%, rgba(255, 209, 102, 0.16), transparent 55%),
+    conic-gradient(from 160deg at 50% 50%,
+      transparent 0deg,
+      rgba(255, 94, 31, 0.10) 80deg,
+      transparent 170deg,
+      rgba(124, 92, 255, 0.10) 260deg,
+      transparent 360deg);
+  background-size: 64px 64px, 64px 64px, 100% 100%, 100% 100%;
+  -webkit-mask-image: radial-gradient(ellipse 88% 82% at 50% 45%, #000 22%, transparent 92%);
+          mask-image: radial-gradient(ellipse 88% 82% at 50% 45%, #000 22%, transparent 92%);
+  pointer-events: none;
+  animation: bgGridDrift 26s linear infinite;
+}
+
+@keyframes bgGridDrift {
+  0%   { background-position: 0 0, 0 0, 0 0, 0 0; }
+  100% { background-position: 64px 64px, 64px 64px, 0 0, 0 0; }
+}
+
+/* Drastically lighter grain — no more grey wash */
+.background-grain {
+  background-image:
+    radial-gradient(ellipse 115% 95% at 50% 45%, transparent 58%, rgba(3, 4, 9, 0.72) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.92' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.22'/%3E%3C/svg%3E");
+  background-size: 100% 100%, 140px 140px;
+  opacity: 0.28;
+  mix-blend-mode: overlay;
+}
+
+/* ---------- 2. READABILITY: contrast + sizes + solid card glass ---------- */
+
+:root {
+  --ink: #FBF8F1;
+  --muted: rgba(251, 248, 241, 0.80);
+  --line: rgba(251, 248, 241, 0.16);
+  --glass: rgba(9, 11, 17, 0.84);
+}
+
+/* Solidify every card so background noise can't muddy the text */
+.vibe-section,
+.project-card,
+.story-card,
+.skill-card,
+.principle-card,
+.goal-card,
+.catalogue-chapter,
+.garden-note,
+.case-card,
+.origin-chapter,
+.tool-list,
+.now-foundation,
+.now-exploration,
+.now-soundtrack,
+.contact-main-card,
+.contact-side-card,
+.contact-message-guide,
+.contact-link-card,
+.contact-links a,
+.coming-card,
+.empty-state,
+.skills-page .skills-group {
+  background-color: rgba(9, 11, 17, 0.86) !important;
+  backdrop-filter: blur(14px) saturate(1.15) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(1.15) !important;
+}
+
+/* Inner sub-cards: slightly deeper for hierarchy */
+.food-card,
+.song-note,
+.artist-area,
+.story-columns > div,
+.now-exploration-grid article,
+.now-questions,
+.now-building-copy,
+.tool-row,
+.message-guide-grid p,
+.saved-item {
+  background-color: rgba(5, 7, 11, 0.72);
+}
+
+/* Bump body copy size + brightness */
+.page-lead {
+  font-size: clamp(1.08rem, 1.5vw, 1.24rem);
+  line-height: 1.68;
+  color: rgba(251, 248, 241, 0.88);
+}
+
+.hub-description,
+.project-description,
+.skill-description,
+.story-columns p,
+.origin-chapter-content > p,
+.now-foundation-content p,
+.now-exploration-grid p,
+.now-building-copy > p:not(.section-number),
+.now-soundtrack-copy > p:not(.section-number),
+.tool-row p,
+.principle-card > p:not(.principle-note),
+.goal-card-content > p,
+.catalogue-chapter-content > p,
+.garden-note p,
+.case-sub,
+.case-features li,
+.food-card p:not(.edit-note),
+.music-statement > p:not(.big-quote),
+.album-feature > p,
+.basketball-copy > p:not(.edit-note),
+.colour-copy > p:not(.section-number),
+.contact-side-content > p,
+.future-learning-copy > p:not(.section-number),
+.skills-group-intro > p,
+.vibe-section .song-note p {
+  font-size: 0.98rem !important;
+  line-height: 1.68 !important;
+  color: rgba(251, 248, 241, 0.82) !important;
+}
+
+/* Small mono labels / notes: readable, not microscopic */
+.principle-note,
+.skill-focus,
+.garden-note-date,
+.now-core-skills span,
+.artist-chips span,
+.goal-tags span,
+.project-tags span,
+.tool-row-status,
+.contact-status,
+.case-status,
+.contact-link-value,
+.rail-kicker,
+.garden-note-tag,
+.contact-small-note,
+.case-features li::before {
+  font-size: 0.78rem !important;
+}
+
+.skill-focus {
+  font-size: 0.86rem !important;
+  line-height: 1.55 !important;
+  color: rgba(251, 248, 241, 0.78) !important;
+}
+
+.eyebrow,
+.section-number,
+.project-index,
+.card-kicker,
+.skill-number,
+.tool-row-number,
+.principle-number,
+.case-index,
+.empty-label {
+  font-size: 0.72rem !important;
+  letter-spacing: 0.12em !important;
+}
+
+/* Rail values on home */
+.rail-value {
+  font-size: 1.12rem;
+  color: var(--ink);
+}
+
+/* ---------- 3. FIX: NOW PAGE overlap ---------- */
+
+.now-page .now-section-heading {
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  gap: 8px !important;
+  align-items: start !important;
+  margin-bottom: 16px !important;
+}
+
+.now-page .now-section-heading h3 {
+  font-size: clamp(1.65rem, 2.4vw, 2.2rem) !important;
+  line-height: 1.04 !important;
+  overflow-wrap: break-word;
+}
+
+.now-page .now-foundation {
+  padding: 26px !important;
+}
+
+.now-page .now-exploration {
+  padding: 26px !important;
+}
+
+.now-page .now-building {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr) !important;
+  gap: 14px !important;
+}
+
+.now-page .now-exploration-grid article h4 {
+  font-size: 1.05rem !important;
+  margin: 14px 0 8px !important;
+}
+
+/* ---------- 4. FIX: ORIGIN / CATALOGUE flipped even chapters ---------- */
+
+.origin-page .origin-chapter:nth-child(even),
+.catalogue-page .catalogue-chapter:nth-child(even) {
+  grid-template-columns: minmax(340px, 1.52fr) minmax(170px, 0.48fr) !important;
+}
+
+.origin-page .origin-chapter:nth-child(even) .origin-chapter-content,
+.catalogue-page .catalogue-chapter:nth-child(even) .catalogue-chapter-content {
+  min-width: 0;
+}
+
+.origin-page .origin-chapter:nth-child(even) .origin-chapter-meta,
+.catalogue-page .catalogue-chapter:nth-child(even) .catalogue-chapter-meta {
+  min-width: 0;
+}
+
+.origin-split-note {
+  grid-template-columns: 34px minmax(0, 1fr);
+  padding: 20px;
+}
+
+.origin-split-note p {
+  font-size: 0.96rem;
+  line-height: 1.65;
+}
+
+/* ---------- 5. FIX: CONTACT X icon invisible ---------- */
+
+.contact-link-icon--x {
+  background: var(--yellow) !important;
+  color: #120802 !important;
+  border-color: var(--yellow) !important;
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: 0.85rem !important;
+  letter-spacing: 0;
+}
+
+.contact-link-label {
+  font-size: 1.05rem;
+}
+
+.contact-link-value {
+  font-size: 0.85rem !important;
+  color: rgba(251, 248, 241, 0.76);
+}
+
+/* ---------- 6. Mobile resets ---------- */
+
+@media (max-width: 1024px) {
+  .now-page .now-building {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (max-width: 760px) {
+  .origin-page .origin-chapter:nth-child(even),
+  .catalogue-page .catalogue-chapter:nth-child(even) {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* =====================================================
+   HOME FIX — kill extra buttons, fix title wrapping, scale wheel up
+   ===================================================== */
+
+/* 1) No extra buttons on home — wheel is the navigation */
+#home .hub-actions {
+  display: none !important;
+}
+
+/* 2) Proper two-column balance, title fits cleanly */
+#home .hub-shell {
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  align-items: center;
+  gap: clamp(24px, 4.5vw, 64px);
+}
+
+#home .hub-column--copy {
+  gap: 18px;
+}
+
+#home .home-title {
+  font-size: clamp(2.5rem, 4.4vw, 4.6rem) !important;
+  line-height: 0.98 !important;
+  letter-spacing: -0.02em !important;
+  text-wrap: balance;
+  overflow-wrap: normal !important;
+  max-width: 100%;
+}
+
+/* Keep the 3-line rhythm clean */
+#home .home-title br {
+  display: block;
+}
+
+#home .home-title span {
+  display: inline;
+}
+
+/* 3) Description + rail sizing */
+#home .hub-description {
+  font-size: 1.02rem !important;
+  line-height: 1.65 !important;
+  max-width: 520px;
+}
+
+#home .hub-rail {
+  margin-top: 8px;
+  padding-top: 18px;
+  max-width: 520px;
+}
+
+#home .rail-item {
+  grid-template-columns: 78px minmax(0, 1fr);
+  gap: 12px;
+}
+
+#home .rail-kicker {
+  font-size: 0.66rem !important;
+}
+
+#home .rail-value {
+  font-size: 1.02rem !important;
+  line-height: 1.3;
+}
+
+/* 4) Wheel: bigger, brighter, the actual hero on the right */
+#home .menu-wheel--primary {
+  --wheel-size: clamp(290px, 44vh, 440px);
+  --node-size: clamp(72px, 10vh, 96px);
+  --node-radius: clamp(116px, 16vh, 164px);
+}
+
+#home .menu-wheel .wheel-node {
+  opacity: 0.62;
+  filter: grayscale(0.2);
+  border-color: rgba(251, 248, 241, 0.35);
+}
+
+#home .menu-wheel .wheel-node:hover {
+  opacity: 1;
+  filter: none;
+}
+
+#home .menu-wheel .node-label {
+  font-size: 0.98rem;
+}
+
+#home .menu-wheel .node-number {
+  font-size: 0.6rem;
+  color: rgba(255, 209, 102, 0.85);
+}
+
+#home .wheel-instruction {
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  color: rgba(251, 248, 241, 0.72);
+}
+
+#home .wheel-hud {
+  font-size: 0.64rem;
+  padding: 9px 15px;
+}
+
+#home .wheel-hud .wheel-hud-label,
+#home .wheel-hud strong {
+  font-size: 0.68rem;
+}
+
+/* 5) Stage: slightly more visible rings behind the wheel */
+#home .stage-ring--one,
+#home .stage-ring--two,
+#home .stage-ring--three {
+  opacity: 0.9;
+}
+
+/* 6) Mobile */
+@media (max-width: 900px) {
+  #home .hub-shell {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  #home .home-title {
+    font-size: clamp(2.3rem, 10vw, 3.8rem) !important;
+    line-height: 0.96 !important;
+  }
+
+  #home .hub-description,
+  #home .hub-rail {
+    max-width: 100%;
+  }
+
+  #home .menu-wheel--primary {
+    --wheel-size: clamp(250px, 46vh, 340px);
+    --node-size: clamp(60px, 9.5vh, 76px);
+    --node-radius: clamp(98px, 15.8vh, 126px);
+  }
+}
+
+@media (max-width: 480px) {
+  #home .rail-item {
+    grid-template-columns: 1fr;
+    gap: 3px;
+  }
+}
+
+/* =====================================================
+   HOME FINAL LAYOUT LOCK — centered full-viewport hub
+   ===================================================== */
+
+/* Force #home to be exactly viewport-height and center the shell */
+#home.view--hub {
+  position: relative !important;
+  width: 100% !important;
+  height: 100svh !important;
+  min-height: 100svh !important;
+  max-height: 100svh !important;
+  margin: 0 !important;
+  padding: var(--header-height) 0 0 0 !important;
+  overflow: hidden !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* Two-column shell fills the available height and centers vertically */
+#home .hub-shell {
+  position: relative !important;
+  z-index: 2 !important;
+  width: min(100%, 1280px) !important;
+  height: calc(100svh - var(--header-height)) !important;
+  min-height: 0 !important;
+  margin: 0 auto !important;
+  padding: 0 36px !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr) !important;
+  align-items: center !important;
+  gap: clamp(32px, 5vw, 76px) !important;
+}
+
+/* Left column: vertically centered, generous spacing */
+#home .hub-column--copy {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: flex-start !important;
+  gap: 20px !important;
+  height: 100% !important;
+  text-align: left !important;
+}
+
+/* Right column: wheel dead-center */
+#home .hub-column--wheel {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 14px !important;
+  height: 100% !important;
+}
+
+/* Title scale that fills the left column properly */
+#home .home-title {
+  font-size: clamp(2.6rem, 4.8vw, 5rem) !important;
+  line-height: 0.96 !important;
+  letter-spacing: -0.025em !important;
+  margin: 0 !important;
+  text-wrap: balance;
+}
+
+/* Description + rail get room */
+#home .hub-description {
+  max-width: 540px !important;
+  margin: 0 !important;
+  font-size: 1.05rem !important;
+  line-height: 1.65 !important;
+}
+
+#home .hub-rail {
+  width: 100% !important;
+  max-width: 560px !important;
+  margin: 6px 0 0 !important;
+  padding-top: 20px !important;
+  border-top: 1px solid rgba(251, 248, 241, 0.14) !important;
+}
+
+#home .rail-item {
+  grid-template-columns: 88px minmax(0, 1fr) !important;
+  gap: 14px !important;
+}
+
+#home .rail-kicker {
+  font-size: 0.7rem !important;
+}
+
+#home .rail-value {
+  font-size: 1.08rem !important;
+  line-height: 1.3 !important;
+}
+
+/* Wheel: larger, centered, crisp */
+#home .menu-wheel--primary {
+  --wheel-size: clamp(320px, 46vh, 460px) !important;
+  --node-size: clamp(74px, 10vh, 96px) !important;
+  --node-radius: calc(var(--wheel-size) * 0.41) !important;
+}
+
+/* Stage rings: centered behind the wheel only, never drifting to bottom */
+#home .hub-stage {
+  position: absolute !important;
+  inset: 0 !important;
+  display: block !important;
+  pointer-events: none !important;
+  z-index: 0 !important;
+  overflow: hidden !important;
+}
+
+#home .stage-ring--one,
+#home .stage-ring--two,
+#home .stage-ring--three,
+#home .stage-glow {
+  position: absolute !important;
+  left: 70% !important;
+  top: 50% !important;
+  margin: 0 !important;
+  transform: translate(-50%, -50%) !important;
+}
+
+#home .stage-ring--one {
+  width: 760px !important;
+  height: 760px !important;
+  opacity: 0.45 !important;
+}
+#home .stage-ring--two {
+  width: 540px !important;
+  height: 540px !important;
+  opacity: 0.55 !important;
+}
+#home .stage-ring--three {
+  width: 360px !important;
+  height: 360px !important;
+  opacity: 0.6 !important;
+}
+#home .stage-glow {
+  width: 600px !important;
+  height: 600px !important;
+  opacity: 0.75 !important;
+}
+#home .stage-axis {
+  display: none !important;
+}
+
+/* Hide mobile quick dock on desktop so it can't skew centering */
+#home .hub-quick-dock {
+  display: none !important;
+}
+
+/* Ensure no leftover actions block exists */
+#home .hub-actions {
+  display: none !important;
+}
+
+/* Mobile: stack + allow scroll, centered vertically via padding */
+@media (max-width: 900px) {
+  #home.view--hub {
+    height: auto !important;
+    max-height: none !important;
+    overflow-y: auto !important;
+    padding: calc(var(--header-height) + 28px) 0 64px !important;
+  }
+  #home .hub-shell {
+    height: auto !important;
+    grid-template-columns: 1fr !important;
+    gap: 32px !important;
+    padding: 0 20px !important;
+  }
+  #home .hub-column--copy,
+  #home .hub-column--wheel {
+    height: auto !important;
+  }
+  #home .hub-stage {
+    display: none !important;
+  }
+  #home .menu-wheel--primary {
+    --wheel-size: clamp(260px, 44vh, 330px) !important;
+    --node-size: clamp(60px, 9vh, 74px) !important;
+    --node-radius: calc(var(--wheel-size) * 0.41) !important;
+  }
+  #home .hub-quick-dock {
+    display: flex !important;
+    position: absolute !important;
+    bottom: 16px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+  }
+}

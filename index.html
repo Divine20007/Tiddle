@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#050505" />
+  <meta name="theme-color" content="#06070A" />
   <meta name="color-scheme" content="dark" />
   <meta
     name="description"
@@ -35,27 +35,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800;900&display=swap"
-    rel="stylesheet"
-  />
+  href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800;900&family=DM+Mono:wght@400;500&display=swap"
+  rel="stylesheet"
+/>
 
   <link rel="stylesheet" href="styles.css" />
 </head>
 
 <body>
+    <a class="skip-link" href="#app">Skip to content</a>
   <div class="background-layer" aria-hidden="true">
-    <video
-      class="background-video"
-      autoplay
-      muted
-      loop
-      playsinline
-      preload="auto"
-    >
-      <source src="./background3.mp4" type="video/mp4" />
-    </video>
-
-    <div class="background-shade"></div>
     <div class="background-grain"></div>
   </div>
 
@@ -117,121 +106,149 @@
   </nav>
 
   <main id="app">
-    <!-- HOME: locked to one screen -->
+    <!-- HOME -->
 <section class="view view--hub is-active" id="home" data-view="home" aria-labelledby="home-title">
+  <!-- Ambient stage -->
   <div class="hub-stage" aria-hidden="true">
     <span class="stage-ring stage-ring--one"></span>
     <span class="stage-ring stage-ring--two"></span>
+    <span class="stage-ring stage-ring--three"></span>
     <span class="stage-glow"></span>
+    <span class="stage-axis"></span>
   </div>
 
-  <div class="hub-content">
-    <div class="eyebrow reveal-on-enter">
-      <span class="eyebrow-line"></span>
-      Divine Godson / Tiddle
-    </div>
-
-    <h1 class="home-title reveal-on-enter" id="home-title">
-      A mind full of<br />
-      <span>questions, sound,</span><br />
-      and unfinished ideas.
-    </h1>
-
-    <p class="hub-description reveal-on-enter">
-      Welcome to my corner of the internet. A living record of what I care
-      about, what I am learning, what I am building, and the person I am becoming.
-    </p>
-
-    <p class="wheel-instruction reveal-on-enter">
-      <span class="instruction-dot"></span>
-      Drag, swipe, scroll — or tap a node to lock &amp; open
-    </p>
-
-    <div
-      class="menu-wheel menu-wheel--primary reveal-on-enter"
-      data-wheel="primary"
-      aria-label="Main navigation wheel"
-    >
-      <div class="wheel-aura" aria-hidden="true"></div>
-      <div class="wheel-track" aria-hidden="true"></div>
-
-      <div class="wheel-rotor">
-        <a
-          class="wheel-node"
-          href="#vibe"
-          data-route="vibe"
-          data-angle="0"
-          aria-label="Open Vibe"
-        >
-          <span class="node-number">01</span>
-          <span class="node-label">Vibe</span>
-        </a>
-
-        <a
-          class="wheel-node"
-          href="#projects"
-          data-route="projects"
-          data-angle="90"
-          aria-label="Open Projects"
-        >
-          <span class="node-number">02</span>
-          <span class="node-label">Projects</span>
-        </a>
-
-        <a
-          class="wheel-node"
-          href="#skills"
-          data-route="skills"
-          data-angle="180"
-          aria-label="Open Skills"
-        >
-          <span class="node-number">03</span>
-          <span class="node-label">Skills</span>
-        </a>
-
-        <a
-          class="wheel-node"
-          href="#about"
-          data-route="about"
-          data-angle="270"
-          aria-label="Open About"
-        >
-          <span class="node-number">04</span>
-          <span class="node-label">About</span>
-        </a>
+  <div class="hub-shell">
+    <!-- LEFT: editorial copy + rail + CTAs -->
+    <div class="hub-column hub-column--copy">
+      <div class="eyebrow reveal-on-enter">
+        <span class="eyebrow-line"></span>
+        Divine Godson / Tiddle
       </div>
 
-      <div class="wheel-core">
-        <button
-          class="wheel-open"
-          type="button"
-          aria-label="Open selected menu"
-          disabled
-        >
-          OPEN
-        </button>
-      </div>
+      <h1 class="home-title reveal-on-enter" id="home-title">
+        A mind full of<br />
+        <span>questions, sound,</span><br />
+        and unfinished ideas.
+      </h1>
 
-      <div class="wheel-burst"></div>
-      <div class="wheel-selector-arrow" aria-hidden="true"></div>
+      <p class="hub-description reveal-on-enter">
+        Welcome to my corner of the internet. A living record of what I care
+        about, what I am learning, what I am building, and the person I am becoming.
+      </p>
 
-      <div class="wheel-sparks" aria-hidden="true">
-        <i></i><i></i><i></i><i></i><i></i><i></i>
+      <div class="hub-rail reveal-on-enter">
+        <div class="rail-item">
+          <span class="rail-kicker">Now</span>
+          <span class="rail-value">Building live products &amp; learning in public</span>
+        </div>
+        <div class="rail-item">
+          <span class="rail-kicker">Latest</span>
+          <span class="rail-value">Wordseek · EchoPlex v2 · UltimateKoncept</span>
+        </div>
+        <div class="rail-item">
+          <span class="rail-kicker">Listening</span>
+          <span class="rail-value">This Is Acting — Sia</span>
+        </div>
+        <div class="rail-item">
+          <span class="rail-kicker">Signal</span>
+          <span class="rail-value">Open to good conversations</span>
+        </div>
       </div>
     </div>
 
-    <div class="wheel-hud reveal-on-enter" aria-live="polite">
-      <span class="hud-kicker">Locked target</span>
-      <strong class="wheel-hud-label">Drag the orbit</strong>
-    </div>
+    <!-- RIGHT: wheel -->
+    <div class="hub-column hub-column--wheel">
+      <p class="wheel-instruction reveal-on-enter">
+        <span class="instruction-dot"></span>
+        Drag, swipe, scroll — or tap a node to lock &amp; open
+      </p>
 
-    <nav class="hub-quick-dock" aria-label="Quick navigation">
-      <a href="#vibe" data-route="vibe">Vibe</a>
-      <a href="#projects" data-route="projects">Projects</a>
-      <a href="#skills" data-route="skills">Skills</a>
-      <a href="#about" data-route="about">About</a>
-    </nav>
+      <div
+        class="menu-wheel menu-wheel--primary reveal-on-enter"
+        data-wheel="primary"
+        aria-label="Main navigation wheel"
+      >
+        <div class="wheel-aura" aria-hidden="true"></div>
+        <div class="wheel-track" aria-hidden="true"></div>
+
+        <div class="wheel-rotor">
+          <a
+            class="wheel-node"
+            href="#vibe"
+            data-route="vibe"
+            data-angle="0"
+            aria-label="Open Vibe"
+          >
+            <span class="node-number">01</span>
+            <span class="node-label">Vibe</span>
+          </a>
+
+          <a
+            class="wheel-node"
+            href="#projects"
+            data-route="projects"
+            data-angle="90"
+            aria-label="Open Projects"
+          >
+            <span class="node-number">02</span>
+            <span class="node-label">Projects</span>
+          </a>
+
+          <a
+            class="wheel-node"
+            href="#skills"
+            data-route="skills"
+            data-angle="180"
+            aria-label="Open Skills"
+          >
+            <span class="node-number">03</span>
+            <span class="node-label">Skills</span>
+          </a>
+
+          <a
+            class="wheel-node"
+            href="#about"
+            data-route="about"
+            data-angle="270"
+            aria-label="Open About"
+          >
+            <span class="node-number">04</span>
+            <span class="node-label">About</span>
+          </a>
+        </div>
+
+        <div class="wheel-core">
+          <button
+            class="wheel-open"
+            type="button"
+            aria-label="Open selected menu"
+            disabled
+          >
+            OPEN
+          </button>
+        </div>
+
+        <div class="wheel-burst"></div>
+        <div class="wheel-selector-arrow" aria-hidden="true"></div>
+
+        <div class="wheel-sparks" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+      </div>
+
+      <div class="wheel-hud reveal-on-enter" aria-live="polite">
+        <span class="hud-kicker">Locked target</span>
+        <strong id="wheelHudLabel" class="wheel-hud-label">Drag the orbit</strong>
+      </div>
+    </div>
   </div>
+
+  <nav class="hub-quick-dock" aria-label="Quick navigation">
+    <a href="#vibe" data-route="vibe">Vibe</a>
+    <a href="#projects" data-route="projects">Projects</a>
+    <a href="#skills" data-route="skills">Skills</a>
+    <a href="#about" data-route="about">About</a>
+  </nav>
 </section>
 
         <!-- ABOUT HUB -->

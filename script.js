@@ -86,6 +86,15 @@ if (nextView.classList.contains("view--page")) {
         nextRoute === "home"
           ? "The Universe of Tiddle"
           : `${nextRoute.replace(/-/g, " ")} — The Universe of Tiddle`;
+
+              // Mark the active route link for screen readers + QA CSS
+    document.querySelectorAll("[data-route]").forEach((link) => {
+      if (link.dataset.route === nextRoute) {
+        link.setAttribute("aria-current", "page");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
     };
 
     if (
