@@ -56,7 +56,7 @@
   }
   </script>
 
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=20261230-2" />
 </head>
 
 <body data-view="home">
@@ -64,6 +64,7 @@
 
   <!-- THE COSMOS -->
   <div class="nebula" aria-hidden="true"></div>
+  <div class="cosmos-streaks" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="grain" aria-hidden="true"></div>
 
   <!-- INSTRUMENTATION -->
@@ -114,7 +115,7 @@
               <span class="survey-meta">four places worth visiting</span>
             </div>
 
-            <svg class="star-map" viewBox="0 0 560 640" role="group" aria-label="Star map of the Tiddle universe — pick a star, then press open">
+            <svg class="star-map" viewBox="0 0 560 640" role="group" aria-label="Star map of the Tiddle universe — point at a star, then click OPEN at the centre">
               <defs>
                 <radialGradient id="hazeGradHome" cx="50%" cy="42%" r="65%">
                   <stop offset="0%" stop-color="rgba(255,180,74,0.08)" />
@@ -132,7 +133,7 @@
               <g id="dust-home" aria-hidden="true"></g>
               <g id="stars-home"></g>
               <g id="needle-home" class="needle" aria-hidden="true"></g>
-              <g id="open-home" class="open-core" tabindex="-1" role="button" aria-label="Open the selected chapter" aria-disabled="true"></g>
+              <g id="open-home" class="open-core" tabindex="0" role="button" aria-label="Open a chapter — point at a star, or use arrow keys"></g>
             </svg>
 
             <div class="survey-meta-row survey-meta-row--bottom">
@@ -142,8 +143,8 @@
           </div>
 
           <div class="survey-hud">
-            <span id="hud-home">Pick a star — any star.</span>
-            <span class="how">then hit <strong>open</strong> in the middle</span>
+            <span id="hud-home" aria-live="polite">Point at a star — then click OPEN.</span>
+            <span class="how">stars only aim · <strong>open</strong> travels</span>
           </div>
         </div>
       </div>
@@ -183,7 +184,7 @@
               <span class="survey-meta">eight rooms down</span>
             </div>
 
-            <svg class="star-map" viewBox="0 0 560 640" role="group" aria-label="Star map of the deep chapters — pick a star, then press open">
+            <svg class="star-map" viewBox="0 0 560 640" role="group" aria-label="Star map of the deep chapters — point at a room, then click OPEN at the centre">
               <defs>
                 <radialGradient id="hazeGradAbout" cx="50%" cy="42%" r="65%">
                   <stop offset="0%" stop-color="rgba(255,180,74,0.08)" />
@@ -201,7 +202,7 @@
               <g id="dust-about" aria-hidden="true"></g>
               <g id="stars-about"></g>
               <g id="needle-about" class="needle" aria-hidden="true"></g>
-              <g id="open-about" class="open-core" tabindex="-1" role="button" aria-label="Open the selected chapter" aria-disabled="true"></g>
+              <g id="open-about" class="open-core" tabindex="0" role="button" aria-label="Open a chapter — point at a room, or use arrow keys"></g>
             </svg>
 
             <div class="survey-meta-row survey-meta-row--bottom">
@@ -211,8 +212,8 @@
           </div>
 
           <div class="survey-hud">
-            <span id="hud-about">Down here, the doors are quieter.</span>
-            <span class="how">pick a room · then hit <strong>open</strong></span>
+            <span id="hud-about" aria-live="polite">Point at a room — then click OPEN.</span>
+            <span class="how">rooms only aim · <strong>open</strong> travels</span>
           </div>
         </div>
       </div>
@@ -259,11 +260,22 @@
             </div>
 
             <aside class="paper-card album-card">
-              <div class="album-art" aria-hidden="true">
-                <span class="album-art-mark">✦</span>
-                <span class="album-art-title">This <em>Is</em><br />Acting</span>
-                <span class="album-art-artist">Sia</span>
-              </div>
+              <figure class="album-cover">
+                <span class="album-vinyl" aria-hidden="true"></span>
+                <img
+                  class="album-art-img"
+                  src="assets/sia-this-is-acting.webp"
+                  width="800"
+                  height="800"
+                  alt="Sia's This Is Acting album cover"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <figcaption class="album-sticker">
+                  <span class="equaliser" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                  on repeat · Confetti
+                </figcaption>
+              </figure>
               <p class="paper-tag">all-time favourite album</p>
               <h4 class="paper-title">This Is Acting</h4>
               <p class="paper-sub">Sia</p>
@@ -347,6 +359,22 @@
             </article>
           </div>
 
+          <figure class="photo-band photo-band--food">
+            <img
+              src="assets/curry.webp"
+              width="1000"
+              height="1250"
+              alt="A warm plate of curry with rice, cucumber and fresh coriander"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>
+              <span class="photo-tag">the comfort plate</span>
+              <strong class="photo-title">Hot, filling, no notes.</strong>
+              <span class="photo-sub">The kind of plate that fixes a mood before the first bite.</span>
+            </figcaption>
+          </figure>
+
           <div class="split-note">
             <p>
               Food is more than fuel. It is comfort, reward, conversation, and one
@@ -408,20 +436,21 @@
             </div>
 
             <aside class="glass-card court-card">
-              <svg class="court-lines" viewBox="0 0 320 180" aria-hidden="true">
-                <rect x="1" y="1" width="318" height="178" />
-                <line x1="160" y1="1" x2="160" y2="179" />
-                <circle cx="160" cy="90" r="28" />
-                <rect x="1" y="62" width="48" height="56" />
-                <rect x="271" y="62" width="48" height="56" />
-                <path d="M 58 34 A 64 64 0 0 1 58 146" />
-                <path d="M 262 34 A 64 64 0 0 0 262 146" />
-                <circle cx="16" cy="90" r="5" />
-                <circle cx="304" cy="90" r="5" />
-              </svg>
-              <p class="glass-tag">favourite sport</p>
-              <strong class="court-name">Basketball</strong>
-              <p class="court-note">Pressure. Rhythm. Moments.</p>
+              <img
+                class="court-photo"
+                src="assets/basketball.webp"
+                width="1000"
+                height="1250"
+                alt="A basketball hoop and chain net on an outdoor court"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="court-body">
+                <p class="glass-tag">favourite sport</p>
+                <strong class="court-name">Basketball</strong>
+                <p class="court-note">Pressure. Rhythm. Moments.</p>
+              </div>
+              <span class="court-ball" aria-hidden="true"></span>
             </aside>
           </div>
         </section>
@@ -452,17 +481,22 @@
 
         <!-- ECHOPLEX — featured -->
         <article class="paper-card project-card project-card--featured">
-          <div class="preview preview--echoplex" aria-hidden="true">
+          <div class="preview preview--echoplex">
             <div class="preview-bar">
               <span class="preview-dots"><i></i><i></i><i></i></span>
               <span class="preview-url">echoplex-sand.vercel.app</span>
+              <span class="preview-live">live</span>
             </div>
-            <div class="preview-scene">
-              <div class="scene scene--echoplex">
-                <span class="scene-ring"></span>
-                <span class="scene-word">Echo<em>Plex</em></span>
-                <span class="scene-caption">a personal interactive web experience</span>
-              </div>
+            <div class="preview-scene preview-scene--shot">
+              <img
+                class="preview-shot"
+                src="assets/echoplex.webp"
+                width="1200"
+                height="750"
+                alt="Screenshot of the EchoPlex homepage"
+                loading="lazy"
+                decoding="async"
+              />
             </div>
           </div>
           <div class="project-card-body">
@@ -495,19 +529,22 @@
         <div class="grid grid--2">
           <!-- WORDSEEK -->
           <article class="glass-card project-card">
-            <div class="preview preview--wordseek" aria-hidden="true">
+            <div class="preview preview--wordseek">
               <div class="preview-bar">
                 <span class="preview-dots"><i></i><i></i><i></i></span>
                 <span class="preview-url">wordseek-five.vercel.app</span>
+                <span class="preview-live">live</span>
               </div>
-              <div class="preview-scene">
-                <div class="scene scene--wordseek">
-                  <div class="tiles">
-                    <span class="tile tile--hit">T</span><span class="tile tile--near">I</span><span class="tile">D</span><span class="tile tile--hit">D</span><span class="tile tile--near">L</span><span class="tile tile--hit">E</span>
-                    <span class="tile tile--blank"></span><span class="tile tile--blank"></span><span class="tile tile--blank"></span><span class="tile tile--blank"></span><span class="tile tile--blank"></span><span class="tile tile--blank"></span>
-                  </div>
-                  <div class="keys"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-                </div>
+              <div class="preview-scene preview-scene--shot">
+                <img
+                  class="preview-shot"
+                  src="assets/wordseek.webp"
+                  width="1200"
+                  height="750"
+                  alt="Screenshot of a Wordseek game in progress with coloured letter tiles"
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
             </div>
             <div class="project-card-body">
@@ -538,20 +575,22 @@
 
           <!-- MOONSLOTH -->
           <article class="glass-card project-card">
-            <div class="preview preview--moonsloth" aria-hidden="true">
+            <div class="preview preview--moonsloth">
               <div class="preview-bar">
                 <span class="preview-dots"><i></i><i></i><i></i></span>
                 <span class="preview-url">moonsloth.netlify.app</span>
+                <span class="preview-live">live</span>
               </div>
-              <div class="preview-scene">
-                <div class="scene scene--moonsloth">
-                  <span class="scene-stars"></span>
-                  <span class="moon"></span>
-                  <span class="scene-hill scene-hill--a"></span>
-                  <span class="scene-hill scene-hill--b"></span>
-                  <span class="scene-word">Moon<em>Sloth</em></span>
-                  <span class="scene-caption">a digital brand presence</span>
-                </div>
+              <div class="preview-scene preview-scene--shot preview-scene--top">
+                <img
+                  class="preview-shot"
+                  src="assets/moonsloth.webp"
+                  width="1200"
+                  height="750"
+                  alt="Screenshot of the MoonSloth homepage, orange on black"
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
             </div>
             <div class="project-card-body">
@@ -582,19 +621,22 @@
 
           <!-- VIBE PROTOCOL -->
           <article class="glass-card project-card">
-            <div class="preview preview--vibe" aria-hidden="true">
+            <div class="preview preview--vibe">
               <div class="preview-bar">
                 <span class="preview-dots"><i></i><i></i><i></i></span>
                 <span class="preview-url">vibeprotocol.netlify.app</span>
+                <span class="preview-live">live</span>
               </div>
-              <div class="preview-scene">
-                <div class="scene scene--vibe">
-                  <div class="vibe-copy">
-                    <span class="scene-word">Vibe<br /><em>Protocol</em></span>
-                    <span class="scene-caption">mood-first landing</span>
-                  </div>
-                  <div class="vibe-bars"><span></span><span></span><span></span><span></span></div>
-                </div>
+              <div class="preview-scene preview-scene--shot">
+                <img
+                  class="preview-shot"
+                  src="assets/vibeprotocol.webp"
+                  width="1200"
+                  height="750"
+                  alt="Screenshot of the Vibe Protocol homepage with the headline Own the Trend"
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
             </div>
             <div class="project-card-body">
@@ -678,8 +720,8 @@
           <p class="minor-note">
             Concept sites built to show range — commerce, editorial service,
             hospitality, and real estate. Each one is a fully interactive
-            demo ready to be walked through in a pitch. Live links land
-            here once they are hosted.
+            demo ready to be walked through in a pitch. Meridian, Aurelia and
+            Northcrest are still local demos; <strong>Ember &amp; Vine is live</strong>.
           </p>
 
           <div class="grid grid--2">
@@ -744,13 +786,22 @@
             </article>
 
             <article class="glass-card case-card">
-              <div class="preview preview--ember" aria-hidden="true">
-                <div class="preview-scene">
-                  <div class="scene scene--ember">
-                    <span class="ember-kicker">wood-fire bistro &amp; bar</span>
-                    <span class="scene-word">Ember <em>&amp;</em> Vine</span>
-                    <div class="ember-menu"><span>menu · tonight</span><span>reserve · a table</span></div>
-                  </div>
+              <div class="preview preview--ember">
+                <div class="preview-bar">
+                  <span class="preview-dots"><i></i><i></i><i></i></span>
+                  <span class="preview-url">embernvine.vercel.app</span>
+                  <span class="preview-live">live</span>
+                </div>
+                <div class="preview-scene preview-scene--shot">
+                  <img
+                    class="preview-shot"
+                    src="assets/ember-vine.webp"
+                    width="1200"
+                    height="750"
+                    alt="Screenshot of the Ember and Vine restaurant homepage"
+                    loading="lazy"
+                    decoding="async"
+                  />
                 </div>
               </div>
               <div class="case-card-body">
@@ -766,7 +817,7 @@
                   <li>Party size + time slot reservation flow</li>
                   <li>Receipt-style confirmation</li>
                 </ul>
-                <div class="case-card-foot"><span class="badge">ready to host</span><span class="case-status">pitch demo · not hosted yet</span></div>
+                <div class="case-card-foot"><span class="badge badge--live">live</span><a class="project-live-link case-live-link" href="https://embernvine.vercel.app" target="_blank" rel="noopener noreferrer">Visit the live site <span aria-hidden="true">↗</span></a></div>
               </div>
             </article>
 
@@ -830,6 +881,22 @@
             <span class="legend-dot legend-dot--strong"></span><span class="legend-label">strong foundation</span>
           </div>
         </header>
+
+        <figure class="photo-band photo-band--coding">
+          <img
+            src="assets/coding.webp"
+            width="1200"
+            height="800"
+            alt="A laptop screen showing HTML and CSS code in an editor"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>
+            <span class="photo-tag">the workspace · after hours</span>
+            <strong class="photo-title">Still building. Still fixing.</strong>
+            <span class="code-chip" aria-hidden="true"><span>&lt;div class=&quot;learning&quot;&gt;</span><i></i></span>
+          </figcaption>
+        </figure>
 
         <!-- FRONTEND -->
         <section class="page-section">
@@ -1973,6 +2040,6 @@
 
   <div class="toast" id="toast" role="status"></div>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=20261230-4"></script>
 </body>
 </html>

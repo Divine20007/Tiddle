@@ -20,8 +20,9 @@
 
   /* =====================================================
      1. STAR MAP
-     Idle: the arm sweeps slowly. Engaged: it swings to the
-     chosen star and holds. OPEN sits at the hub.
+     Idle: the arm sweeps slowly. Pointing at (or focusing) a
+     star arms it and swings the arm to it. Stars never travel
+     on their own — only OPEN at the hub does.
      ===================================================== */
 
   var DUST = [
@@ -39,8 +40,9 @@
     this.onTravel = config.onTravel;
     this.stars = config.stars;
     this.idleText = config.idleText;
+    this.unit = config.unit || "star";
     this.view = this.starsG.closest(".view");
-    this.locked = null;
+    this.armed = null;
     this.angle = -90;
     this.target = null; // null = lazy sweep
 
@@ -101,13 +103,11 @@
     this.stars.forEach(function (s, i) {
       var star = el("g", {
         class: "star",
-        tabindex: "0",
-        role: "link",
+        role: "img",
         "aria-label": s.name + " — " + s.desc
       });
       star.dataset.name = s.name;
       star.dataset.desc = s.desc;
-      star.dataset.route = s.route || "";
 
       star.appendChild(el("circle", { class: "halo", cx: s.x, cy: s.y, r: 28 }));
       star.appendChild(el("circle", { class: "lock-ring", cx: s.x, cy: s.y, r: 19 }));
@@ -160,10 +160,6 @@
     this.target = this.angleOf(star);
   };
 
-  StarMap.prototype.release = function () {
-    this.target = this.locked ? this.angleOf(this.locked) : null;
-  };
-
   StarMap.prototype.say = function (text) {
     this.hud.innerHTML = text;
   };
@@ -172,64 +168,66 @@
     var map = this;
 
     this.stars.forEach(function (s) {
-      s.el.addEventListener("pointerenter", function () {
-        map.pointAt(s);
-        if (!map.locked) { map.say("<strong>" + s.name + "</strong> — " + s.desc); }
-      });
-      s.el.addEventListener("pointerleave", function () {
-        map.release();
-        if (!map.locked) { map.say(map.idleText); }
-      });
-      s.el.addEventListener("focus", function () { map.pointAt(s); });
-      s.el.addEventListener("blur", function () { map.release(); });
-      s.el.addEventListener("click", function () { map.select(s); });
-      s.el.addEventListener("keydown", function (e) {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          map.select(s);
-        }
+      function aim() {
+        if (map.armed !== s) { map.arm(s); }
+      }
+      s.el.addEventListener("pointerenter", aim);
+      s.el.addEventListener("click", function (e) {
+        e.preventDefault();
+        aim();
       });
     });
 
     this.openG.addEventListener("click", function () { map.travel(); });
     this.openG.addEventListener("keydown", function (e) {
-      if (e.key === "Enter" || e.key === " ") {
+      if (e.key === "ArrowRight" || e.key === "ArrowDown") {
         e.preventDefault();
-        map.travel();
+        map.step(1);
+      } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+        e.preventDefault();
+        map.step(-1);
+      } else if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        if (map.armed) { map.travel(); } else { map.arm(map.stars[0]); }
       }
     });
 
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && map.locked) { map.clearLock(); }
+      if (e.key === "Escape" && map.armed) { map.clearArmed(); }
     });
   };
 
-  StarMap.prototype.select = function (s) {
-    if (this.locked === s) { this.travel(); return; }
-    this.clearLock();
-    this.locked = s;
-    s.el.classList.add("is-locked");
+  StarMap.prototype.arm = function (s) {
+    this.clearArmed();
+    this.armed = s;
+    s.el.classList.add("is-armed");
     this.openG.classList.add("is-armed");
-    this.openG.setAttribute("aria-disabled", "false");
-    this.openG.setAttribute("tabindex", "0");
     this.openG.setAttribute("aria-label", "Open " + s.name);
     this.pointAt(s);
-    this.say("<strong>" + s.name + "</strong>. The centre button knows the way.");
+    this.say("<strong>" + s.name + "</strong> — " + s.desc + ". Click OPEN in the centre.");
   };
 
-  StarMap.prototype.clearLock = function () {
-    this.stars.forEach(function (o) { o.el.classList.remove("is-locked"); });
-    this.locked = null;
+  StarMap.prototype.step = function (delta) {
+    var i = this.stars.indexOf(this.armed);
+    var next = i === -1
+      ? (delta > 0 ? 0 : this.stars.length - 1)
+      : (i + delta + this.stars.length) % this.stars.length;
+    this.arm(this.stars[next]);
+  };
+
+  StarMap.prototype.clearArmed = function () {
+    this.stars.forEach(function (o) { o.el.classList.remove("is-armed"); });
+    this.target = null;
+    if (!this.armed) { return; }
+    this.armed = null;
     this.openG.classList.remove("is-armed");
-    this.openG.setAttribute("aria-disabled", "true");
-    this.openG.setAttribute("tabindex", "-1");
-    this.openG.setAttribute("aria-label", "Open the selected chapter");
+    this.openG.setAttribute("aria-label", "Open a chapter — point at a " + this.unit + ", or use arrow keys");
     this.say(this.idleText);
   };
 
   StarMap.prototype.travel = function () {
-    if (!this.locked) { return; }
-    this.onTravel(this.locked.name, this.locked.route);
+    if (!this.armed) { return; }
+    this.onTravel(this.armed.name, this.armed.route);
   };
 
   StarMap.prototype.tick = function () {
@@ -378,6 +376,8 @@
     }
 
     window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
+
+    setupReveal(document.getElementById("view-" + route));
   }
 
   /* =====================================================
@@ -466,6 +466,36 @@
   }
 
   /* =====================================================
+     5. SCROLL REVEALS
+     ===================================================== */
+
+  var revealObserver = null;
+
+  function setupReveal(view) {
+    if (reducedMotion || !("IntersectionObserver" in window) || !view) { return; }
+
+    if (!revealObserver) {
+      document.documentElement.classList.add("js-reveal");
+      revealObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) { return; }
+          entry.target.classList.add("is-revealed");
+          revealObserver.unobserve(entry.target);
+        });
+      }, { threshold: 0.06, rootMargin: "0px 0px -5% 0px" });
+    }
+
+    view.querySelectorAll(
+      ".page-shell .paper-card, .page-shell .glass-card, .page-shell .photo-band, .page-shell .chapter-nav, .page-shell .page-ending"
+    ).forEach(function (node) {
+      if (node.dataset.revealReady) { return; }
+      node.dataset.revealReady = "true";
+      node.classList.add("reveal-item");
+      revealObserver.observe(node);
+    });
+  }
+
+  /* =====================================================
      BOOT
      ===================================================== */
 
@@ -475,7 +505,7 @@
     /* star maps */
     new StarMap({
       id: "home",
-      idleText: "Pick a star — any star.",
+      idleText: "Point at a star — then click OPEN.",
       stars: [
         { name: "Skills", desc: "the craft, honestly measured", x: 290, y: 96, route: "skills", below: true },
         { name: "Vibe", desc: "what the days sound and taste like", x: 96, y: 316, route: "vibe", below: false },
@@ -490,7 +520,8 @@
 
     new StarMap({
       id: "about",
-      idleText: "Down here, the doors are quieter.",
+      unit: "room",
+      idleText: "Point at a room — then click OPEN.",
       stars: [
         { name: "Origin", desc: "the long way to the internet", x: 160, y: 212, route: "origin", below: false },
         { name: "Stories", desc: "behind every build", x: 290, y: 92, route: "project-stories", below: true },
