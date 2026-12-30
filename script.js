@@ -1,794 +1,501 @@
-document.addEventListener("DOMContentLoaded", () => {
-  const validRoutes = [
-    "home",
-    "vibe",
-    "projects",
-    "skills",
-    "about",
-    "origin",
-    "now",
-    "project-stories",
-    "principles",
-    "catalogue",
-    "garden",
-    "contact",
-    "goals"
+/* =====================================================
+   THE UNIVERSE OF TIDDLE — engine
+   1. star maps (the navigation instrument)
+   2. router (hash views + focus + per-route meta)
+   3. chapter nav (auto-injected prev/next)
+   4. small utilities (toast, year, story highlight)
+   ===================================================== */
+
+(function () {
+  "use strict";
+
+  var NS = "http://www.w3.org/2000/svg";
+  var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function el(name, attrs) {
+    var node = document.createElementNS(NS, name);
+    for (var key in attrs) { node.setAttribute(key, attrs[key]); }
+    return node;
+  }
+
+  /* =====================================================
+     1. STAR MAP
+     Idle: the arm sweeps slowly. Engaged: it swings to the
+     chosen star and holds. OPEN sits at the hub.
+     ===================================================== */
+
+  var DUST = [
+    [70, 120, 1.4], [180, 90, 0.9], [420, 70, 1.2], [510, 200, 1],
+    [520, 420, 1.5], [60, 500, 1.1], [140, 590, 0.9], [400, 610, 1.3],
+    [240, 40, 0.8], [330, 180, 1], [120, 350, 0.9], [480, 350, 1.2],
+    [300, 620, 1], [80, 220, 0.8]
   ];
 
-  const views = Array.from(document.querySelectorAll("[data-view]"));
-  const routeLinks = Array.from(document.querySelectorAll("[data-route]"));
-  const mobileMenu = document.getElementById("mobileMenu");
-  const menuToggle = document.getElementById("menuToggle");
-  const year = document.getElementById("year");
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  function StarMap(config) {
+    this.starsG = document.getElementById("stars-" + config.id);
+    this.needle = document.getElementById("needle-" + config.id);
+    this.openG = document.getElementById("open-" + config.id);
+    this.hud = document.getElementById("hud-" + config.id);
+    this.onTravel = config.onTravel;
+    this.stars = config.stars;
+    this.idleText = config.idleText;
+    this.locked = null;
+    this.angle = -90;
+    this.target = null; // null = lazy sweep
 
-  year.textContent = new Date().getFullYear();
+    this.buildDust(config.id);
+    this.buildTracks();
+    this.buildStars();
+    this.buildNeedle();
+    this.buildOpen();
+    this.bindEvents();
+    this.tick();
+  }
+
+  StarMap.prototype.buildDust = function (id) {
+    var g = document.getElementById("dust-" + id);
+    DUST.forEach(function (d) {
+      g.appendChild(el("circle", { class: "dust", cx: d[0], cy: d[1], r: d[2] }));
+    });
+  };
+
+  StarMap.prototype.buildTracks = function () {
+    var pts = this.stars.map(function (s) { return [s.x, s.y]; });
+    var parent = this.starsG.parentNode;
+    var i;
+    for (i = 0; i < pts.length - 1; i++) {
+      parent.insertBefore(
+        el("path", { class: "track-line", d: "M " + pts[i][0] + " " + pts[i][1] + " L " + pts[i + 1][0] + " " + pts[i + 1][1] }),
+        this.starsG
+      );
+    }
+    if (pts.length > 2) {
+      parent.insertBefore(
+        el("path", { class: "track-line", d: "M " + pts[pts.length - 1][0] + " " + pts[pts.length - 1][1] + " L " + pts[0][0] + " " + pts[0][1] }),
+        this.starsG
+      );
+    }
+  };
+
+  StarMap.prototype.buildStars = function () {
+    var map = this;
+    this.stars.forEach(function (s, i) {
+      var star = el("g", {
+        class: "star",
+        tabindex: "0",
+        role: "link",
+        "aria-label": s.name + " — " + s.desc
+      });
+      star.dataset.name = s.name;
+      star.dataset.desc = s.desc;
+      star.dataset.route = s.route || "";
+
+      star.appendChild(el("circle", { class: "halo", cx: s.x, cy: s.y, r: 28 }));
+      star.appendChild(el("circle", { class: "lock-ring", cx: s.x, cy: s.y, r: 19 }));
+      star.appendChild(el("circle", { class: "hit", cx: s.x, cy: s.y, r: 34 }));
+
+      var core = el("circle", { class: "core twinkle", cx: s.x, cy: s.y, r: 6 });
+      core.style.animationDelay = ((i * 0.7) % 3.6) + "s";
+      star.appendChild(core);
+
+      var label = el("text", {
+        class: "star-label",
+        x: s.x,
+        y: s.y + (s.below ? 44 : -34),
+        "text-anchor": "middle"
+      });
+      label.textContent = s.name;
+      star.appendChild(label);
+
+      map.starsG.appendChild(star);
+      s.el = star;
+    });
+  };
+
+  StarMap.prototype.buildNeedle = function () {
+    this.needle.appendChild(el("line", { class: "tail", x1: 290, y1: 316, x2: 290, y2: 348 }));
+    this.needle.appendChild(el("line", { class: "arm", x1: 290, y1: 316, x2: 290, y2: 48 }));
+    this.needle.appendChild(el("circle", { class: "tip", cx: 290, cy: 48, r: 2.5 }));
+  };
+
+  StarMap.prototype.buildOpen = function () {
+    this.openG.appendChild(el("circle", { class: "arm-pulse", cx: 290, cy: 316, r: 44 }));
+    this.openG.appendChild(el("circle", { class: "core-disc", cx: 290, cy: 316, r: 34 }));
+    var text = el("text", { class: "core-text", x: 290, y: 316, dy: "0.36em" });
+    text.textContent = "OPEN";
+    this.openG.appendChild(text);
+  };
+
+  StarMap.prototype.angleOf = function (star) {
+    return Math.atan2(star.y - 316, star.x - 290) * (180 / Math.PI) + 90;
+  };
+
+  StarMap.normalize = function (a) {
+    var v = a;
+    while (v > 180) { v -= 360; }
+    while (v < -180) { v += 360; }
+    return v;
+  };
+
+  StarMap.prototype.pointAt = function (star) {
+    this.target = this.angleOf(star);
+  };
+
+  StarMap.prototype.release = function () {
+    this.target = this.locked ? this.angleOf(this.locked) : null;
+  };
+
+  StarMap.prototype.say = function (text) {
+    this.hud.innerHTML = text;
+  };
+
+  StarMap.prototype.bindEvents = function () {
+    var map = this;
+
+    this.stars.forEach(function (s) {
+      s.el.addEventListener("pointerenter", function () {
+        map.pointAt(s);
+        if (!map.locked) { map.say("<strong>" + s.name + "</strong> — " + s.desc); }
+      });
+      s.el.addEventListener("pointerleave", function () {
+        map.release();
+        if (!map.locked) { map.say(map.idleText); }
+      });
+      s.el.addEventListener("focus", function () { map.pointAt(s); });
+      s.el.addEventListener("blur", function () { map.release(); });
+      s.el.addEventListener("click", function () { map.select(s); });
+      s.el.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          map.select(s);
+        }
+      });
+    });
+
+    this.openG.addEventListener("click", function () { map.travel(); });
+    this.openG.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        map.travel();
+      }
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && map.locked) { map.clearLock(); }
+    });
+  };
+
+  StarMap.prototype.select = function (s) {
+    if (this.locked === s) { this.travel(); return; }
+    this.clearLock();
+    this.locked = s;
+    s.el.classList.add("is-locked");
+    this.openG.classList.add("is-armed");
+    this.openG.setAttribute("aria-disabled", "false");
+    this.openG.setAttribute("aria-label", "Open " + s.name);
+    this.pointAt(s);
+    this.say("<strong>" + s.name + "</strong>. The centre button knows the way.");
+  };
+
+  StarMap.prototype.clearLock = function () {
+    this.stars.forEach(function (o) { o.el.classList.remove("is-locked"); });
+    this.locked = null;
+    this.openG.classList.remove("is-armed");
+    this.openG.setAttribute("aria-disabled", "true");
+    this.openG.setAttribute("aria-label", "Open the selected chapter");
+    this.say(this.idleText);
+  };
+
+  StarMap.prototype.travel = function () {
+    if (!this.locked) { return; }
+    this.onTravel(this.locked.name, this.locked.route);
+  };
+
+  StarMap.prototype.tick = function () {
+    var map = this;
+    function frame() {
+      if (!reducedMotion) {
+        if (map.target !== null) {
+          var d = StarMap.normalize(map.target - map.angle);
+          map.angle += d * 0.12;
+          if (Math.abs(d) < 0.1) { map.angle = map.target; }
+        } else {
+          map.angle += 0.18; // lazy sweep
+        }
+      } else if (map.target !== null) {
+        map.angle = map.target;
+      }
+      map.needle.setAttribute("transform", "rotate(" + map.angle + " 290 316)");
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  };
+
+  /* =====================================================
+     2. ROUTER
+     ===================================================== */
+
+  var ROUTES = {
+    home: {
+      title: "The Universe of Tiddle — Divine Godson",
+      desc: "Curiosity, loud music, and ideas still cooking. A living record by Divine Godson (Tiddle)."
+    },
+    vibe: {
+      title: "Vibe — The Universe of Tiddle",
+      desc: "The songs on repeat, the food that fixes a mood, the colour that never learned to be quiet, and the game that keeps me honest."
+    },
+    projects: {
+      title: "Projects — The Universe of Tiddle",
+      desc: "Shipped, broken, fixed, shipped again. Live sites, game experiments and pitch-ready builds by Divine Godson."
+    },
+    skills: {
+      title: "Skills — The Universe of Tiddle",
+      desc: "The craft, honestly measured — a live record of what Divine Godson is learning, practicing and using."
+    },
+    about: {
+      title: "The Deep — The Universe of Tiddle",
+      desc: "The universe has basement levels. Origin, now, principles, goals — the full house, eight rooms down."
+    },
+    origin: {
+      title: "Origin — The Universe of Tiddle",
+      desc: "The long way to the internet — from one question to networking, programming, Web3 and AI."
+    },
+    now: {
+      title: "Now — The Universe of Tiddle",
+      desc: "The current chapter, unfiltered. Live sites, real users, real feedback."
+    },
+    "project-stories": {
+      title: "Stories — The Universe of Tiddle",
+      desc: "Behind every build — the rough ideas, wrong turns and small wins behind EchoPlex, Wordseek and MoonSloth."
+    },
+    principles: {
+      title: "Principles — The Universe of Tiddle",
+      desc: "The lines I don't cross — the things Divine Godson cares about and the boundaries he keeps."
+    },
+    catalogue: {
+      title: "Catalogue — The Universe of Tiddle",
+      desc: "Filed under a life in progress — turning points, eras, lessons and quiet shifts."
+    },
+    garden: {
+      title: "Garden — The Universe of Tiddle",
+      desc: "Nothing here is finished on purpose. Ideas, questions, research trails and code notes."
+    },
+    contact: {
+      title: "Contact — The Universe of Tiddle",
+      desc: "The door, unlocked. Reach Divine Godson for projects, ideas and good conversations."
+    },
+    goals: {
+      title: "Goals — The Universe of Tiddle",
+      desc: "Who and what it's all for — real skill, real freedom, and the people who mattered first."
+    }
+  };
+
+  function validRoute(route) {
+    return Object.prototype.hasOwnProperty.call(ROUTES, route) ? route : "home";
+  }
 
   function getRouteFromHash() {
-    const route = window.location.hash.replace("#", "").trim();
-    return validRoutes.includes(route) ? route : "home";
+    return validRoute((location.hash || "").replace("#", "").trim());
   }
 
-  function resetEnterAnimations(view) {
-    const animatedItems = view.querySelectorAll(".reveal-on-enter");
-
-    animatedItems.forEach((item) => {
-      item.style.animation = "none";
-      item.offsetHeight;
-      item.style.animation = "";
-    });
-  }
-
-  function closeMobileMenu() {
-    mobileMenu.hidden = true;
-    menuToggle.setAttribute("aria-expanded", "false");
-    menuToggle.setAttribute("aria-label", "Open navigation");
+  function navigateTo(route) {
+    route = validRoute(route);
+    if (location.hash === "#" + route) {
+      showRoute(route);
+    } else {
+      location.hash = route;
+    }
   }
 
   function showRoute(route) {
-    const nextRoute = validRoutes.includes(route) ? route : "home";
-    const nextView = document.querySelector(`[data-view="${nextRoute}"]`);
+    route = validRoute(route);
 
-    if (!nextView) return;
+    document.querySelectorAll(".view").forEach(function (view) {
+      var isTarget = view.id === "view-" + route;
+      view.classList.toggle("is-active", isTarget);
+      view.hidden = !isTarget;
+    });
 
-    const switchView = () => {
-      views.forEach((view) => {
-        const isTarget = view === nextView;
+    document.body.dataset.view = route;
 
-        view.hidden = !isTarget;
-        view.classList.toggle("is-active", isTarget);
-      });
+    document.title = ROUTES[route].title;
 
-     resetEnterAnimations(nextView);
-closeMobileMenu();
+    var meta = document.querySelector('meta[name="description"]');
+    if (meta) { meta.setAttribute("content", ROUTES[route].desc); }
 
-requestAnimationFrame(() => {
-  const activeWheel = nextView.querySelector("[data-wheel]");
-
-  if (!activeWheel) return;
-
-  const wheelInstance = navigationWheels.find(
-    (wheel) => wheel.element === activeWheel
-  );
-
-  wheelInstance?.render();
-});
-
-if (nextView.classList.contains("view--page")) {
-  window.scrollTo({
-    top: 0,
-    behavior: reducedMotion.matches ? "auto" : "smooth"
-  });
-} else {
-  window.scrollTo({ top: 0, behavior: "auto" });
-}
-      document.title =
-        nextRoute === "home"
-          ? "The Universe of Tiddle"
-          : `${nextRoute.replace(/-/g, " ")} — The Universe of Tiddle`;
-
-              // Mark the active route link for screen readers + QA CSS
-    document.querySelectorAll("[data-route]").forEach((link) => {
-      if (link.dataset.route === nextRoute) {
+    document.querySelectorAll("[data-route]").forEach(function (link) {
+      if (link.dataset.route === route) {
         link.setAttribute("aria-current", "page");
       } else {
         link.removeAttribute("aria-current");
       }
     });
-    };
 
-    if (
-      !reducedMotion.matches &&
-      typeof document.startViewTransition === "function"
-    ) {
-      document.startViewTransition(switchView);
-    } else {
-      switchView();
-    }
-  }
-
-  function navigateTo(route) {
-    const nextRoute = validRoutes.includes(route) ? route : "home";
-
-    if (window.location.hash === `#${nextRoute}`) {
-      showRoute(nextRoute);
-      return;
+    // move focus to the new page's heading for keyboard + screen reader users
+    var heading = document.querySelector("#view-" + route + " h1, #view-" + route + " h2");
+    if (heading) {
+      heading.setAttribute("tabindex", "-1");
+      heading.focus({ preventScroll: true });
     }
 
-    window.location.hash = nextRoute;
+    window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
   }
 
-    // Event delegation for [data-route] links — also handles dynamically added links
-  document.addEventListener("click", (event) => {
-    const link = event.target.closest("[data-route]");
-    if (!link) return;
-
-    const route = link.dataset.route;
-    if (!route) return;
-
-    event.preventDefault();
-    navigateTo(route);
-  });
-
-  window.addEventListener("hashchange", () => {
-    showRoute(getRouteFromHash());
-  });
-
-  menuToggle.addEventListener("click", () => {
-    const willOpen = mobileMenu.hidden;
-
-    mobileMenu.hidden = !willOpen;
-    menuToggle.setAttribute("aria-expanded", String(willOpen));
-    menuToggle.setAttribute(
-      "aria-label",
-      willOpen ? "Close navigation" : "Open navigation"
-    );
-  });
-
-  document.addEventListener("click", (event) => {
-    if (
-      !mobileMenu.hidden &&
-      !mobileMenu.contains(event.target) &&
-      !menuToggle.contains(event.target)
-    ) {
-      closeMobileMenu();
-    }
-  });
-
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") {
-      closeMobileMenu();
-    }
-  });
-
-  class NavigationWheel {
-  constructor(element) {
-    this.element = element;
-    this.rotor = element.querySelector(".wheel-rotor");
-    this.nodes = Array.from(element.querySelectorAll(".wheel-node"));
-    this.openButton = element.querySelector(".wheel-open");
-
-    this.rotation = 20;
-    this.dragging = false;
-    this.pointerId = null;
-    this.lastAngle = 0;
-    this.startX = 0;
-    this.startY = 0;
-    this.dragDistance = 0;
-    this.frame = null;
-    this.pendingWheelDelta = 0;
-
-        this.selectedNode = null;
-
-    this.velocity = 0;
-    this.lastMoveTime = 0;
-    this.momentumFrame = null;
-
-    this.idleTimer = null;
-    this.idleFrame = null;
-    this.isIdle = false;
-    this.tiltEnabled =
-      window.matchMedia("(pointer: fine)").matches && !reducedMotion.matches;
-
-    /*
-      -90 degrees means the top of the circle: 12 o'clock.
-      That is where your fixed arrow points.
-    */
-    this.selectorAngle = -90;
-
-    /*
-      How close a node must be to the arrow before it glows.
-      22 feels forgiving without selecting the wrong node.
-    */
-    this.selectionThreshold = 12;
-
-        this.bindEvents();
-    this.render();
-    this.resetIdleTimer();
-  }
-
-  getPointerAngle(clientX, clientY) {
-    const rect = this.element.getBoundingClientRect();
-    const centerX = rect.left + rect.width / 2;
-    const centerY = rect.top + rect.height / 2;
-
-    return Math.atan2(clientY - centerY, clientX - centerX) * (180 / Math.PI);
-  }
-
-  normalizeAngle(angle) {
-    let value = angle;
-
-    while (value > 180) value -= 360;
-    while (value < -180) value += 360;
-
-    return value;
-  }
-
-  getRadius() {
-    const computedStyle = window.getComputedStyle(this.element);
-    const radius = parseFloat(computedStyle.getPropertyValue("--node-radius"));
-
-    if (Number.isFinite(radius)) return radius;
-
-    return this.element.getBoundingClientRect().width * 0.38;
-  }
-
-  updateSelectedNode() {
-    let closestNode = null;
-    let closestDistance = Infinity;
-
-    this.nodes.forEach((node) => {
-      const baseAngle = Number(node.dataset.angle);
-      const actualAngle = baseAngle + this.rotation;
-
-      const distance = Math.abs(
-        this.normalizeAngle(actualAngle - this.selectorAngle)
-      );
-
-      if (distance < closestDistance) {
-        closestDistance = distance;
-        closestNode = node;
-      }
-    });
-
-    const hasSelection =
-      closestNode && closestDistance <= this.selectionThreshold;
-
-        this.nodes.forEach((node) => {
-      const isSelected = node === closestNode && hasSelection;
-      node.classList.toggle("is-selected", isSelected);
-      node.setAttribute("aria-current", isSelected ? "true" : "false");
-      node.removeAttribute("aria-disabled");
-      node.setAttribute("tabindex", "0");
-    });
-
-        const previousSelected = this.selectedNode;
-    this.selectedNode = hasSelection ? closestNode : null;
-
-    if (this.selectedNode && this.selectedNode !== previousSelected) {
-      this.triggerBurst();
-      this.triggerWake(this.selectedNode);
-    }
-
-    if (this.openButton) {
-      this.openButton.disabled = !this.selectedNode;
-      this.openButton.classList.toggle(
-        "is-visible",
-        Boolean(this.selectedNode)
-      );
-
-      if (this.selectedNode) {
-        const label = this.selectedNode.textContent.trim();
-
-        this.openButton.setAttribute("aria-label", `Open ${label}`);
-      } else {
-        this.openButton.setAttribute("aria-label", "Open selected menu");
-      }
-    }
-
-        this.element.classList.toggle("has-selection", Boolean(this.selectedNode));
-
-            const hud = this.element.closest(".view")?.querySelector(".wheel-hud-label");
-    if (hud) {
-      if (this.selectedNode) {
-        hud.textContent = `${this.selectedNode.querySelector(".node-number")?.textContent || ""} · ${this.selectedNode.querySelector(".node-label")?.textContent || "Open"}`;
-      } else {
-        hud.textContent = "Drag the orbit";
-      }
-    }
-  }
-
-
-  triggerBurst() {
-    const burst = this.element.querySelector(".wheel-burst");
-    if (!burst) return;
-    burst.classList.remove("is-bursting");
-    void burst.offsetWidth;
-    burst.classList.add("is-bursting");
-  }
-
-  triggerWake(node) {
-    node.classList.remove("is-waking");
-    void node.offsetWidth;
-    node.classList.add("is-waking");
-    node.addEventListener(
-      "animationend",
-      () => node.classList.remove("is-waking"),
-      { once: true }
-    );
-  }
-
-    render(idleOffset = 0) {
-    const radius = this.getRadius();
-    const displayRotation = this.rotation + idleOffset;
-
-    this.rotor.style.transform = `rotate(${displayRotation}deg)`;
-
-    this.nodes.forEach((node) => {
-      const baseAngle = Number(node.dataset.angle);
-      const radians = baseAngle * (Math.PI / 180);
-      const x = Math.cos(radians) * radius;
-      const y = Math.sin(radians) * radius;
-
-      node.style.transform =
-        `translate(-50%, -50%) translate(${x}px, ${y}px) rotate(${-displayRotation}deg)`;
-    });
-
-    this.updateSelectedNode();
-  }
-
-  getNearestNodeAngle() {
-    let best = null;
-    let bestDist = Infinity;
-
-    this.nodes.forEach((node) => {
-      const baseAngle = Number(node.dataset.angle);
-      const targetRotation = this.selectorAngle - baseAngle;
-      const dist = Math.abs(this.normalizeAngle(targetRotation - this.rotation));
-
-      if (dist < bestDist) {
-        bestDist = dist;
-        best = this.normalizeAngle(targetRotation);
-      }
-    });
-
-    return best;
-  }
-
-  startMomentum() {
-    const friction = 0.94;
-    const minVelocity = 0.02;
-    const snapStrength = 0.18;
-
-    const step = () => {
-      this.rotation += this.velocity * 16;
-      this.velocity *= friction;
-
-      if (Math.abs(this.velocity) < minVelocity) {
-        const nearest = this.getNearestNodeAngle();
-        if (nearest !== null) {
-          const diff = this.normalizeAngle(nearest - this.rotation);
-          if (Math.abs(diff) < 0.3) {
-            this.rotation = nearest;
-            this.render();
-            this.momentumFrame = null;
-            return;
-          }
-          this.rotation += diff * snapStrength;
-        } else {
-          this.render();
-          this.momentumFrame = null;
-          return;
-        }
-      }
-
-      this.render();
-      this.momentumFrame = requestAnimationFrame(step);
-    };
-
-    this.momentumFrame = requestAnimationFrame(step);
-  }
-
-  queueRender() {
-    if (this.frame) return;
-
-    this.frame = requestAnimationFrame(() => {
-      this.render();
-      this.frame = null;
-    });
-  }
-
-  startDrag(event) {
-    if (
-      event.target.closest(".wheel-open") ||
-      event.target.closest(".wheel-node")
-    ) {
-      return;
-    }
-         if (this.momentumFrame) {
-      cancelAnimationFrame(this.momentumFrame);
-      this.momentumFrame = null;
-    }
-    this.velocity = 0;
-    this.lastMoveTime = 0;
-
-    this.resetIdleTimer();
-    this.resetTilt();
-
-    this.dragging = true;
-    this.pointerId = event.pointerId;
-    this.lastAngle = this.getPointerAngle(event.clientX, event.clientY);
-    this.startX = event.clientX;
-    this.startY = event.clientY;
-    this.dragDistance = 0;
-
-    this.element.classList.add("is-dragging");
-
-    if (this.element.setPointerCapture) {
-      this.element.setPointerCapture(event.pointerId);
-    }
-  }
-
-  moveDrag(event) {
-    if (!this.dragging || event.pointerId !== this.pointerId) return;
-
-    const nextAngle = this.getPointerAngle(event.clientX, event.clientY);
-    const delta = this.normalizeAngle(nextAngle - this.lastAngle);
-
-    const now = performance.now();
-  const dt = now - (this.lastMoveTime || now);
-  if (dt > 0) this.velocity = delta / dt;
-  this.lastMoveTime = now;
-
-    this.rotation += delta;
-    this.lastAngle = nextAngle;
-
-    const dx = event.clientX - this.startX;
-    const dy = event.clientY - this.startY;
-    this.dragDistance = Math.sqrt(dx * dx + dy * dy);
-
-    this.queueRender();
-  }
-
-  endDrag(event) {
-    if (event.pointerId !== this.pointerId) return;
-
-    this.dragging = false;
-    this.pointerId = null;
-    this.element.classList.remove("is-dragging");
-
-    if (
-      this.element.hasPointerCapture &&
-      this.element.hasPointerCapture(event.pointerId)
-    ) {
-      this.element.releasePointerCapture(event.pointerId);
-    }
-        this.startMomentum();
-  }
-
-    handleTilt(event) {
-    if (this.dragging) return;
-
-    const rect = this.element.getBoundingClientRect();
-    const relX = (event.clientX - rect.left) / rect.width - 0.5;
-    const relY = (event.clientY - rect.top) / rect.height - 0.5;
-    const maxTilt = 25;
-
-    const rotateY = relX * maxTilt * 2;
-    const rotateX = -relY * maxTilt * 2;
-
-    this.element.style.transform =
-      `perspective(700px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-  }
-
-  resetTilt() {
-    this.element.style.transform = "";
-  }
-
-  resetIdleTimer() {
-    clearTimeout(this.idleTimer);
-
-    if (this.isIdle) {
-      this.stopIdleBreathing();
-    }
-
-    this.idleTimer = setTimeout(() => this.startIdleBreathing(), 4000);
-  }
-
-  startIdleBreathing() {
-    if (this.dragging || reducedMotion.matches) return;
-
-    this.isIdle = true;
-    const start = performance.now();
-
-    const loop = (now) => {
-      if (!this.isIdle) return;
-
-      const elapsed = now - start;
-      const offset = Math.sin(elapsed / 1400) * 2.5;
-
-      this.render(offset);
-      this.idleFrame = requestAnimationFrame(loop);
-    };
-
-    this.idleFrame = requestAnimationFrame(loop);
-  }
-
-  stopIdleBreathing() {
-    this.isIdle = false;
-
-    if (this.idleFrame) {
-      cancelAnimationFrame(this.idleFrame);
-      this.idleFrame = null;
-    }
-
-    this.render();
-  }
-
-    rotateFromScroll(event) {
-    event.preventDefault();
-
-    this.resetIdleTimer();
-
-    this.pendingWheelDelta += event.deltaY * 0.15;
-
-    if (this.frame) return;
-
-    this.frame = requestAnimationFrame(() => {
-      this.rotation += this.pendingWheelDelta;
-      this.pendingWheelDelta = 0;
-      this.render();
-      this.frame = null;
-    });
-  }
-
-  openSelectedNode() {
-    if (!this.selectedNode) return;
-
-    const route = this.selectedNode.dataset.route;
-
-    if (!route || !validRoutes.includes(route)) return;
-
-    navigateTo(route);
-  }
-
-  bindEvents() {
-    this.element.addEventListener("pointerdown", (event) =>
-      this.startDrag(event)
-    );
-
-    this.element.addEventListener("pointermove", (event) =>
-      this.moveDrag(event)
-    );
-
-    this.element.addEventListener("pointerup", (event) =>
-      this.endDrag(event)
-    );
-
-    this.element.addEventListener("pointercancel", (event) =>
-      this.endDrag(event)
-    );
-
-    this.element.addEventListener(
-      "wheel",
-      (event) => this.rotateFromScroll(event),
-      { passive: false }
-    );
-
-        this.nodes.forEach((node) => {
-      node.addEventListener("click", (event) => {
-        event.preventDefault();
-        event.stopPropagation();
-
-        const route = node.dataset.route;
-        if (!route) return;
-
-        if (node.classList.contains("is-selected")) {
-          navigateTo(route);
-          return;
-        }
-
-        const baseAngle = Number(node.dataset.angle);
-        const targetRotation = this.selectorAngle - baseAngle;
-        const delta = this.normalizeAngle(targetRotation - this.rotation);
-
-        this.rotation += delta;
-        this.velocity = 0;
-        this.render();
-        this.triggerBurst();
-        this.triggerWake(node);
-        this.resetIdleTimer();
-      });
-
-      node.addEventListener("keydown", (event) => {
-        if (event.key === "Enter" || event.key === " ") {
-          event.preventDefault();
-          node.click();
-        }
-      });
-    });
-
-        if (this.openButton) {
-      this.openButton.addEventListener("click", () => {
-        this.openSelectedNode();
-      });
-    }
-
-    if (this.tiltEnabled) {
-      this.element.addEventListener("mousemove", (event) =>
-        this.handleTilt(event)
-      );
-      this.element.addEventListener("mouseleave", () => this.resetTilt());
-    }
-
-        this.element.addEventListener("keydown", (event) => {
-      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
-      event.preventDefault();
-      const step = event.key === "ArrowRight" ? 15 : -15;
-      this.rotation += step;
-      this.velocity = 0;
-      this.render();
-      this.resetIdleTimer();
-    });
-
-    window.addEventListener("resize", () => this.queueRender());
-  }
-}
-  const navigationWheels = Array.from(
-  document.querySelectorAll("[data-wheel]")
-).map((wheel) => new NavigationWheel(wheel));
-
-  // Auto-inject prev/next chapter nav on About sub-pages
-  (function injectChapterNav() {
-    const chapters = [
-      "origin",
-      "now",
-      "project-stories",
-      "principles",
-      "catalogue",
-      "garden",
-      "contact",
-      "goals"
-    ];
-    const labelFor = (route) =>
-      route
-        .replace(/-/g, " ")
-        .replace(/\b\w/g, (c) => c.toUpperCase());
-
-    chapters.forEach((route, idx) => {
-      const view = document.querySelector(`[data-view="${route}"]`);
-      if (!view) return;
-
-      const shell = view.querySelector(".page-shell");
-      if (!shell || shell.querySelector(".chapter-nav")) return;
-
-      const prev = idx > 0 ? chapters[idx - 1] : null;
-      const next = idx < chapters.length - 1 ? chapters[idx + 1] : null;
-
-      const nav = document.createElement("nav");
-      nav.className = "chapter-nav";
-      nav.setAttribute("aria-label", "About chapter navigation");
-
-      nav.innerHTML = `
-        ${
-          prev
-            ? `<a href="#${prev}" data-route="${prev}" class="chapter-nav-link">
-                 <span class="chapter-nav-kicker">← Previous chapter</span>
-                 <span class="chapter-nav-label">${labelFor(prev)}</span>
-               </a>`
-            : `<span class="chapter-nav-spacer"></span>`
-        }
-        ${
-          next
-            ? `<a href="#${next}" data-route="${next}" class="chapter-nav-link chapter-nav-link--next">
-                 <span class="chapter-nav-kicker">Next chapter →</span>
-                 <span class="chapter-nav-label">${labelFor(next)}</span>
-               </a>`
-            : `<span class="chapter-nav-spacer"></span>`
-        }
-      `;
-
-      const backLink = shell.querySelector(".back-link");
-      if (backLink) backLink.after(nav);
-      else shell.prepend(nav);
-    });
-  })();
-
-  if (!window.location.hash || !validRoutes.includes(getRouteFromHash())) {
-    window.location.hash = "home";
-  } else {
-    showRoute(getRouteFromHash());
-  }
-
-    /* =====================================================
-     PROJECT STORY ROUTING
-     Opens Project Stories and highlights the right story.
+  /* =====================================================
+     3. CHAPTER NAV (prev / next, auto-injected)
      ===================================================== */
 
-  const storyLinks = document.querySelectorAll("[data-story]");
-  const storyCards = document.querySelectorAll("[data-story-card]");
+  var SURFACE_ORDER = ["vibe", "projects", "skills", "about"];
+  var DEEP_ORDER = ["origin", "now", "project-stories", "principles", "catalogue", "garden", "goals", "contact"];
+  var NICE_NAMES = {
+    vibe: "Vibe", projects: "Projects", skills: "Skills", about: "The Deep",
+    origin: "Origin", now: "Now", "project-stories": "Stories",
+    principles: "Principles", catalogue: "Catalogue", garden: "Garden",
+    goals: "Goals", contact: "Contact"
+  };
 
-  storyLinks.forEach((link) => {
-    link.addEventListener("click", () => {
-      const storyName = link.dataset.story;
+  function injectChapterNav() {
+    var orders = [SURFACE_ORDER, DEEP_ORDER];
 
-      sessionStorage.setItem("tiddleSelectedStory", storyName);
-    });
-  });
+    orders.forEach(function (order) {
+      order.forEach(function (route, idx) {
+        var view = document.getElementById("view-" + route);
+        if (!view) { return; }
+        var shell = view.querySelector(".page-shell");
+        if (!shell || shell.querySelector(".chapter-nav")) { return; }
 
-  function highlightSelectedStory() {
-    const selectedStory = sessionStorage.getItem("tiddleSelectedStory");
+        var prev = idx > 0 ? order[idx - 1] : null;
+        var next = idx < order.length - 1 ? order[idx + 1] : null;
 
-    if (!selectedStory) return;
+        var nav = document.createElement("nav");
+        nav.className = "chapter-nav";
+        nav.setAttribute("aria-label", "Chapter navigation");
 
-    const targetCard = document.querySelector(
-      `[data-story-card="${selectedStory}"]`
-    );
+        var html = "";
 
-    if (!targetCard) return;
+        if (prev) {
+          html += '<a href="#' + prev + '" data-route="' + prev + '" class="chapter-nav-link">' +
+            '<span class="chapter-nav-kicker">← previous</span>' +
+            '<span class="chapter-nav-label">' + NICE_NAMES[prev] + "</span></a>";
+        } else {
+          html += '<span class="chapter-nav-spacer"></span>';
+        }
 
-    storyCards.forEach((card) => {
-      card.classList.remove("is-highlighted");
-    });
+        if (next) {
+          html += '<a href="#' + next + '" data-route="' + next + '" class="chapter-nav-link chapter-nav-link--next">' +
+            '<span class="chapter-nav-kicker">next →</span>' +
+            '<span class="chapter-nav-label">' + NICE_NAMES[next] + "</span></a>";
+        } else {
+          html += '<span class="chapter-nav-spacer"></span>';
+        }
 
-    window.setTimeout(() => {
-      targetCard.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
+        nav.innerHTML = html;
+        shell.appendChild(nav);
       });
-
-      targetCard.classList.add("is-highlighted");
-
-      window.setTimeout(() => {
-        targetCard.classList.remove("is-highlighted");
-      }, 3000);
-
-      sessionStorage.removeItem("tiddleSelectedStory");
-    }, 500);
+    });
   }
 
-  window.addEventListener("hashchange", () => {
-    if (window.location.hash === "#project-stories") {
-      highlightSelectedStory();
-    }
-  });
+  /* =====================================================
+     4. UTILITIES
+     ===================================================== */
 
-  if (window.location.hash === "#project-stories") {
-    highlightSelectedStory();
+  var toastTimer = null;
+
+  function showToast(text) {
+    var toast = document.getElementById("toast");
+    toast.textContent = text;
+    toast.classList.add("is-visible");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      toast.classList.remove("is-visible");
+    }, 2400);
   }
 
-    // Close mobile menu when any link inside it is tapped (routes + socials)
-  mobileMenu.addEventListener("click", (event) => {
-    const link = event.target.closest("a");
-    if (!link) return;
-    closeMobileMenu();
-  });
+  function highlightStory() {
+    var selected = sessionStorage.getItem("tiddleSelectedStory");
+    if (!selected) { return; }
 
-    // Background video: respect reduced-motion + save battery when hidden
-  (function handleBackgroundVideo() {
-    const video = document.querySelector(".background-video");
-    if (!video) return;
+    var card = document.querySelector('[data-story-card="' + selected + '"]');
+    sessionStorage.removeItem("tiddleSelectedStory");
+    if (!card) { return; }
 
-    const applyMotionPref = () => {
-      if (reducedMotion.matches) {
-        video.pause();
-        video.removeAttribute("autoplay");
-        document.body.classList.add("video-paused");
-      } else {
-        document.body.classList.remove("video-paused");
-        video.play().catch(() => {});
-      }
-    };
+    setTimeout(function () {
+      card.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+      card.classList.add("is-highlighted");
+      setTimeout(function () { card.classList.remove("is-highlighted"); }, 3200);
+    }, 450);
+  }
 
-    applyMotionPref();
-    reducedMotion.addEventListener?.("change", applyMotionPref);
+  /* =====================================================
+     BOOT
+     ===================================================== */
 
-    document.addEventListener("visibilitychange", () => {
-      if (document.hidden) {
-        video.pause();
-      } else if (!reducedMotion.matches) {
-        video.play().catch(() => {});
+  document.addEventListener("DOMContentLoaded", function () {
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    /* star maps */
+    new StarMap({
+      id: "home",
+      idleText: "Pick a star — any star.",
+      stars: [
+        { name: "Skills", desc: "the craft, honestly measured", x: 290, y: 96, route: "skills", below: true },
+        { name: "Vibe", desc: "what the days sound and taste like", x: 96, y: 316, route: "vibe", below: false },
+        { name: "Projects", desc: "the things I built — and broke, and fixed", x: 484, y: 316, route: "projects", below: false },
+        { name: "About", desc: "the deep end — eight rooms down", x: 290, y: 536, route: "about", below: false }
+      ],
+      onTravel: function (name, route) {
+        showToast("Off to " + name + "…");
+        setTimeout(function () { navigateTo(route); }, 320);
       }
     });
-  })();
-});
+
+    new StarMap({
+      id: "about",
+      idleText: "Down here, the doors are quieter.",
+      stars: [
+        { name: "Origin", desc: "the long way to the internet", x: 160, y: 212, route: "origin", below: false },
+        { name: "Stories", desc: "behind every build", x: 290, y: 92, route: "project-stories", below: true },
+        { name: "Now", desc: "the current chapter, unfiltered", x: 420, y: 212, route: "now", below: false },
+        { name: "Principles", desc: "the lines I don't cross", x: 168, y: 404, route: "principles", below: true },
+        { name: "Catalogue", desc: "every lesson, catalogued", x: 412, y: 404, route: "catalogue", below: true },
+        { name: "Goals", desc: "who and what it's all for", x: 130, y: 512, route: "goals", below: true },
+        { name: "Contact", desc: "the door, unlocked", x: 290, y: 560, route: "contact", below: true },
+        { name: "Garden", desc: "seeds I haven't planted yet", x: 450, y: 512, route: "garden", below: true }
+      ],
+      onTravel: function (name, route) {
+        showToast("Off to " + name + "…");
+        setTimeout(function () { navigateTo(route); }, 320);
+      }
+    });
+
+    injectChapterNav();
+
+    /* route links (delegated — also catches the injected chapter nav) */
+    document.addEventListener("click", function (event) {
+      var link = event.target.closest("[data-route]");
+      if (!link) { return; }
+      event.preventDefault();
+      navigateTo(link.dataset.route);
+    });
+
+    /* story links remember their target, then route */
+    document.addEventListener("click", function (event) {
+      var link = event.target.closest("[data-story]");
+      if (!link) { return; }
+      sessionStorage.setItem("tiddleSelectedStory", link.dataset.story);
+    });
+
+    window.addEventListener("hashchange", function () {
+      var route = getRouteFromHash();
+      showRoute(route);
+      if (route === "project-stories") { highlightStory(); }
+    });
+
+    var initial = getRouteFromHash();
+    if (!location.hash) {
+      history.replaceState(null, "", "#home");
+    }
+    showRoute(initial);
+    if (initial === "project-stories") { highlightStory(); }
+  });
+})();
