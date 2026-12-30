@@ -39,11 +39,13 @@
     this.onTravel = config.onTravel;
     this.stars = config.stars;
     this.idleText = config.idleText;
+    this.view = this.starsG.closest(".view");
     this.locked = null;
     this.angle = -90;
     this.target = null; // null = lazy sweep
 
     this.buildDust(config.id);
+    this.buildGauges();
     this.buildTracks();
     this.buildStars();
     this.buildNeedle();
@@ -51,6 +53,23 @@
     this.bindEvents();
     this.tick();
   }
+
+  StarMap.prototype.buildGauges = function () {
+    var gauge = el("g", { class: "chart-ticks", "aria-hidden": "true" });
+    for (var i = 0; i < 60; i++) {
+      var major = i % 5 === 0;
+      var a = (i * 6 - 90) * Math.PI / 180;
+      var inner = major ? 219 : 222;
+      gauge.appendChild(el("line", {
+        class: major ? "tick tick--major" : "tick",
+        x1: 290 + Math.cos(a) * inner,
+        y1: 316 + Math.sin(a) * inner,
+        x2: 290 + Math.cos(a) * 232,
+        y2: 316 + Math.sin(a) * 232
+      }));
+    }
+    this.starsG.parentNode.insertBefore(gauge, this.starsG);
+  };
 
   StarMap.prototype.buildDust = function (id) {
     var g = document.getElementById("dust-" + id);
@@ -192,6 +211,7 @@
     s.el.classList.add("is-locked");
     this.openG.classList.add("is-armed");
     this.openG.setAttribute("aria-disabled", "false");
+    this.openG.setAttribute("tabindex", "0");
     this.openG.setAttribute("aria-label", "Open " + s.name);
     this.pointAt(s);
     this.say("<strong>" + s.name + "</strong>. The centre button knows the way.");
@@ -202,6 +222,7 @@
     this.locked = null;
     this.openG.classList.remove("is-armed");
     this.openG.setAttribute("aria-disabled", "true");
+    this.openG.setAttribute("tabindex", "-1");
     this.openG.setAttribute("aria-label", "Open the selected chapter");
     this.say(this.idleText);
   };
@@ -213,19 +234,26 @@
 
   StarMap.prototype.tick = function () {
     var map = this;
+    var last = null;
     function frame() {
-      if (!reducedMotion) {
-        if (map.target !== null) {
-          var d = StarMap.normalize(map.target - map.angle);
-          map.angle += d * 0.12;
-          if (Math.abs(d) < 0.1) { map.angle = map.target; }
-        } else {
-          map.angle += 0.18; // lazy sweep
+      if (!document.hidden && (!map.view || !map.view.hidden)) {
+        if (!reducedMotion) {
+          if (map.target !== null) {
+            var d = StarMap.normalize(map.target - map.angle);
+            map.angle += d * 0.12;
+            if (Math.abs(d) < 0.1) { map.angle = map.target; }
+          } else {
+            map.angle += 0.14; // lazy sweep
+          }
+        } else if (map.target !== null) {
+          map.angle = map.target;
         }
-      } else if (map.target !== null) {
-        map.angle = map.target;
+        var rounded = Math.round(map.angle * 100) / 100;
+        if (rounded !== last) {
+          map.needle.setAttribute("transform", "rotate(" + rounded + " 290 316)");
+          last = rounded;
+        }
       }
-      map.needle.setAttribute("transform", "rotate(" + map.angle + " 290 316)");
       requestAnimationFrame(frame);
     }
     requestAnimationFrame(frame);
@@ -325,6 +353,17 @@
 
     document.querySelectorAll("[data-route]").forEach(function (link) {
       if (link.dataset.route === route) {
+        link.setAttribute("aria-current", "page");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
+
+    // keep "the deep" highlighted while browsing any of its rooms
+    document.querySelectorAll(".header-nav a").forEach(function (link) {
+      var target = link.dataset.route;
+      var isCurrent = target === route || (target === "about" && DEEP_ORDER.indexOf(route) !== -1);
+      if (isCurrent) {
         link.setAttribute("aria-current", "page");
       } else {
         link.removeAttribute("aria-current");

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#05060A" />
+  <meta name="theme-color" content="#07060A" />
   <meta name="color-scheme" content="dark" />
   <meta
     name="description"
@@ -29,13 +29,13 @@
   <link
     rel="icon"
     type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305060A'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23FFB000' stroke-width='2.5' stroke-dasharray='4 5'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23FFD166'/%3E%3C/svg%3E"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307060A'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23FFB44A' stroke-width='2.5' stroke-dasharray='4 5'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23FFDDA0'/%3E%3C/svg%3E"
   />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap"
     rel="stylesheet"
   />
 
@@ -109,15 +109,16 @@
             <span class="corner corner--tr" aria-hidden="true"></span>
             <span class="corner corner--bl" aria-hidden="true"></span>
             <span class="corner corner--br" aria-hidden="true"></span>
-            <span class="survey-meta survey-meta--tl">map 01 — the surface</span>
-            <span class="survey-meta survey-meta--tr">four places worth visiting</span>
-            <span class="survey-meta survey-meta--bl">signal: strong</span>
+            <div class="survey-meta-row survey-meta-row--top">
+              <span class="survey-meta">map 01 — the surface</span>
+              <span class="survey-meta">four places worth visiting</span>
+            </div>
 
             <svg class="star-map" viewBox="0 0 560 640" role="group" aria-label="Star map of the Tiddle universe — pick a star, then press open">
               <defs>
                 <radialGradient id="hazeGradHome" cx="50%" cy="42%" r="65%">
-                  <stop offset="0%" stop-color="rgba(255,209,102,0.06)" />
-                  <stop offset="45%" stop-color="rgba(160,140,255,0.045)" />
+                  <stop offset="0%" stop-color="rgba(255,180,74,0.08)" />
+                  <stop offset="48%" stop-color="rgba(185,100,47,0.05)" />
                   <stop offset="100%" stop-color="transparent" />
                 </radialGradient>
               </defs>
@@ -131,8 +132,13 @@
               <g id="dust-home" aria-hidden="true"></g>
               <g id="stars-home"></g>
               <g id="needle-home" class="needle" aria-hidden="true"></g>
-              <g id="open-home" class="open-core" tabindex="0" role="button" aria-label="Open the selected chapter" aria-disabled="true"></g>
+              <g id="open-home" class="open-core" tabindex="-1" role="button" aria-label="Open the selected chapter" aria-disabled="true"></g>
             </svg>
+
+            <div class="survey-meta-row survey-meta-row--bottom">
+              <span class="survey-meta">signal: strong</span>
+              <span class="survey-signal" aria-hidden="true"><i></i><i></i><i></i></span>
+            </div>
           </div>
 
           <div class="survey-hud">
@@ -172,15 +178,16 @@
             <span class="corner corner--tr" aria-hidden="true"></span>
             <span class="corner corner--bl" aria-hidden="true"></span>
             <span class="corner corner--br" aria-hidden="true"></span>
-            <span class="survey-meta survey-meta--tl">map 02 — the deep</span>
-            <span class="survey-meta survey-meta--tr">eight rooms down</span>
-            <span class="survey-meta survey-meta--bl">signal: still strong</span>
+            <div class="survey-meta-row survey-meta-row--top">
+              <span class="survey-meta">map 02 — the deep</span>
+              <span class="survey-meta">eight rooms down</span>
+            </div>
 
             <svg class="star-map" viewBox="0 0 560 640" role="group" aria-label="Star map of the deep chapters — pick a star, then press open">
               <defs>
                 <radialGradient id="hazeGradAbout" cx="50%" cy="42%" r="65%">
-                  <stop offset="0%" stop-color="rgba(255,209,102,0.06)" />
-                  <stop offset="45%" stop-color="rgba(160,140,255,0.045)" />
+                  <stop offset="0%" stop-color="rgba(255,180,74,0.08)" />
+                  <stop offset="48%" stop-color="rgba(185,100,47,0.05)" />
                   <stop offset="100%" stop-color="transparent" />
                 </radialGradient>
               </defs>
@@ -194,8 +201,13 @@
               <g id="dust-about" aria-hidden="true"></g>
               <g id="stars-about"></g>
               <g id="needle-about" class="needle" aria-hidden="true"></g>
-              <g id="open-about" class="open-core" tabindex="0" role="button" aria-label="Open the selected chapter" aria-disabled="true"></g>
+              <g id="open-about" class="open-core" tabindex="-1" role="button" aria-label="Open the selected chapter" aria-disabled="true"></g>
             </svg>
+
+            <div class="survey-meta-row survey-meta-row--bottom">
+              <span class="survey-meta">signal: still strong</span>
+              <span class="survey-signal" aria-hidden="true"><i></i><i></i><i></i></span>
+            </div>
           </div>
 
           <div class="survey-hud">
@@ -247,6 +259,11 @@
             </div>
 
             <aside class="paper-card album-card">
+              <div class="album-art" aria-hidden="true">
+                <span class="album-art-mark">✦</span>
+                <span class="album-art-title">This <em>Is</em><br />Acting</span>
+                <span class="album-art-artist">Sia</span>
+              </div>
               <p class="paper-tag">all-time favourite album</p>
               <h4 class="paper-title">This Is Acting</h4>
               <p class="paper-sub">Sia</p>
@@ -356,11 +373,14 @@
                 the whole feel of it. It is not trying to be quiet.
               </p>
             </div>
-            <div class="yellow-orb" aria-hidden="true">
-              <span class="yellow-orb-core">Y</span>
-              <span class="yellow-orb-dot yellow-orb-dot--one"></span>
-              <span class="yellow-orb-dot yellow-orb-dot--two"></span>
-              <span class="yellow-orb-dot yellow-orb-dot--three"></span>
+            <div class="colour-plate" aria-hidden="true">
+              <div class="colour-plate-main">
+                <span class="colour-plate-letter">Y</span>
+                <span class="colour-plate-word">yellow — energy, sunlight, confidence</span>
+              </div>
+              <div class="colour-plate-strip">
+                <span></span><span></span><span></span><span></span>
+              </div>
             </div>
           </div>
         </section>
@@ -388,6 +408,17 @@
             </div>
 
             <aside class="glass-card court-card">
+              <svg class="court-lines" viewBox="0 0 320 180" aria-hidden="true">
+                <rect x="1" y="1" width="318" height="178" />
+                <line x1="160" y1="1" x2="160" y2="179" />
+                <circle cx="160" cy="90" r="28" />
+                <rect x="1" y="62" width="48" height="56" />
+                <rect x="271" y="62" width="48" height="56" />
+                <path d="M 58 34 A 64 64 0 0 1 58 146" />
+                <path d="M 262 34 A 64 64 0 0 0 262 146" />
+                <circle cx="16" cy="90" r="5" />
+                <circle cx="304" cy="90" r="5" />
+              </svg>
               <p class="glass-tag">favourite sport</p>
               <strong class="court-name">Basketball</strong>
               <p class="court-note">Pressure. Rhythm. Moments.</p>
@@ -421,119 +452,221 @@
 
         <!-- ECHOPLEX — featured -->
         <article class="paper-card project-card project-card--featured">
-          <div class="project-card-top">
-            <p class="paper-tag">01 · core project</p>
-            <a class="project-live-link" href="https://echoplex-sand.vercel.app" target="_blank" rel="noopener noreferrer">Visit the live site <span aria-hidden="true">↗</span></a>
-          </div>
-          <div class="project-card-main">
-            <h3 class="project-name">EchoPlex</h3>
-            <p class="project-type">A personal interactive web experience</p>
-            <p>
-              EchoPlex is one of the projects I keep returning to as I learn
-              more. It started as a place to experiment with cleaner layouts,
-              visual atmosphere, interactions, and what a personal web experience
-              can feel like.
-            </p>
-          </div>
-          <div class="project-card-bottom">
-            <div class="chips chips--tools">
-              <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Supabase</span><span>Vercel</span>
+          <div class="preview preview--echoplex" aria-hidden="true">
+            <div class="preview-bar">
+              <span class="preview-dots"><i></i><i></i><i></i></span>
+              <span class="preview-url">echoplex-sand.vercel.app</span>
             </div>
-            <a class="project-story-link" href="#project-stories" data-route="project-stories" data-story="echoplex">the story behind it <span aria-hidden="true">→</span></a>
+            <div class="preview-scene">
+              <div class="scene scene--echoplex">
+                <span class="scene-ring"></span>
+                <span class="scene-word">Echo<em>Plex</em></span>
+                <span class="scene-caption">a personal interactive web experience</span>
+              </div>
+            </div>
+          </div>
+          <div class="project-card-body">
+            <div class="project-card-top">
+              <p class="paper-tag">01 · core project</p>
+              <a class="project-live-link" href="https://echoplex-sand.vercel.app" target="_blank" rel="noopener noreferrer">Visit the live site <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="project-card-main">
+              <h3 class="project-name">EchoPlex</h3>
+              <p class="project-type">A personal interactive web experience</p>
+              <p>
+                EchoPlex is one of the projects I keep returning to as I learn
+                more. It started as a place to experiment with cleaner layouts,
+                visual atmosphere, interactions, and what a personal web experience
+                can feel like.
+              </p>
+            </div>
+            <div class="project-card-bottom">
+              <div class="chips chips--tools">
+                <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Supabase</span><span>Vercel</span>
+              </div>
+              <div class="project-actions">
+                <span class="badge badge--live">live</span>
+                <a class="project-story-link" href="#project-stories" data-route="project-stories" data-story="echoplex">the story behind it <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
           </div>
         </article>
 
         <div class="grid grid--2">
           <!-- WORDSEEK -->
           <article class="glass-card project-card">
-            <div class="project-card-top">
-              <p class="glass-tag">02 · game experiment</p>
-              <a class="project-live-link" href="https://wordseek-five.vercel.app" target="_blank" rel="noopener noreferrer">Play it <span aria-hidden="true">↗</span></a>
-            </div>
-            <div class="project-card-main">
-              <h3 class="project-name project-name--md">Wordseek</h3>
-              <p class="project-type">A browser word game</p>
-              <p>
-                A word-guessing game built around adjustable word lengths, game
-                modes, themes, an on-screen keyboard, and the small details that
-                make a game feel satisfying to use.
-              </p>
-            </div>
-            <div class="project-card-bottom">
-              <div class="chips chips--tools">
-                <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Vercel</span>
+            <div class="preview preview--wordseek" aria-hidden="true">
+              <div class="preview-bar">
+                <span class="preview-dots"><i></i><i></i><i></i></span>
+                <span class="preview-url">wordseek-five.vercel.app</span>
               </div>
-              <a class="project-story-link" href="#project-stories" data-route="project-stories" data-story="wordseek">the story behind it <span aria-hidden="true">→</span></a>
+              <div class="preview-scene">
+                <div class="scene scene--wordseek">
+                  <div class="tiles">
+                    <span class="tile tile--hit">T</span><span class="tile tile--near">I</span><span class="tile">D</span><span class="tile tile--hit">D</span><span class="tile tile--near">L</span><span class="tile tile--hit">E</span>
+                    <span class="tile tile--blank"></span><span class="tile tile--blank"></span><span class="tile tile--blank"></span><span class="tile tile--blank"></span><span class="tile tile--blank"></span><span class="tile tile--blank"></span>
+                  </div>
+                  <div class="keys"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+                </div>
+              </div>
+            </div>
+            <div class="project-card-body">
+              <div class="project-card-top">
+                <p class="glass-tag">02 · game experiment</p>
+                <a class="project-live-link" href="https://wordseek-five.vercel.app" target="_blank" rel="noopener noreferrer">Play it <span aria-hidden="true">↗</span></a>
+              </div>
+              <div class="project-card-main">
+                <h3 class="project-name project-name--md">Wordseek</h3>
+                <p class="project-type">A browser word game</p>
+                <p>
+                  A word-guessing game built around adjustable word lengths, game
+                  modes, themes, an on-screen keyboard, and the small details that
+                  make a game feel satisfying to use.
+                </p>
+              </div>
+              <div class="project-card-bottom">
+                <div class="chips chips--tools">
+                  <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Vercel</span>
+                </div>
+                <div class="project-actions">
+                  <span class="badge badge--live">live</span>
+                  <a class="project-story-link" href="#project-stories" data-route="project-stories" data-story="wordseek">the story behind it <span aria-hidden="true">→</span></a>
+                </div>
+              </div>
             </div>
           </article>
 
           <!-- MOONSLOTH -->
           <article class="glass-card project-card">
-            <div class="project-card-top">
-              <p class="glass-tag">03 · web experience</p>
-              <a class="project-live-link" href="https://moonsloth.netlify.app" target="_blank" rel="noopener noreferrer">Visit the live site <span aria-hidden="true">↗</span></a>
-            </div>
-            <div class="project-card-main">
-              <h3 class="project-name project-name--md">MoonSloth</h3>
-              <p class="project-type">A digital brand presence</p>
-              <p>
-                A responsive web experience built around visual identity, brand
-                atmosphere, and trying to make a page feel more alive than a simple
-                collection of text and buttons.
-              </p>
-            </div>
-            <div class="project-card-bottom">
-              <div class="chips chips--tools">
-                <span>Tailwind CSS</span><span>JavaScript</span><span>UI Design</span><span>Netlify</span>
+            <div class="preview preview--moonsloth" aria-hidden="true">
+              <div class="preview-bar">
+                <span class="preview-dots"><i></i><i></i><i></i></span>
+                <span class="preview-url">moonsloth.netlify.app</span>
               </div>
-              <a class="project-story-link" href="#project-stories" data-route="project-stories" data-story="moonsloth">the story behind it <span aria-hidden="true">→</span></a>
+              <div class="preview-scene">
+                <div class="scene scene--moonsloth">
+                  <span class="scene-stars"></span>
+                  <span class="moon"></span>
+                  <span class="scene-hill scene-hill--a"></span>
+                  <span class="scene-hill scene-hill--b"></span>
+                  <span class="scene-word">Moon<em>Sloth</em></span>
+                  <span class="scene-caption">a digital brand presence</span>
+                </div>
+              </div>
+            </div>
+            <div class="project-card-body">
+              <div class="project-card-top">
+                <p class="glass-tag">03 · web experience</p>
+                <a class="project-live-link" href="https://moonsloth.netlify.app" target="_blank" rel="noopener noreferrer">Visit the live site <span aria-hidden="true">↗</span></a>
+              </div>
+              <div class="project-card-main">
+                <h3 class="project-name project-name--md">MoonSloth</h3>
+                <p class="project-type">A digital brand presence</p>
+                <p>
+                  A responsive web experience built around visual identity, brand
+                  atmosphere, and trying to make a page feel more alive than a simple
+                  collection of text and buttons.
+                </p>
+              </div>
+              <div class="project-card-bottom">
+                <div class="chips chips--tools">
+                  <span>Tailwind CSS</span><span>JavaScript</span><span>UI Design</span><span>Netlify</span>
+                </div>
+                <div class="project-actions">
+                  <span class="badge badge--live">live</span>
+                  <a class="project-story-link" href="#project-stories" data-route="project-stories" data-story="moonsloth">the story behind it <span aria-hidden="true">→</span></a>
+                </div>
+              </div>
             </div>
           </article>
 
           <!-- VIBE PROTOCOL -->
           <article class="glass-card project-card">
-            <div class="project-card-top">
-              <p class="glass-tag">04 · web experience</p>
-              <a class="project-live-link" href="https://vibeprotocol.netlify.app" target="_blank" rel="noopener noreferrer">Visit the live site <span aria-hidden="true">↗</span></a>
-            </div>
-            <div class="project-card-main">
-              <h3 class="project-name project-name--md">Vibe Protocol</h3>
-              <p class="project-type">A mood-first landing experiment</p>
-              <p>
-                A web page built around mood rather than message. The point was to
-                see how far visual rhythm, pacing, and atmosphere could carry a
-                page before the copy had to do any heavy lifting.
-              </p>
-            </div>
-            <div class="project-card-bottom">
-              <div class="chips chips--tools">
-                <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Netlify</span>
+            <div class="preview preview--vibe" aria-hidden="true">
+              <div class="preview-bar">
+                <span class="preview-dots"><i></i><i></i><i></i></span>
+                <span class="preview-url">vibeprotocol.netlify.app</span>
               </div>
-              <span class="badge">case study soon</span>
+              <div class="preview-scene">
+                <div class="scene scene--vibe">
+                  <div class="vibe-copy">
+                    <span class="scene-word">Vibe<br /><em>Protocol</em></span>
+                    <span class="scene-caption">mood-first landing</span>
+                  </div>
+                  <div class="vibe-bars"><span></span><span></span><span></span><span></span></div>
+                </div>
+              </div>
+            </div>
+            <div class="project-card-body">
+              <div class="project-card-top">
+                <p class="glass-tag">04 · web experience</p>
+                <a class="project-live-link" href="https://vibeprotocol.netlify.app" target="_blank" rel="noopener noreferrer">Visit the live site <span aria-hidden="true">↗</span></a>
+              </div>
+              <div class="project-card-main">
+                <h3 class="project-name project-name--md">Vibe Protocol</h3>
+                <p class="project-type">A mood-first landing experiment</p>
+                <p>
+                  A web page built around mood rather than message. The point was to
+                  see how far visual rhythm, pacing, and atmosphere could carry a
+                  page before the copy had to do any heavy lifting.
+                </p>
+              </div>
+              <div class="project-card-bottom">
+                <div class="chips chips--tools">
+                  <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Netlify</span>
+                </div>
+                <div class="project-actions">
+                  <span class="badge badge--live">live</span>
+                </div>
+              </div>
             </div>
           </article>
 
           <!-- ULTIMATEKONCEPT -->
           <article class="glass-card project-card">
-            <div class="project-card-top">
-              <p class="glass-tag">05 · live client build</p>
-              <a class="project-live-link" href="https://ultimatekoncept.com" target="_blank" rel="noopener noreferrer">Visit the live site <span aria-hidden="true">↗</span></a>
-            </div>
-            <div class="project-card-main">
-              <h3 class="project-name project-name--md">UltimateKoncept</h3>
-              <p class="project-type">An African market storefront</p>
-              <p>
-                A live storefront for an African grocery brand — dark editorial
-                layout, a working product gallery, live open/closed status,
-                WhatsApp ordering, and a long-form contact flow built for a real
-                neighbourhood business.
-              </p>
-            </div>
-            <div class="project-card-bottom">
-              <div class="chips chips--tools">
-                <span>HTML</span><span>CSS</span><span>JavaScript</span><span>WebP pipeline</span><span>Live</span>
+            <div class="preview preview--koncept" aria-hidden="true">
+              <div class="preview-bar">
+                <span class="preview-dots"><i></i><i></i><i></i></span>
+                <span class="preview-url">ultimatekoncept.com</span>
               </div>
-              <span class="badge badge--green">shipped</span>
+              <div class="preview-scene">
+                <div class="scene scene--koncept">
+                  <div class="koncept-top">
+                    <span>UltimateKoncept</span>
+                    <span class="koncept-open"><i></i>live</span>
+                  </div>
+                  <div class="koncept-grid">
+                    <span class="koncept-item koncept-item--1"><i></i><b></b></span>
+                    <span class="koncept-item koncept-item--2"><i></i><b></b></span>
+                    <span class="koncept-item koncept-item--3"><i></i><b></b></span>
+                    <span class="koncept-item koncept-item--4"><i></i><b></b></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="project-card-body">
+              <div class="project-card-top">
+                <p class="glass-tag">05 · live client build</p>
+                <a class="project-live-link" href="https://ultimatekoncept.com" target="_blank" rel="noopener noreferrer">Visit the live site <span aria-hidden="true">↗</span></a>
+              </div>
+              <div class="project-card-main">
+                <h3 class="project-name project-name--md">UltimateKoncept</h3>
+                <p class="project-type">An African market storefront</p>
+                <p>
+                  A live storefront for an African grocery brand — dark editorial
+                  layout, a working product gallery, live open/closed status,
+                  WhatsApp ordering, and a long-form contact flow built for a real
+                  neighbourhood business.
+                </p>
+              </div>
+              <div class="project-card-bottom">
+                <div class="chips chips--tools">
+                  <span>HTML</span><span>CSS</span><span>JavaScript</span><span>WebP pipeline</span>
+                </div>
+                <div class="project-actions">
+                  <span class="badge badge--live">live</span>
+                </div>
+              </div>
             </div>
           </article>
         </div>
@@ -551,67 +684,119 @@
 
           <div class="grid grid--2">
             <article class="glass-card case-card">
-              <div class="case-card-top">
-                <span class="glass-tag">case 01</span>
-                <span class="case-type">Commerce · App</span>
+              <div class="preview preview--meridian" aria-hidden="true">
+                <div class="preview-scene">
+                  <div class="scene scene--meridian">
+                    <div class="mini-bar"><span class="mini-logo">Meridian Market</span><span class="mini-pill">cart · 2</span></div>
+                    <div class="mini-search">search the aisles</div>
+                    <div class="mini-grid">
+                      <span class="mini-prod mini-prod--a"><i></i><b></b></span>
+                      <span class="mini-prod mini-prod--b"><i></i><b></b></span>
+                      <span class="mini-prod mini-prod--c"><i></i><b></b></span>
+                    </div>
+                  </div>
+                </div>
               </div>
-              <h4 class="case-name">Meridian Market</h4>
-              <p class="case-sub">Grocery storefront with live cart, meal kits, and smart basket builder.</p>
-              <ul class="case-list">
-                <li>Working cart drawer + local persistence</li>
-                <li>Instant search, filters &amp; quick view</li>
-                <li>One-click meal kits &amp; budget auto-fill</li>
-                <li>Express checkout with promo codes</li>
-              </ul>
-              <div class="case-card-foot"><span class="badge">ready to host</span><span class="case-soon">live link soon →</span></div>
+              <div class="case-card-body">
+                <div class="case-card-top">
+                  <span class="glass-tag">case 01</span>
+                  <span class="case-type">Commerce · App</span>
+                </div>
+                <h4 class="case-name">Meridian Market</h4>
+                <p class="case-sub">Grocery storefront with live cart, meal kits, and smart basket builder.</p>
+                <ul class="case-list">
+                  <li>Working cart drawer + local persistence</li>
+                  <li>Instant search, filters &amp; quick view</li>
+                  <li>One-click meal kits &amp; budget auto-fill</li>
+                  <li>Express checkout with promo codes</li>
+                </ul>
+                <div class="case-card-foot"><span class="badge">ready to host</span><span class="case-status">pitch demo · not hosted yet</span></div>
+              </div>
             </article>
 
             <article class="glass-card case-card">
-              <div class="case-card-top">
-                <span class="glass-tag">case 02</span>
-                <span class="case-type">Luxury · Service</span>
+              <div class="preview preview--aurelia" aria-hidden="true">
+                <div class="preview-scene">
+                  <div class="scene scene--aurelia">
+                    <div class="aurelia-split"><span></span><span></span></div>
+                    <span class="aurelia-handle"></span>
+                    <span class="aurelia-word">Aurelia</span>
+                    <span class="aurelia-sub">interior architecture</span>
+                    <span class="aurelia-card">estimate · live</span>
+                  </div>
+                </div>
               </div>
-              <h4 class="case-name">Aurelia Studio</h4>
-              <p class="case-sub">Interior architecture landing with before/after slider and estimate planner.</p>
-              <ul class="case-list">
-                <li>Interactive before / after drag slider</li>
-                <li>Live project estimate calculator</li>
-                <li>Filterable portfolio + lightbox</li>
-                <li>Private consultation booking flow</li>
-              </ul>
-              <div class="case-card-foot"><span class="badge">ready to host</span><span class="case-soon">live link soon →</span></div>
+              <div class="case-card-body">
+                <div class="case-card-top">
+                  <span class="glass-tag">case 02</span>
+                  <span class="case-type">Luxury · Service</span>
+                </div>
+                <h4 class="case-name">Aurelia Studio</h4>
+                <p class="case-sub">Interior architecture landing with before/after slider and estimate planner.</p>
+                <ul class="case-list">
+                  <li>Interactive before / after drag slider</li>
+                  <li>Live project estimate calculator</li>
+                  <li>Filterable portfolio + lightbox</li>
+                  <li>Private consultation booking flow</li>
+                </ul>
+                <div class="case-card-foot"><span class="badge">ready to host</span><span class="case-status">pitch demo · not hosted yet</span></div>
+              </div>
             </article>
 
             <article class="glass-card case-card">
-              <div class="case-card-top">
-                <span class="glass-tag">case 03</span>
-                <span class="case-type">Hospitality · Bistro</span>
+              <div class="preview preview--ember" aria-hidden="true">
+                <div class="preview-scene">
+                  <div class="scene scene--ember">
+                    <span class="ember-kicker">wood-fire bistro &amp; bar</span>
+                    <span class="scene-word">Ember <em>&amp;</em> Vine</span>
+                    <div class="ember-menu"><span>menu · tonight</span><span>reserve · a table</span></div>
+                  </div>
+                </div>
               </div>
-              <h4 class="case-name">Ember &amp; Vine</h4>
-              <p class="case-sub">Wood-fire bistro &amp; bar landing with live menu and table reservations.</p>
-              <ul class="case-list">
-                <li>Filterable menu with dietary tags</li>
-                <li>Live open / closed status</li>
-                <li>Party size + time slot reservation flow</li>
-                <li>Receipt-style confirmation</li>
-              </ul>
-              <div class="case-card-foot"><span class="badge">ready to host</span><span class="case-soon">live link soon →</span></div>
+              <div class="case-card-body">
+                <div class="case-card-top">
+                  <span class="glass-tag">case 03</span>
+                  <span class="case-type">Hospitality · Bistro</span>
+                </div>
+                <h4 class="case-name">Ember &amp; Vine</h4>
+                <p class="case-sub">Wood-fire bistro &amp; bar landing with live menu and table reservations.</p>
+                <ul class="case-list">
+                  <li>Filterable menu with dietary tags</li>
+                  <li>Live open / closed status</li>
+                  <li>Party size + time slot reservation flow</li>
+                  <li>Receipt-style confirmation</li>
+                </ul>
+                <div class="case-card-foot"><span class="badge">ready to host</span><span class="case-status">pitch demo · not hosted yet</span></div>
+              </div>
             </article>
 
             <article class="glass-card case-card">
-              <div class="case-card-top">
-                <span class="glass-tag">case 04</span>
-                <span class="case-type">Real Estate</span>
+              <div class="preview preview--northcrest" aria-hidden="true">
+                <div class="preview-scene">
+                  <div class="scene scene--northcrest">
+                    <div class="north-listing">
+                      <span class="north-photo"></span>
+                      <span class="north-info"><b>Northcrest</b><i>4 bed · 2 bath</i></span>
+                    </div>
+                    <span class="north-calc">monthly estimate</span>
+                  </div>
+                </div>
               </div>
-              <h4 class="case-name">Northcrest Realty</h4>
-              <p class="case-sub">Luxury real estate with saved shortlist, mortgage calculator, and tour booking.</p>
-              <ul class="case-list">
-                <li>Saved homes drawer with persistence</li>
-                <li>Live mortgage calculator with breakdown</li>
-                <li>Property modal with gallery &amp; specs</li>
-                <li>Private viewing booking with reference code</li>
-              </ul>
-              <div class="case-card-foot"><span class="badge">ready to host</span><span class="case-soon">live link soon →</span></div>
+              <div class="case-card-body">
+                <div class="case-card-top">
+                  <span class="glass-tag">case 04</span>
+                  <span class="case-type">Real Estate</span>
+                </div>
+                <h4 class="case-name">Northcrest Realty</h4>
+                <p class="case-sub">Luxury real estate with saved shortlist, mortgage calculator, and tour booking.</p>
+                <ul class="case-list">
+                  <li>Saved homes drawer with persistence</li>
+                  <li>Live mortgage calculator with breakdown</li>
+                  <li>Property modal with gallery &amp; specs</li>
+                  <li>Private viewing booking with reference code</li>
+                </ul>
+                <div class="case-card-foot"><span class="badge">ready to host</span><span class="case-status">pitch demo · not hosted yet</span></div>
+              </div>
             </article>
           </div>
         </section>
