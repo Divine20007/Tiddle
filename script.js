@@ -376,6 +376,7 @@
     }
 
     window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
+    updateProgress();
 
     setupReveal(document.getElementById("view-" + route));
   }
@@ -496,6 +497,317 @@
   }
 
   /* =====================================================
+     6. THE EXPERIENCE LAYER
+     imagery for the deep rooms, reveals, tilt, magnetic
+     buttons, cursor aura, hero parallax and chrome.
+     ===================================================== */
+
+  var DEEP_VISUALS = {
+    origin: {
+      src: "assets/about-origin.webp",
+      alt: "City lights at dusk",
+      kicker: "room 01 — origin",
+      title: "The long way to the internet",
+      text: "One question from my mum, then networking, programming, Web3 curiosity and learning to use AI without letting it do the thinking."
+    },
+    now: {
+      src: "assets/about-now.webp",
+      alt: "Laptop open on a tidy desk",
+      kicker: "room 02 — now",
+      title: "The current chapter, unfiltered",
+      text: "Live sites, real users, real feedback — and a lot of small things currently under construction."
+    },
+    "project-stories": {
+      src: "assets/about-stories.webp",
+      alt: "Notebook and coffee on a desk",
+      kicker: "room 03 — stories",
+      title: "Behind every build",
+      text: "Rough ideas, broken layouts, wrong turns and the small wins that kept each project moving."
+    },
+    principles: {
+      src: "assets/about-principles.webp",
+      alt: "Sunlight breaking over a mountain landscape",
+      kicker: "room 04 — principles",
+      title: "The lines I don't cross",
+      text: "The standards I keep showing up for, and the things I won't trade for a shortcut."
+    },
+    catalogue: {
+      src: "assets/about-catalogue.webp",
+      alt: "Rows of books in a library",
+      kicker: "room 05 — catalogue",
+      title: "Every lesson, catalogued",
+      text: "Turning points, eras and quiet shifts — filed under a life in progress."
+    },
+    garden: {
+      src: "assets/about-garden.webp",
+      alt: "Green leaves growing toward the light",
+      kicker: "room 06 — garden",
+      title: "Seeds I haven't planted yet",
+      text: "Ideas, questions, research trails and code notes still taking root."
+    },
+    goals: {
+      src: "assets/about-goals.webp",
+      alt: "Friends working together around a table",
+      kicker: "room 08 — goals",
+      title: "Who and what it's all for",
+      text: "Real skill, real freedom, and the people who mattered first."
+    },
+    contact: {
+      src: "assets/about-contact.webp",
+      alt: "A hand writing in a notebook by warm light",
+      kicker: "room 07 — contact",
+      title: "The door, unlocked",
+      text: "Every good conversation starts with a good question. Bring yours."
+    }
+  };
+
+  function injectDeepVisuals() {
+    Object.keys(DEEP_VISUALS).forEach(function (route) {
+      var data = DEEP_VISUALS[route];
+      var shell = document.querySelector("#view-" + route + " .page-shell");
+      if (!shell || shell.querySelector(".chapter-visual")) { return; }
+      var head = shell.querySelector(".page-head");
+      if (!head) { return; }
+
+      var figure = document.createElement("figure");
+      figure.className = "chapter-visual";
+      figure.setAttribute("data-reveal", "");
+      figure.innerHTML =
+        '<img src="' + data.src + '" width="1200" height="600" alt="' + data.alt + '" loading="lazy" decoding="async" />' +
+        '<figcaption class="chapter-visual__copy">' +
+          '<span class="chapter-visual__kicker">' + data.kicker + "</span>" +
+          "<b>" + data.title + "</b>" +
+          "<span>" + data.text + "</span>" +
+        "</figcaption>";
+      shell.insertBefore(figure, head);
+    });
+  }
+
+  var experienceObserver = null;
+
+  function initReveals() {
+    if (reducedMotion || !("IntersectionObserver" in window)) { return; }
+
+    document.documentElement.classList.add("js-reveal");
+
+    if (!experienceObserver) {
+      experienceObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) { return; }
+          entry.target.classList.add("is-revealed");
+          experienceObserver.unobserve(entry.target);
+        });
+      }, { threshold: 0.08, rootMargin: "0px 0px -4% 0px" });
+    }
+
+    var nodes = document.querySelectorAll("[data-reveal], .atlas-card, .chapter-visual");
+    nodes.forEach(function (node, i) {
+      if (node.dataset.expReady) { return; }
+      node.dataset.expReady = "true";
+      node.style.setProperty("--reveal-delay", ((i % 4) * 70) + "ms");
+      experienceObserver.observe(node);
+    });
+  }
+
+  var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  function setupTiltFor(card) {
+    if (card.dataset.tiltReady) { return; }
+    card.dataset.tiltReady = "true";
+    card.setAttribute("data-tilt", "");
+
+    var raf = null;
+    var max = card.classList.contains("channel") ? 2.5 : (card.matches(".project-card, .case-card") ? 2.2 : 4.5);
+
+    card.addEventListener("pointermove", function (event) {
+      if (event.pointerType === "touch") { return; }
+      var rect = card.getBoundingClientRect();
+      var px = (event.clientX - rect.left) / rect.width;
+      var py = (event.clientY - rect.top) / rect.height;
+
+      card.classList.add("is-tilting");
+      if (raf) { return; }
+
+      raf = requestAnimationFrame(function () {
+        raf = null;
+        card.style.setProperty("--ry", ((px - 0.5) * max * 2).toFixed(2) + "deg");
+        card.style.setProperty("--rx", ((0.5 - py) * max * 2).toFixed(2) + "deg");
+        card.style.setProperty("--mx", (px * 100).toFixed(1) + "%");
+        card.style.setProperty("--my", (py * 100).toFixed(1) + "%");
+      });
+    });
+
+    card.addEventListener("pointerleave", function () {
+      card.classList.remove("is-tilting");
+      card.style.setProperty("--ry", "0deg");
+      card.style.setProperty("--rx", "0deg");
+      card.style.setProperty("--mx", "50%");
+      card.style.setProperty("--my", "50%");
+    });
+  }
+
+  function initTilt() {
+    if (reducedMotion || !finePointer) { return; }
+    document.querySelectorAll("[data-tilt], .project-card, .case-card").forEach(setupTiltFor);
+  }
+
+  function initMagnetic() {
+    if (reducedMotion || !finePointer) { return; }
+
+    document.querySelectorAll(".magnet-btn").forEach(function (btn) {
+      btn.addEventListener("pointermove", function (event) {
+        var rect = btn.getBoundingClientRect();
+        var x = ((event.clientX - rect.left) / rect.width - 0.5) * 10;
+        var y = ((event.clientY - rect.top) / rect.height - 0.5) * 8;
+        btn.style.setProperty("--tx", x.toFixed(1) + "px");
+        btn.style.setProperty("--ty", y.toFixed(1) + "px");
+      });
+      btn.addEventListener("pointerleave", function () {
+        btn.style.setProperty("--tx", "0px");
+        btn.style.setProperty("--ty", "0px");
+      });
+    });
+  }
+
+  function initCursorAura() {
+    var aura = document.getElementById("cursor-aura");
+    if (!aura || reducedMotion || !finePointer) { return; }
+
+    var queued = false;
+    var lastX = 0;
+    var lastY = 0;
+
+    window.addEventListener("pointermove", function (event) {
+      if (event.pointerType === "touch") { return; }
+      lastX = event.clientX;
+      lastY = event.clientY;
+      if (queued) { return; }
+      queued = true;
+      requestAnimationFrame(function () {
+        queued = false;
+        aura.style.setProperty("--cx", lastX + "px");
+        aura.style.setProperty("--cy", lastY + "px");
+      });
+    }, { passive: true });
+  }
+
+  function initHeroParallax() {
+    var stage = document.querySelector(".hero-stage");
+    var orbit = document.querySelector("[data-orbit]");
+    if (!stage || !orbit || reducedMotion || !finePointer) { return; }
+
+    stage.addEventListener("pointermove", function (event) {
+      if (event.pointerType === "touch") { return; }
+      var rect = stage.getBoundingClientRect();
+      var px = (event.clientX - rect.left) / rect.width - 0.5;
+      var py = (event.clientY - rect.top) / rect.height - 0.5;
+      orbit.style.setProperty("--px", (-px * 0.9).toFixed(3));
+      orbit.style.setProperty("--py", (-py * 0.9).toFixed(3));
+    });
+
+    stage.addEventListener("pointerleave", function () {
+      orbit.style.setProperty("--px", "0");
+      orbit.style.setProperty("--py", "0");
+    });
+  }
+
+  var progressQueued = false;
+
+  function updateProgress() {
+    var bar = document.getElementById("page-progress-bar");
+    if (!bar) { return; }
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var value = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    bar.style.setProperty("--progress", value.toFixed(4));
+  }
+
+  function initProgress() {
+    updateProgress();
+    window.addEventListener("scroll", function () {
+      if (progressQueued) { return; }
+      progressQueued = true;
+      requestAnimationFrame(function () {
+        progressQueued = false;
+        updateProgress();
+      });
+    }, { passive: true });
+    window.addEventListener("resize", updateProgress);
+  }
+
+  function initVeil() {
+    var veil = document.getElementById("intro-veil");
+    if (!veil || reducedMotion) { return; }
+
+    document.documentElement.classList.add("js-intro");
+
+    function dismiss() {
+      if (veil.classList.contains("is-done")) { return; }
+      veil.classList.add("is-done");
+      window.setTimeout(function () {
+        document.documentElement.classList.remove("js-intro");
+      }, 850);
+    }
+
+    window.setTimeout(dismiss, 700);
+    window.addEventListener("load", function () {
+      window.setTimeout(dismiss, 250);
+    }, { once: true });
+    window.addEventListener("keydown", dismiss, { once: true });
+    window.addEventListener("pointerdown", dismiss, { once: true });
+  }
+
+  function initClock() {
+    var node = document.getElementById("signal-clock");
+    if (!node) { return; }
+
+    function tick() {
+      var now = new Date();
+      var hh = String(now.getUTCHours()).padStart(2, "0");
+      var mm = String(now.getUTCMinutes()).padStart(2, "0");
+      var ss = String(now.getUTCSeconds()).padStart(2, "0");
+      node.textContent = "UTC " + hh + ":" + mm + ":" + ss;
+    }
+
+    tick();
+    window.setInterval(tick, 1000);
+  }
+
+  function initScrollTo() {
+    document.addEventListener("click", function (event) {
+      var trigger = event.target.closest("[data-scroll-to]");
+      if (!trigger) { return; }
+      var target = document.querySelector(trigger.dataset.scrollTo);
+      if (!target) { return; }
+      event.preventDefault();
+
+      function go() {
+        var y = target.getBoundingClientRect().top + window.scrollY - 84;
+        window.scrollTo({ top: y, behavior: reducedMotion ? "auto" : "smooth" });
+      }
+
+      if (document.body.dataset.view !== "home") {
+        navigateTo("home");
+        window.setTimeout(go, 420);
+      } else {
+        go();
+      }
+    });
+  }
+
+  function initExperience() {
+    injectDeepVisuals();
+    initReveals();
+    initTilt();
+    initMagnetic();
+    initCursorAura();
+    initHeroParallax();
+    initProgress();
+    initVeil();
+    initClock();
+    initScrollTo();
+  }
+
+  /* =====================================================
      BOOT
      ===================================================== */
 
@@ -539,6 +851,7 @@
     });
 
     injectChapterNav();
+    initExperience();
 
     /* route links (delegated — also catches the injected chapter nav) */
     document.addEventListener("click", function (event) {
