@@ -1479,6 +1479,44 @@ img, svg { max-width: 100%; }
 
 .case-card { overflow: hidden; display: flex; flex-direction: column; }
 
+.case-card--wide {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  align-items: stretch;
+}
+
+.case-card--wide .preview {
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid rgba(244, 238, 226, 0.12);
+  border-bottom: 0;
+}
+
+.case-card--wide .preview-scene {
+  flex: 1;
+  aspect-ratio: auto;
+  min-height: 300px;
+}
+
+.case-card--wide .case-card-body {
+  justify-content: center;
+  padding: 30px 30px 28px;
+}
+
+@media (max-width: 900px) {
+  .case-card--wide { grid-template-columns: 1fr; }
+  .case-card--wide .preview {
+    border-right: 0;
+    border-bottom: 1px solid rgba(244, 238, 226, 0.12);
+  }
+  .case-card--wide .preview-scene {
+    aspect-ratio: 16 / 10;
+    min-height: 0;
+  }
+  .case-card--wide .case-card-body { padding: 24px 24px 22px; }
+}
+
 .case-card-body {
   padding: 24px 24px 22px;
   display: flex;
